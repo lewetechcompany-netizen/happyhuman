@@ -1,13 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HappyHuman for Windows, macOS and Linux</title>
-<meta name="description" content="HappyHuman is coming to computers: the same blocks, strict mode and account on Windows, macOS and Linux.">
+<meta name="description" content="HappyHuman on your computer: the same blocks, strict mode and account on Windows and macOS.">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="mailto:lewetech.company@gmail.com">Contact</a></nav></header>
 <main>
-<section class="hero"><span class="status">Windows 10 and 11</span><h1>HappyHuman on your computer</h1>
+<section class="hero"><span class="status" id="systems">Windows 10 and 11</span><h1>HappyHuman on your computer</h1>
 <p>The same blocks and the same account as on your phone. Sign in with the account you use in the phone app and your plan works here too.</p>
 <a class="btn" href="download/HappyHuman-Setup.exe" download>Download for Windows</a>
-<p class="muted">macOS and Linux: coming soon.</p></section>
+<a class="btn" id="mac-download" href="download/HappyHuman.dmg" download hidden>Download for Mac</a>
+<p class="muted" id="soon">macOS and Linux: coming soon.</p></section>
 
 <section><div class="grid">
 <div class="card"><h3>Every browser</h3><p>Blocked sites are filtered for the whole computer, so Chrome, Edge, Firefox and Brave are all covered. Private windows are switched off.</p></div>
@@ -20,8 +21,20 @@
 
 <section class="doc"><h2>Per system</h2>
 <p><b>Windows 10 and 11:</b> a background service that starts with the computer, filters website lookups for all network adapters and sets browser policies.</p>
-<p><b>macOS and Linux:</b> coming soon.</p>
+<p id="mac-info" hidden><b>macOS 10.15 or newer (Apple silicon and Intel):</b> a background service that starts with the Mac, filters website lookups for every network and sets browser policies. Open HappyHuman.dmg, drag HappyHuman to Applications and open it – it asks once for your Mac password to install the protection service.</p>
+<p id="soon-info"><b>macOS and Linux:</b> coming soon.</p>
 <p class="muted">Admin rights are needed once during installation. Filtering stays on your computer – nothing about your browsing is sent to us.</p></section>
 </main>
+<script>
+// The Mac download appears as soon as the signed, notarized HappyHuman.dmg is published.
+fetch('download/HappyHuman.dmg', {method: 'HEAD'}).then(function (r) {
+  if (!r.ok) return;
+  document.getElementById('mac-download').hidden = false;
+  document.getElementById('mac-info').hidden = false;
+  document.getElementById('systems').textContent = 'Windows 10 and 11 · macOS 10.15+';
+  document.getElementById('soon').textContent = 'Linux: coming soon.';
+  document.getElementById('soon-info').innerHTML = '<b>Linux:</b> coming soon.';
+}).catch(function () {});
+</script>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
 </body></html>

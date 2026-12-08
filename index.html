@@ -200,12 +200,12 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 </div></nav>
 
 <header class="hero"><div class="wrap">
-<span class="pill"><b></b>Now on Android and Windows · iPhone & Mac coming soon</span>
+<span class="pill" id="now-on"><b></b>Now on Android and Windows · iPhone & Mac coming soon</span>
 <h1>Become the person<br>you <span class="serif gold">actually</span> want to be.</h1>
 <p class="lead">HappyHuman blocks adult content, online casinos and impulse spending – and locks itself in with a strict mode nothing can bypass. No willpower needed.</p>
 <div class="cta">
 <a class="btn btn-gold" href="#pricing">Try 7 days free →</a>
-<a class="btn btn-ghost" href="desktop.html">Download for Windows</a>
+<a class="btn btn-ghost" id="dl-computer" href="desktop.html">Download for Windows</a>
 </div>
 <p class="trust"><span>✓ No card for the trial</span><span>✓ Everything filtered on your device</span><span>✓ Cancel anytime</span></p>
 
@@ -325,8 +325,8 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 <div class="devices reveal">
 <div class="dev on">Android<small>Available now</small></div>
 <div class="dev">iPhone<small>Coming soon</small></div>
-<div class="dev">Windows<small>Coming soon</small></div>
-<div class="dev">macOS<small>Coming soon</small></div>
+<div class="dev on">Windows<small>Available now</small></div>
+<div class="dev" id="dev-mac">macOS<small>Coming soon</small></div>
 <div class="dev">Linux<small>Coming soon</small></div>
 </div>
 </div></section>
@@ -406,6 +406,13 @@ const upd=()=>{const mid=gal.scrollLeft+gal.clientWidth/2;let best=0,bd=1e9;figs
 gal.addEventListener('scroll',()=>requestAnimationFrame(upd));upd();
 document.querySelector('.gal-prev').onclick=()=>go(cur-1);document.querySelector('.gal-next').onclick=()=>go(cur+1);
 let auto=setInterval(()=>go(cur+1),3500);gal.addEventListener('pointerenter',()=>clearInterval(auto));
+
+// Mac: shown as available as soon as the signed HappyHuman.dmg is published.
+fetch('download/HappyHuman.dmg',{method:'HEAD'}).then(r=>{if(!r.ok)return;
+const mac=document.getElementById('dev-mac');if(mac){mac.classList.add('on');mac.querySelector('small').textContent='Available now'}
+const pill=document.getElementById('now-on');if(pill)pill.innerHTML='<b></b>Now on Android, Windows and Mac · iPhone coming soon';
+const dl=document.getElementById('dl-computer');if(dl)dl.textContent='Download for Windows & Mac';
+}).catch(()=>{});
 </script>
 </body>
 </html>
