@@ -1,14 +1,23 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HappyHuman for Windows, macOS and Linux</title>
-<meta name="description" content="HappyHuman on your computer: the same blocks, strict mode and account on Windows and macOS.">
-<link rel="stylesheet" href="style.css"></head><body>
+<meta name="description" content="HappyHuman on your computer: the same blocks, strict mode and account on Windows, macOS and Linux.">
+<link rel="stylesheet" href="style.css">
+<style>
+.dl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.doc pre{background:#15181d;color:#f3efe6;border-radius:12px;padding:12px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+.doc code{background:#efe9de;border-radius:6px;padding:1px 6px;font-size:14px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0}
+.pick .btn.alt{margin-left:0}
+</style></head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="mailto:lewetech.company@gmail.com">Contact</a></nav></header>
 <main>
-<section class="hero"><span class="status" id="systems">Windows 10 and 11</span><h1>HappyHuman on your computer</h1>
+<section class="hero"><span class="status" id="systems">Windows 10 and 11 · macOS 10.15+ · Linux</span><h1>HappyHuman on your computer</h1>
 <p>The same blocks and the same account as on your phone. Sign in with the account you use in the phone app and your plan works here too.</p>
+<div class="dl">
 <a class="btn" href="download/HappyHuman-Setup.exe" download>Download for Windows</a>
-<a class="btn" id="mac-download" href="download/HappyHuman.dmg" download hidden>Download for Mac</a>
-<p class="muted" id="soon">macOS and Linux: coming soon.</p></section>
+<a class="btn" id="mac-download" href="download/HappyHuman.dmg" download>Download for Mac</a>
+<a class="btn" href="#linux">Download for Linux</a>
+</div></section>
 
 <section><div class="grid">
 <div class="card"><h3>Every browser</h3><p>Blocked sites are filtered for the whole computer, so Chrome, Edge, Firefox and Brave are all covered. Private windows are switched off.</p></div>
@@ -21,20 +30,22 @@
 
 <section class="doc"><h2>Per system</h2>
 <p><b>Windows 10 and 11:</b> a background service that starts with the computer, filters website lookups for all network adapters and sets browser policies.</p>
-<p id="mac-info" hidden><b>macOS 10.15 or newer (Apple silicon and Intel):</b> a background service that starts with the Mac, filters website lookups for every network and sets browser policies. Open HappyHuman.dmg, drag HappyHuman to Applications and open it – it asks once for your Mac password to install the protection service.</p>
-<p id="soon-info"><b>macOS and Linux:</b> coming soon.</p>
+<p id="mac-info"><b>macOS 10.15 or newer (Apple silicon and Intel):</b> a background service that starts with the Mac, filters website lookups for every network and sets browser policies. Open HappyHuman.dmg, drag HappyHuman to Applications and open it – it asks once for your Mac password to install the protection service.</p>
+<p><b>Linux:</b> a background service (systemd) that starts with the computer, filters website lookups and sets the policies of Chrome, Chromium, Edge, Brave and Firefox. <a href="#linux">Download and install</a>.</p>
+<p><b>Chromebook:</b> install HappyHuman from <a href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman" target="_blank" rel="noopener">Google Play</a> – Chromebooks run the Android app.</p>
 <p class="muted">Admin rights are needed once during installation. Filtering stays on your computer – nothing about your browsing is sent to us.</p></section>
+
+<section class="doc" id="linux"><h2>Linux</h2>
+<p>For 64-bit PCs with Ubuntu 22.04 or newer, Debian 12, Linux Mint 21, Pop!_OS, Zorin OS, Fedora, openSUSE, Arch and other systems with systemd.</p>
+<div class="pick"><a class="btn" href="download/HappyHuman-linux-amd64.deb" download>Download .deb</a><span class="muted">Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin OS</span></div>
+<div class="pick"><a class="btn alt" href="download/HappyHuman-linux-x64.tar.gz" download>Download .tar.gz</a><span class="muted">Fedora, openSUSE, Arch and other systems</span></div>
+<p><b>.deb:</b> open the file with Software Install, or run in a terminal (in the folder the file was saved to):</p>
+<pre>sudo apt install ./HappyHuman-linux-amd64.deb</pre>
+<p><b>.tar.gz:</b></p>
+<pre>tar -xzf HappyHuman-linux-x64.tar.gz
+sudo ./happyhuman/install.sh</pre>
+<p>Then open HappyHuman from the app menu and sign in with your HappyHuman account – the same as on your phone. The free trial and your plan work here too, and updates to your blocks on the phone reach the computer by themselves.</p>
+<p class="muted">Removing: <code>sudo apt remove happyhuman</code> (from the .tar.gz: <code>sudo /opt/happyhuman/uninstall.sh</code>). This is refused while strict mode, Zen mode, Night Shield or the adult-content lock is on.</p></section>
 </main>
-<script>
-// The Mac download appears as soon as the signed, notarized HappyHuman.dmg is published.
-fetch('download/HappyHuman.dmg', {method: 'HEAD'}).then(function (r) {
-  if (!r.ok) return;
-  document.getElementById('mac-download').hidden = false;
-  document.getElementById('mac-info').hidden = false;
-  document.getElementById('systems').textContent = 'Windows 10 and 11 · macOS 10.15+';
-  document.getElementById('soon').textContent = 'Linux: coming soon.';
-  document.getElementById('soon-info').innerHTML = '<b>Linux:</b> coming soon.';
-}).catch(function () {});
-</script>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
 </body></html>
