@@ -188,6 +188,79 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 .feat-banner{margin:60px auto 0;max-width:900px;border-radius:24px;overflow:hidden;border:1px solid rgba(232,194,122,.3);box-shadow:0 30px 90px rgba(232,194,122,.1)}
 .feat-banner img{width:100%;display:block}
 @media(max-width:900px){.gal-btn{display:none}}
+
+/* slide-to-block: while you scroll, each block slides to BLOCKED and turns from red to green */
+.sl{--navh:68px;padding:70px 0 30px;position:relative}
+.sl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(30px,5vw,70px);align-items:start}
+.sl-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 0}
+.sl.js .sl-copy{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh))}
+.sl-pill{display:inline-block;padding:8px 18px;border-radius:999px;background:#43d996;color:#08281a;font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 10px 30px rgba(67,217,150,.25)}
+.sl-cats{margin-top:20px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ff8f8f}
+.sl-cats span{position:relative;display:inline-block;transition:color .4s}
+.sl-cats span:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#47eb9e;transform:scaleX(var(--sp,1));transform-origin:left center}
+.sl-cats span.x{color:rgba(255,143,143,.45)}
+.sl-copy h2{margin:12px 0 16px}
+.sl-copy .sub{margin-bottom:30px}
+.sl-hint{margin-top:24px;font-size:13px;color:var(--muted);opacity:calc(1 - var(--sl,0) * 8)}
+.sl-hint span{display:inline-block;margin-left:6px;animation:slbob 1.6s ease-in-out infinite}
+@keyframes slbob{50%{transform:translateY(4px)}}
+.sl-pin{display:flex;align-items:center;justify-content:center;padding:16px 0}
+.sl.js .sl-run{height:calc(100vh - var(--navh) + 190vh);height:calc(100svh - var(--navh) + 190vh)}
+.sl.js .sl-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));height:calc(100svh - var(--navh))}
+.sl-stage{position:relative;width:100%;max-width:470px;isolation:isolate}
+.sl-stage:before{content:"";position:absolute;left:50%;top:50%;width:150%;height:130%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,hsl(var(--gh,152) 80% 45% / .22),transparent);z-index:-1;pointer-events:none}
+.sl-status{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sl-face{width:62px;height:62px;flex:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
+.sl-ring{stroke:hsl(var(--gh,152) 78% 58%)}
+.sl-chip{display:inline-flex;align-items:center;padding:6px 14px 6px 10px;border-radius:999px;background:#f6f2e9;color:hsl(var(--gh,152) 62% 36%);font-weight:700;font-size:14px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.sl-chip>span{display:inline-flex;align-items:center;gap:7px}
+.sl-chip svg{width:16px;height:16px;flex:none}
+.sl-chip .c-yes,.sl.all .sl-chip .c-no{display:none}
+.sl.all .sl-chip .c-yes{display:inline-flex}
+.sl.all .sl-chip{animation:slpop .5s cubic-bezier(.3,1.7,.5,1)}
+.sl-status small{display:block;margin-top:7px;font-size:13px;color:var(--muted)}
+.sl-status small b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.sl-lbl{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 4px}
+.sl-ico{position:absolute;width:46px;height:46px;color:#ff8f8f;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:calc(.4 - var(--avg,1) * .4);transform:translateY(calc(var(--avg,1) * -28px)) rotate(var(--r,0deg));z-index:-1;pointer-events:none}
+.sl-ico .f{fill:currentColor;stroke:none}
+/* block card, like the app */
+.bc{--sp:1;--sh:152;position:relative;isolation:isolate;border-radius:24px;padding:16px 16px 14px 20px;background:var(--c);border:2px solid hsl(var(--sh) 78% 58%);box-shadow:0 0 0 4px hsl(var(--sh) 78% 58% / .1),0 24px 50px -22px hsl(var(--sh) 80% 50% / .7);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bc+.bc{margin-top:12px}
+.bc:before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(150deg,#80202f,#440f1a 75%);opacity:calc(1 - var(--sp));z-index:-1}
+.bc:after{content:"";position:absolute;inset:-2px;border-radius:24px;pointer-events:none;opacity:0}
+.bc.done:after{animation:slring .8s ease-out}
+.bc.act{transform:scale(1.02)}
+.bc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.bc h3{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:#fff}
+.bc p{font-size:14px;line-height:1.45;color:rgba(255,255,255,.8);margin-top:4px}
+.bc .sw{margin-top:14px}
+.bc-bd{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(0,0,0,.25);color:hsl(var(--sh) 85% 68%);font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.bc-bd .lk{width:13px;height:13px}
+.bc-bd .t-on,.bc.done .bc-bd .t-off{display:none}
+.bc.done .bc-bd .t-on{display:inline}
+.bc.done .bc-bd{animation:slpop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes slpop{0%{transform:scale(.6)}}
+@keyframes slring{0%{opacity:1;box-shadow:0 0 0 0 rgba(71,235,158,.7)}100%{opacity:0;box-shadow:0 0 0 18px rgba(71,235,158,0)}}
+/* the slider itself */
+.sw{--th:48px;position:relative;height:calc(var(--th) + 10px);border-radius:999px;background:hsl(var(--sh) 55% 60% / .16);box-shadow:inset 0 1px 3px rgba(0,0,0,.3);overflow:hidden}
+.sw-fill{position:absolute;left:5px;top:5px;height:var(--th);width:calc(var(--th) + var(--sp) * var(--tx,0px));border-radius:999px;background:linear-gradient(90deg,hsl(var(--sh) 80% 55% / .06),hsl(var(--sh) 80% 55% / .42))}
+.sw-th{position:absolute;left:5px;top:5px;width:var(--th);height:var(--th);border-radius:50%;background:#fff;display:grid;place-items:center;color:hsl(var(--sh) 72% 40%);box-shadow:0 6px 16px rgba(0,0,0,.35);transform:translateX(calc(var(--sp) * var(--tx,0px)));will-change:transform}
+.sw-th .lk{width:46%;height:46%}
+.sw-l{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#fff;white-space:nowrap;pointer-events:none}
+.sw-l b{font-weight:700;letter-spacing:-.12em;margin:0 6px}
+.sw-off{left:calc(var(--th) + 12px);right:12px;opacity:calc(1 - var(--sp) * 2.5);transform:translateX(calc(var(--sp) * 36px));background:linear-gradient(90deg,rgba(255,255,255,.55) 35%,#fff 50%,rgba(255,255,255,.55) 65%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slshim 2.4s linear infinite}
+.sw-on{left:12px;right:calc(var(--th) + 12px);opacity:calc(var(--sp) * 3.4 - 2.4)}
+@keyframes slshim{from{background-position:130% 0}to{background-position:-30% 0}}
+.lk rect{fill:currentColor}
+.lk-s{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transform-box:view-box;transform-origin:8px 11px;transform:rotate(-26deg);transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.done .lk-s{transform:none}
+.sw-mini{--sp:1;--sh:152;--th:40px;margin-top:24px;box-shadow:inset 0 0 0 1.5px hsl(var(--sh) 78% 58% / .6),inset 0 1px 3px rgba(0,0,0,.3)}
+.sw-mini .sw-l{font-size:14px}
+@media(max-width:900px){.sl{padding:30px 0 0}.sl-grid{display:block}.sl-copy,.sl.js .sl-copy{position:static;height:auto;align-items:center;text-align:center;padding:30px 0 0}.sl-copy .sub{margin-left:auto;margin-right:auto}.sl-ico{display:none}.sl-stage{max-width:440px}}
+@media(max-width:600px){.bc p{display:none}.bc{padding:12px 12px 12px 16px;border-radius:20px}.bc:before{border-radius:18px}.bc:after{border-radius:22px}.bc h3{font-size:18px}.bc .sw{margin-top:10px}.sw{--th:42px}.sw-l{font-size:14px}.sl-face{width:54px;height:54px}.sl-status{margin-bottom:14px}}
+@media(max-width:360px){.sw-l{font-size:12.5px}}
+@media(min-width:901px) and (max-height:820px){.bc p{display:none}}
+@media(prefers-reduced-motion:reduce){.bc.act{transform:none}.sl-ico{transform:rotate(var(--r,0deg))}}
 </style>
 </head>
 <body>
@@ -230,6 +303,34 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 <div><b class="gold">1 h–1 y</b><span>lock length you choose</span></div>
 <div><b class="gold">100%</b><span>filtered on your device</span></div>
 </div></div>
+
+<section class="sl all" id="blocks" aria-labelledby="sl-h"><div class="wrap sl-grid">
+<div class="sl-copy">
+<span class="sl-pill">Take back control</span>
+<p class="sl-cats"><span>Porn</span> · <span>Gambling</span> · <span>Debt</span> · <span>Doomscrolling</span></p>
+<h2 id="sl-h">Quit for real.<br><span class="serif gold">Live better.</span></h2>
+<p class="sub">One app blocks everything that pulls you down. One slide – and it's gone.</p>
+<a class="btn btn-gold" href="#pricing">Try 7 days free →</a>
+<p class="sl-hint">Scroll to lock them in<span>↓</span></p>
+</div>
+<div class="sl-run"><div class="sl-pin"><div class="sl-stage">
+<svg class="sl-ico" style="left:-66px;top:4%;--r:-14deg" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7"/><circle class="f" cx="17" cy="17" r="2.4"/><circle class="f" cx="24" cy="24" r="2.4"/><circle class="f" cx="31" cy="31" r="2.4"/></svg>
+<svg class="sl-ico" style="right:-70px;top:10%;--r:10deg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M29.5 17.8a8 8 0 1 0 0 12.4M14.5 21.8h10.5M14.5 26.2h10.5"/></svg>
+<svg class="sl-ico" style="left:-62px;top:44%;--r:12deg" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="24" height="36" rx="4"/><path d="M24 18.5c-1.8-3.2-6.6-2.2-6.6 1.4 0 2.8 3.6 5.2 6.6 8 3-2.8 6.6-5.2 6.6-8 0-3.6-4.8-4.6-6.6-1.4z"/></svg>
+<svg class="sl-ico" style="right:-66px;top:46%;--r:-8deg" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 9.5h6M19 17h10M19 22h10M19 27h6M21 38h6"/></svg>
+<svg class="sl-ico" style="left:-58px;bottom:6%;--r:-6deg" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="25" rx="4"/><path d="M5 19h38M11 30h9"/></svg>
+<svg class="sl-ico" style="right:-60px;bottom:4%;--r:4deg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8.5"/><path d="M24 8v5M24 35v5M8 24h5M35 24h5"/></svg>
+<div class="sl-status">
+<svg class="sl-face" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#262a3c" stroke-width="5"/><circle class="sl-ring" cx="32" cy="32" r="29" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="32.8" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="23" fill="#f6f2e9"/><circle cx="25" cy="28" r="2.6" fill="#1b1b22"/><circle cx="39" cy="28" r="2.6" fill="#1b1b22"/><path class="sl-mouth" d="M23 39Q32 47 41 39" fill="none" stroke="#1b1b22" stroke-width="3" stroke-linecap="round"/></svg>
+<div><span class="sl-chip"><span class="c-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="currentColor"/><path d="M12 10v4.5M12 17.2v.3" stroke="#f6f2e9" stroke-width="2.2" stroke-linecap="round"/></svg>Not protected</span><span class="c-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#f6f2e9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>You're protected</span></span><small>Calm Score <b class="sl-score">82</b> · <b class="sl-n">4</b>/4 blocked</small></div>
+</div>
+<p class="sl-lbl">Blocks</p>
+<div class="bc done" style="--c:#1f3354"><div class="bc-top"><h3>Adult content</h3><span class="bc-bd"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg><span class="t-off">Open</span><span class="t-on">Blocked</span></span></div><p>Porn blocked in every browser. SafeSearch and YouTube Restricted Mode forced on.</p><div class="sw" aria-hidden="true"><span class="sw-fill"></span><span class="sw-l sw-off">Slide to block<b>››</b></span><span class="sw-l sw-on"><b>‹‹</b>Slide back to unblock</span><span class="sw-th"><svg class="lk" viewBox="0 0 24 24"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg></span></div></div>
+<div class="bc done" style="--c:#1d5a44"><div class="bc-top"><h3>Casinos &amp; betting</h3><span class="bc-bd"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg><span class="t-off">Open</span><span class="t-on">Blocked</span></span></div><p>Casino, betting and poker sites and apps.</p><div class="sw" aria-hidden="true"><span class="sw-fill"></span><span class="sw-l sw-off">Slide to block<b>››</b></span><span class="sw-l sw-on"><b>‹‹</b>Slide back to unblock</span><span class="sw-th"><svg class="lk" viewBox="0 0 24 24"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg></span></div></div>
+<div class="bc done" style="--c:#5a3a1c"><div class="bc-top"><h3>Spending</h3><span class="bc-bd"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg><span class="t-off">Open</span><span class="t-on">Blocked</span></span></div><p>Pay-later, quick loans and impulse credit.</p><div class="sw" aria-hidden="true"><span class="sw-fill"></span><span class="sw-l sw-off">Slide to block<b>››</b></span><span class="sw-l sw-on"><b>‹‹</b>Slide back to unblock</span><span class="sw-th"><svg class="lk" viewBox="0 0 24 24"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg></span></div></div>
+<div class="bc done" style="--c:#3d2a5e"><div class="bc-top"><h3>Doomscrolling</h3><span class="bc-bd"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg><span class="t-off">Open</span><span class="t-on">Blocked</span></span></div><p>Endless feeds and short videos – limited or gone.</p><div class="sw" aria-hidden="true"><span class="sw-fill"></span><span class="sw-l sw-off">Slide to block<b>››</b></span><span class="sw-l sw-on"><b>‹‹</b>Slide back to unblock</span><span class="sw-th"><svg class="lk" viewBox="0 0 24 24"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg></span></div></div>
+</div></div></div>
+</div></section>
 
 <section id="app"><div class="wrap">
 <div class="center reveal"><span class="eyebrow">On your phone</span>
@@ -285,6 +386,7 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 <div class="ic" style="margin:0 auto;width:64px;height:64px;font-size:30px">🔒</div>
 <h3>Your future self<br>will thank you</h3>
 <p>The only way out is waiting it out. That's the point.</p>
+<div class="sw sw-mini done" data-scrub aria-hidden="true"><span class="sw-fill"></span><span class="sw-l sw-off">Slide to lock<b>››</b></span><span class="sw-l sw-on">Locked · 30 days</span><span class="sw-th"><svg class="lk" viewBox="0 0 24 24"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg></span></div>
 </div>
 </div>
 </div></section>
@@ -294,6 +396,7 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 <div class="tile span2 reveal" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
 <div class="ic" style="margin:0 auto;width:64px;height:64px;font-size:30px">🧘</div>
 <h3>Go Zen</h3><p>One tap. Total focus.</p>
+<div class="sw sw-mini done" data-scrub aria-hidden="true"><span class="sw-fill"></span><span class="sw-l sw-off">Slide to go Zen<b>››</b></span><span class="sw-l sw-on">Zen on · 2 hours</span><span class="sw-th"><svg class="lk" viewBox="0 0 24 24"><path class="lk-s" d="M8 11V7.6a4 4 0 0 1 8 0V11"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/></svg></span></div>
 </div>
 <div class="tile span4 hl reveal" style="padding:44px">
 <span class="eyebrow">Zen mode</span>
@@ -416,6 +519,47 @@ const s=document.getElementById('appstore');if(s){const a=document.createElement
 const ip=document.getElementById('dev-iphone');if(ip){ip.classList.add('on');ip.querySelector('small').textContent='Available now'}
 const pill=document.getElementById('now-on');if(pill)pill.innerHTML='<b></b>Now on Android, iPhone, Windows and Mac';
 }).catch(()=>{});
+
+// Slide-to-block: while you scroll, each block slides to BLOCKED and turns from red to green.
+(()=>{
+const sl=document.querySelector('.sl');if(!sl)return;
+const cards=[...sl.querySelectorAll('.bc')],cats=[...sl.querySelectorAll('.sl-cats span')],minis=[...document.querySelectorAll('.sw[data-scrub]')];
+const cl=v=>v<0?0:v>1?1:v,hue=p=>((355+157*p)%360).toFixed(1);
+// how far a thumb can travel: the track width minus the thumb and its 5px insets
+const ro=new ResizeObserver(es=>es.forEach(e=>{const s=e.target;s.style.setProperty('--tx',Math.max(0,s.clientWidth-10-s.querySelector('.sw-th').offsetWidth)+'px')}));
+document.querySelectorAll('.sw').forEach(s=>ro.observe(s));
+// The sliders only move while the visitor scrolls, so they stay on with "reduce motion";
+// then they follow the scroll exactly (no easing) and the looping animations are off (see CSS).
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const set=(el,p)=>{const v=p.toFixed(3);if(el._v===v)return;el._v=v;el.style.setProperty('--sp',v);el.style.setProperty('--sh',hue(p));
+ if(p>.985)el.classList.add('done');else if(p<.94)el.classList.remove('done')};
+sl.classList.add('js');
+const run=sl.querySelector('.sl-run'),pin=sl.querySelector('.sl-pin'),stage=sl.querySelector('.sl-stage');
+const ring=sl.querySelector('.sl-ring'),mouth=sl.querySelector('.sl-mouth'),score=sl.querySelector('.sl-score'),cnt=sl.querySelector('.sl-n');
+const N=cards.length,A=.04,L=(.88-A)/N,C=182.2;let pt=0,P=0,raf=0,last=0,av='';
+// scale the pinned stage down on short screens so every block stays in view
+const fit=()=>{pt=parseFloat(getComputedStyle(pin).top)||0;stage.style.transform='';const k=(pin.clientHeight-32)/stage.offsetHeight;if(k<1)stage.style.transform=`scale(${k.toFixed(3)})`};
+const target=()=>{const r=run.getBoundingClientRect(),t=r.height-pin.offsetHeight;return t>0?cl((pt-r.top)/t):1};
+const mt=m=>{const r=m.getBoundingClientRect(),h=innerHeight;return cl((h*.9-r.top)/(h*.36))};
+const draw=()=>{let sum=0,n=0;
+ cards.forEach((c,i)=>{const p=cl((P-A-i*L)/(L*.8));set(c,p);sum+=p;if(p>.985)n++;c.classList.toggle('act',p>0&&p<1);
+  const w=cats[i];if(w&&w._v!==c._v){w._v=c._v;w.style.setProperty('--sp',c._v);w.classList.toggle('x',p>.985)}});
+ sl.style.setProperty('--sl',P.toFixed(3));
+ // the face, Calm Score and glow follow how much is blocked overall
+ const a=(sum/N).toFixed(3);
+ if(a!==av){av=a;sl.style.setProperty('--avg',a);sl.style.setProperty('--gh',hue(+a));
+  ring.style.strokeDashoffset=(C*(.88-.7*a)).toFixed(1);mouth.setAttribute('d',`M23 39Q32 ${(33+14*a).toFixed(1)} 41 39`);
+  score.textContent=Math.round(12+70*a);cnt.textContent=n;sl.classList.toggle('all',n===N)}
+ minis.forEach(m=>set(m,m._p))};
+const tick=now=>{raf=0;const k=calm.matches?1:1-Math.pow(.84,Math.min(64,last?now-last:16.7)/16.7);last=now;let moving=false;
+ const ease=(v,t)=>{const d=t-v;if(Math.abs(d)<.0005)return t;moving=true;return v+d*k};
+ P=ease(P,target());minis.forEach(m=>m._p=ease(m._p,mt(m)));draw();
+ if(moving)raf=requestAnimationFrame(tick);else last=0};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{fit();kick()});
+fit();P=target();minis.forEach(m=>m._p=mt(m));draw();
+if(document.fonts)document.fonts.ready.then(()=>{fit();kick()});
+})();
 </script>
 </body>
 </html>
