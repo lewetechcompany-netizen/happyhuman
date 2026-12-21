@@ -261,7 +261,7 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 @media(max-width:360px){.sw-l{font-size:12.5px}}
 @media(min-width:901px) and (max-height:820px){.bc p{display:none}}
 @media(prefers-reduced-motion:reduce){.bc.act{transform:none}.sl-ico{transform:rotate(var(--r,0deg))}}
-.trailer{max-width:980px;margin:26px auto 0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:#000;box-shadow:0 30px 90px rgba(0,0,0,.55)}.trailer video{display:block;width:100%;height:100%;background:#000;object-fit:cover}#trailer h2{margin:0}
+.trailer{max-width:980px;margin:26px auto 0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:#000;box-shadow:0 30px 90px rgba(0,0,0,.55)}.trailer video{display:block;width:100%;height:100%;background:#000;object-fit:cover}#trailer h2{margin:0}@media (max-width:820px) and (orientation:portrait){.trailer{aspect-ratio:9/16;max-width:min(92vw,calc(78vh*9/16));border-radius:22px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HappyHuman", "url": "https://happyhuman.info/", "downloadUrl": "https://play.google.com/store/apps/details?id=info.lewetech.happyhuman", "operatingSystem": "Android, Windows, macOS, Linux", "applicationCategory": "LifestyleApplication", "description": "Blocks adult content, gambling, quick loans and endless short videos on your phone and computer, with a strict mode you can't switch off until the timer ends.", "image": "https://happyhuman.info/img/icon.png", "offers": [{"@type": "Offer", "name": "Yearly", "price": "9.99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Lifetime", "price": "24.99", "priceCurrency": "EUR"}], "publisher": {"@type": "Organization", "name": "Lewe Tech Oy", "url": "https://happyhuman.info/"}}</script>
 <script type="application/ld+json" id="ld-video">{"@context": "https://schema.org", "@type": "VideoObject", "name": "HappyHuman – official trailer", "description": "Willpower has an off switch. HappyHuman doesn't. Blocks porn, casinos and betting, quick loans and endless Shorts and Reels, with a strict mode that can't be switched off until the timer ends, and a Zen mode that turns your phone into a minimalist phone.", "thumbnailUrl": ["https://happyhuman.info/media/trailer-poster.jpg"], "uploadDate": "2026-12-21T18:30:00+02:00", "duration": "PT57S", "contentUrl": "https://happyhuman.info/media/happyhuman-trailer.mp4", "publisher": {"@type": "Organization", "name": "Lewe Tech Oy", "url": "https://happyhuman.info/"}}</script>
@@ -312,9 +312,11 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 <section id="trailer" aria-labelledby="trailer-h" style="padding-bottom:20px"><div class="wrap center reveal">
 <h2 id="trailer-h">See it in <span class="serif gold">57 seconds.</span></h2>
 <div class="trailer"><video controls playsinline preload="none" poster="media/trailer-poster.jpg" aria-label="HappyHuman trailer">
+<source src="media/happyhuman-trailer-vertical-720.mp4" type="video/mp4" media="(max-width: 820px) and (orientation: portrait)">
 <source src="media/happyhuman-trailer-720.mp4" type="video/mp4" media="(max-width: 820px)">
 <source src="media/happyhuman-trailer.mp4" type="video/mp4">
 </video></div>
+<script>(function(){var v=document.querySelector("#trailer video");if(v&&window.matchMedia&&matchMedia("(max-width: 820px) and (orientation: portrait)").matches){v.poster="media/trailer-poster-vertical.jpg";}})();</script>
 <!--YT-LINK-->
 </div></section>
 
