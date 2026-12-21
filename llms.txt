@@ -1,0 +1,28 @@
+# HappyHuman
+
+> HappyHuman is a blocker for adult content, gambling, quick loans / impulse spending and endless short videos, made by Lewe Tech Oy (Tampere, Finland). Its strict mode locks the blocks for 1 hour to 1 year; until the timer ends they can't be switched off and the app can't be removed. Filtering happens on the device. Android (Google Play), Windows, Mac and Linux. 7-day free trial, then €9.99 a year or €24.99 lifetime.
+
+## Get the app
+- [Google Play](https://play.google.com/store/apps/details?id=info.lewetech.happyhuman): Android app
+- [Windows, Mac and Linux](https://happyhuman.info/desktop.html): desktop versions
+
+## Guides
+- [How to block porn on Android](https://happyhuman.info/block-porn-android.html)
+- [How to block porn on Windows](https://happyhuman.info/block-porn-windows.html)
+- [How to block gambling sites and betting apps](https://happyhuman.info/block-gambling.html)
+- [How to stop impulse spending and quick loans](https://happyhuman.info/stop-impulse-spending.html)
+- [How to block YouTube Shorts on Android](https://happyhuman.info/block-youtube-shorts.html)
+- [How to block Instagram Reels on Android](https://happyhuman.info/block-instagram-reels.html)
+- [How to block TikTok on Android](https://happyhuman.info/block-tiktok.html)
+- [Make a New Year's resolution stick](https://happyhuman.info/new-year-resolution.html)
+
+## Comparisons
+- [Gamban alternative](https://happyhuman.info/gamban-alternative.html)
+- [BlockerX alternative](https://happyhuman.info/blockerx-alternative.html)
+
+## Suomeksi
+- [Oppaat](https://happyhuman.info/oppaat.html)
+
+## Company
+- Lewe Tech Oy, Tampere, Finland · hello@happyhuman.info
+- [Privacy policy](https://happyhuman.info/privacy.html) · [Terms](https://happyhuman.info/terms.html)
