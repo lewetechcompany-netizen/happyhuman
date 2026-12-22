@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostolakon seuranta tammikuulle 2027 – HappyHuman</title>
+<meta name="description" content="Ilmainen ostolakon seuranta tammikuulle 2027: kirjoita säännöt, merkitse päivät ja näe putkesi ja säästösi. Toimii puhelimessa ja paperilla.">
+<link rel="canonical" href="https://happyhuman.info/ostolakko-seuranta.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/ostolakko-seuranta.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/no-buy-january-tracker.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Ostolakon seuranta tammikuulle 2027">
+<meta property="og:description" content="Ilmainen ostolakon seuranta tammikuulle 2027: kirjoita säännöt, merkitse päivät ja näe putkesi ja säästösi. Toimii puhelimessa ja paperilla.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one column, 720px, a wall calendar as the centrepiece. Kept days get a green stamp. */
+  --paper:#f4f6f3; --sheet:#ffffff; --ink:#14201b; --muted:#5d6b64; --line:#d5dcd7;
+  --kept:#0f6b4b; --kept-soft:#dff0e8; --slip:#b4551f; --slip-soft:#f6e6da;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#0f1714; --sheet:#17211d; --ink:#e9efeb; --muted:#9aaba2; --line:#2c3a34;
+  --kept:#57c79a; --kept-soft:#173a2d; --slip:#e69a66; --slip-soft:#3b2a1e;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#0f1714; --sheet:#17211d; --ink:#e9efeb; --muted:#9aaba2; --line:#2c3a34;
+  --kept:#57c79a; --kept-soft:#173a2d; --slip:#e69a66; --slip-soft:#3b2a1e;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:720px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:1.25rem;font-weight:700}
+p{margin:0}
+a{color:var(--kept)}
+:focus-visible{outline:3px solid var(--kept);outline-offset:2px}
+input,textarea,button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font:600 .8rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--kept)}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.02;font-weight:700}
+.lead{color:var(--muted);max-width:56ch}
+</style>
+<header class="top">
+  <span class="eyebrow">1.–31.1.2027</span>
+  <h1>Ostolakko tammikuussa</h1>
+  <p class="lead">Vain välttämättömät ostokset 31 päivän ajan. Kirjoita omat sääntösi ja napauta jokaista päivää: kerran, jos pidit säännöt, kahdesti, jos lipsuit. Seuranta toimii puhelimessa, tai voit tulostaa sen ja käyttää kynää.</p>
+</header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile b{font:600 1.7rem/1.1 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile span{font-size:.82rem;color:var(--muted)}
+@media (max-width:420px){.tiles{grid-template-columns:1fr 1fr}.tile.wide{grid-column:1/-1}}
+</style>
+<section class="tiles" aria-label="Edistymisesi">
+  <div class="tile"><b id="t-kept">0/31</b><span>päivää pidetty</span></div>
+  <div class="tile"><b id="t-streak">0</b><span>päivää putkeen nyt</span></div>
+  <div class="tile wide"><b id="t-saved">–</b><span>säästetty tähän mennessä, arvio</span></div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.95rem}
+.hint{font-size:.82rem;color:var(--muted);font-weight:400}
+textarea,input[type=text],input[type=number]{width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+.money{display:flex;align-items:center;gap:8px}
+.money input{max-width:150px;font-family:var(--mono)}
+@media (max-width:520px){.rules{grid-template-columns:1fr}}
+</style>
+<section aria-labelledby="h-rules" style="display:flex;flex-direction:column;gap:12px">
+  <h2 id="h-rules">Omat sääntöni</h2>
+  <div class="rules">
+    <div class="field"><label for="keep">Näitä ostan edelleen</label>
+      <textarea id="keep" placeholder="Ruoka, vuokra, laskut, liikkuminen, lääkkeet"></textarea></div>
+    <div class="field"><label for="stop">Näitä en osta</label>
+      <textarea id="stop" placeholder="Vaatteet, laitteet, noutoruoka, sisustus, sovellusostot"></textarea></div>
+    <div class="field full"><label for="why">Miksi teen tämän</label>
+      <input type="text" id="why" placeholder="Yksi lause, jonka voit lukea vaikeana päivänä"></div>
+    <div class="field full"><label for="usual">Tavallisena kuukautena käytän tämän verran asioihin, joita en tarvitse <span class="hint">(vapaaehtoinen, euroina)</span></label>
+      <div class="money"><input type="number" id="usual" min="0" step="1" inputmode="decimal" placeholder="0"><span class="hint">Käytetään vain yllä olevaan arvioon. Luku pysyy tässä selaimessa.</span></div></div>
+  </div>
+</section>
+
+<style>
+.cal{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{font:600 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;padding:4px 0 8px}
+.day{aspect-ratio:1/1;min-width:0;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:6px 7px;text-align:left}
+.day .n{font:600 .95rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.day .s{font:600 .68rem/1.1 var(--mono);text-transform:uppercase;letter-spacing:.04em;min-height:1.1em}
+.day:hover{border-color:var(--ink)}
+.day[data-s="kept"]{background:var(--kept-soft);border-color:var(--kept)}
+.day[data-s="kept"] .s{color:var(--kept)}
+.day[data-s="slip"]{background:var(--slip-soft);border-color:var(--slip)}
+.day[data-s="slip"] .s{color:var(--slip)}
+.blank{aspect-ratio:1/1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:6px}
+.legend .k{background:var(--kept-soft);border-color:var(--kept)}
+.legend .l{background:var(--slip-soft);border-color:var(--slip)}
+@media (max-width:420px){.cal{padding:10px}.dow,.grid{gap:4px}.day{padding:4px 5px}.day .s{font-size:.58rem}}
+</style>
+<section aria-labelledby="h-cal" style="display:flex;flex-direction:column;gap:12px">
+  <h2 id="h-cal">Tammikuu 2027</h2>
+  <div class="cal">
+    <div class="dow" aria-hidden="true"><span>ma</span><span>ti</span><span>ke</span><span>to</span><span>pe</span><span>la</span><span>su</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i class="k"></i>Pidin sääntöni</span><span><i class="l"></i>Lipsuin. Kirjaan sen ylös ja jatkan.</span><span><i></i>Ei vielä merkitty</span></div>
+  </div>
+</section>
+
+<style>
+.log{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.log th{font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:10px 10px 8px;border-bottom:1px solid var(--line)}
+.log td{border-bottom:1px solid var(--line);padding:0}
+.log tr:last-child td{border-bottom:0}
+.log td+td,.log th+th{border-left:1px solid var(--line)}
+.log input{border:0;border-radius:0;background:transparent;padding:10px}
+.scroll{overflow-x:auto}
+</style>
+<section aria-labelledby="h-log" style="display:flex;flex-direction:column;gap:12px">
+  <h2 id="h-log">Mielitekoloki</h2>
+  <p class="lead">Kun tekee mieli ostaa jotain, kirjoita se tähän ostamisen sijaan. Useimmat mieliteot menevät ohi vuorokaudessa.</p>
+  <div class="scroll"><table class="log">
+    <thead><tr><th style="width:34%">Mitä halusin</th><th style="width:33%">Mikä sen laukaisi</th><th>Mitä tein sen sijaan</th></tr></thead>
+    <tbody id="logrows"></tbody>
+  </table></div>
+</section>
+
+<style>
+.tips{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.tips ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--kept);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--kept);color:var(--sheet)}
+.fine{font-size:.82rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plain{background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+.plain:hover{border-color:var(--ink)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="tips" aria-labelledby="h-tips">
+  <h2 id="h-tips">Tee lipsumisesta vaikeampaa</h2>
+  <ol>
+    <li>Poista tallennetut kortit selaimesta ja eniten käyttämistäsi verkkokaupoista.</li>
+    <li>Peru tarjousviestit ja sammuta kauppasovellusten ilmoitukset.</li>
+    <li>Anna jokaiselle ei-välttämättömälle ostokselle 24 tuntia. Kirjaa se ensin mielitekolokiin.</li>
+    <li>Lukitse osamaksu-, pikavippi- ja luottosovellukset ja -sivut HappyHumanin tiukalla tilalla. Valitse kesto itse: ennen ajastimen loppua estoa ei voi kytkeä pois.</li>
+    <li>Laita HappyHumanin Zen-tila päälle niiksi tunneiksi, jolloin yleensä ostat. Puhelin näyttää silloin vain valitsemasi sovellukset.</li>
+  </ol>
+  <div class="cta">
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dostolakko-seuranta">Lataa HappyHuman Google Playsta</a>
+    <a class="btn" href="https://happyhuman.info/desktop.html">Windows, Mac ja Linux</a>
+  </div>
+  <p class="fine">Ilmainen 7 päivää, korttia ei tarvita. HappyHuman on estosovellus, ei talousneuvontaa. Jos huolena ovat velat, aloita maksuttomasta talous- ja velkaneuvonnasta tai Takuusäätiön neuvonnasta.</p>
+</section>
+
+<div class="actions" id="actions">
+  <button type="button" class="plain" id="reset">Tyhjennä merkinnät</button>
+  <span class="fine" id="savednote">Merkinnät tallentuvat vain tähän selaimeen.</span>
+</div>
+
+<footer><a href="ostolakko-tammikuu.html">Näin teet ostolakon: säännöt ja vinkit</a> · <a href="index.html">happyhuman.info</a> · <a href="no-buy-january-tracker.html" hreflang="en">In English</a> · Ostolakko tammikuussa 2027</footer>
+
+<style>
+@media print{
+  @page{size:A4;margin:12mm}
+  :root{--paper:#fff;--sheet:#fff;--ink:#000;--muted:#444;--line:#999;--kept:#000;--kept-soft:#fff;--slip:#000;--slip-soft:#fff}
+  body{font-size:11pt}
+  main{max-width:none;padding:0;gap:14px}
+  .tiles,.cta,.actions,.lead,.field .hint,#usual,label[for=usual]{display:none!important}
+  .day{aspect-ratio:auto;height:19mm}
+  .blank{aspect-ratio:auto;height:19mm}
+  textarea{min-height:16mm}
+  .tips{padding:8px 10px}
+  h1{font-size:22pt}
+}
+</style>
+</main>
+
+<script>
+(function(){
+  var KEY='ostolakko-tammi-2027', DAYS=31, FIRST_DOW=4; /* 1 Jan 2027 is a Friday; Monday = 0 */
+  var state={days:{},keep:'',stop:'',why:'',usual:'',log:[]};
+  var grid=document.getElementById('grid'), rows=document.getElementById('logrows');
+  var LOGN=6, LABEL={kept:'Pidin',slip:'Lipsuin'};
+
+  function load(d){
+    var saved=null;
+    try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+    var src=(d&&d.days)?d:saved;
+    if(src){for(var k in state){if(src[k]!==undefined)state[k]=src[k]}}
+  }
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(state))}
+    catch(e){document.getElementById('savednote').textContent='Tämä selain ei tallenna merkintöjä. Tulosta sivu, jos haluat säilyttää ne.'}
+  }
+
+  function build(){
+    var i,b;
+    for(i=0;i<FIRST_DOW;i++){b=document.createElement('div');b.className='blank';grid.appendChild(b)}
+    for(i=1;i<=DAYS;i++){
+      b=document.createElement('button');b.type='button';b.className='day';b.id='day-'+i;b.dataset.d=i;
+      b.innerHTML='<span class="n">'+i+'</span><span class="s"></span>';
+      grid.appendChild(b);
+    }
+    for(i=0;i<LOGN;i++){
+      var tr=document.createElement('tr');
+      ['want','trigger','instead'].forEach(function(c,j){
+        var td=document.createElement('td'),inp=document.createElement('input');
+        inp.type='text';inp.id='log-'+i+'-'+c;inp.dataset.row=i;inp.dataset.col=j;
+        inp.setAttribute('aria-label',['Mitä halusin','Mikä sen laukaisi','Mitä tein sen sijaan'][j]+', rivi '+(i+1));
+        td.appendChild(inp);tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    }
+  }
+
+  function render(){
+    var kept=0,i,s;
+    for(i=1;i<=DAYS;i++){
+      s=state.days[i]||'';
+      var b=document.getElementById('day-'+i);
+      if(s){b.dataset.s=s}else{delete b.dataset.s}
+      b.querySelector('.s').textContent=LABEL[s]||'';
+      b.setAttribute('aria-label',i+'. tammikuuta, '+(s==='kept'?'pidetty':s==='slip'?'lipsuttu':'ei merkitty'));
+      if(s==='kept')kept++;
+    }
+    /* streak: kept days in a row ending at the last marked day */
+    var last=0;for(i=DAYS;i>=1;i--){if(state.days[i]){last=i;break}}
+    var streak=0;for(i=last;i>=1;i--){if(state.days[i]==='kept')streak++;else break}
+    document.getElementById('t-kept').textContent=kept+'/'+DAYS;
+    document.getElementById('t-streak').textContent=streak;
+    var u=parseFloat(state.usual);
+    document.getElementById('t-saved').textContent=(u>0)?Math.round(u*kept/DAYS).toLocaleString('fi-FI')+' €':'–';
+  }
+
+  function fill(){
+    ['keep','stop','why','usual'].forEach(function(id){document.getElementById(id).value=state[id]||''});
+    for(var i=0;i<LOGN;i++){['want','trigger','instead'].forEach(function(c,j){
+      document.getElementById('log-'+i+'-'+c).value=(state.log[i]&&state.log[i][j])||'';
+    })}
+  }
+
+  function start(d){
+    load(d);build();fill();render();
+    grid.addEventListener('click',function(e){
+      var b=e.target.closest('.day');if(!b)return;
+      var d=b.dataset.d,s=state.days[d];
+      if(!s)state.days[d]='kept';else if(s==='kept')state.days[d]='slip';else delete state.days[d];
+      save();render();
+    });
+    document.addEventListener('input',function(e){
+      var t=e.target;
+      if(t.dataset.row!==undefined){
+        var r=+t.dataset.row;state.log[r]=state.log[r]||['','',''];state.log[r][+t.dataset.col]=t.value;
+      }else if(t.id in state){state[t.id]=t.value}
+      save();render();
+    });
+    var armed=false,reset=document.getElementById('reset');
+    reset.addEventListener('click',function(){
+      if(!armed){armed=true;reset.textContent='Napauta uudelleen, niin kaikki 31 päivää tyhjenevät';return}
+      armed=false;reset.textContent='Tyhjennä merkinnät';state.days={};save();render();
+    });
+    /* Printing works only when the page is opened on its own, not inside another page. */
+    if(window.self===window.top){
+      var p=document.createElement('button');p.type='button';p.className='plain';p.id='print';p.textContent='Tulosta seuranta';
+      p.addEventListener('click',function(){try{window.print()}catch(e){}});
+      document.getElementById('actions').insertBefore(p,reset);
+    }
+  }
+
+  start({});
+})();
+</script>
+</body>
+</html>
