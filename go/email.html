@@ -1,9 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HappyHuman on Google Play</title>
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url=https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Demail%26utm_medium%3Dwaitlist%26utm_campaign%3Dlaunch">
+<meta http-equiv="refresh" content="3;url=https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Demail%26utm_medium%3Dwaitlist%26utm_campaign%3Dlaunch">
 <link rel="icon" href="../img/icon.png">
-<script>location.replace("https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&referrer=utm_source%3Demail%26utm_medium%3Dwaitlist%26utm_campaign%3Dlaunch");</script>
+<script>
+// Counts the click (the link's name and the time, nothing about the visitor: Firestore "goClicks",
+// write-only) and goes on to Google Play, after 0.7 s at the latest.
+(function(){var u="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&referrer=utm_source%3Demail%26utm_medium%3Dwaitlist%26utm_campaign%3Dlaunch",done=false;function go(){if(!done){done=true;location.replace(u)}}
+try{var a=new Uint8Array(15);crypto.getRandomValues(a);var id=Array.prototype.map.call(a,function(b){return('0'+b.toString(16)).slice(-2)}).join('');
+var P='projects/happy-human-z8lr83/databases/(default)/documents';
+fetch('https://firestore.googleapis.com/v1/'+P+':commit?key=AIzaSyAV6Nxg7B4z46jN2Su1E9MDWtguUGrlf10',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+body:JSON.stringify({writes:[{update:{name:P+'/goClicks/'+id,fields:{name:{stringValue:"email"}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})}).then(go,go)}catch(e){}
+setTimeout(go,700)})();
+</script>
 </head><body style="font-family:system-ui,sans-serif;padding:2rem">
 <p>Opening HappyHuman on Google Play… <a href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Demail%26utm_medium%3Dwaitlist%26utm_campaign%3Dlaunch">Continue</a></p>
 </body></html>

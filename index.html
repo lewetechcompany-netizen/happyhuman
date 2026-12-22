@@ -456,6 +456,15 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 <div class="dev on">Linux<small>Available now</small></div>
 <div class="dev on">Chromebook<small>Via Google Play</small></div>
 </div>
+    <div class="reveal" id="iphone-waitlist" style="max-width:560px;margin:38px auto 0;text-align:center">
+      <h3 style="font-size:1.25rem;margin:0 0 8px">On iPhone?</h3>
+      <p style="opacity:.75;margin:0;line-height:1.6">HappyHuman for iPhone is in development. Leave your email and we'll write to you once, on the day it's out.</p>
+      <form id="wl-form" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+        <input id="wl-email" type="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email" style="flex:1 1 240px;min-width:0;padding:13px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:inherit;font:inherit;outline-offset:3px">
+        <button class="btn btn-gold" type="submit">Tell me when it's ready</button>
+      </form>
+      <p id="wl-note" aria-live="polite" style="font-size:.82rem;opacity:.65;margin:10px 0 0">We use your email for this one message only.</p>
+    </div>
 </div></section>
 
 <section id="pricing"><div class="wrap">
@@ -544,6 +553,26 @@ const ip=document.getElementById('dev-iphone');if(ip){ip.classList.add('on');ip.
 const pill=document.getElementById('now-on');if(pill)pill.innerHTML='<b></b>Now on Android, iPhone, Windows, Mac and Linux';
 }).catch(()=>{});
 
+// iPhone waitlist: the address goes to a write-only list (Firestore "waitlist"), stored once per address.
+(()=>{const f=document.getElementById('wl-form');if(!f)return;
+const note=document.getElementById('wl-note'),CONSENT=note.textContent.trim();
+const P='projects/happy-human-z8lr83/databases/(default)/documents';
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const email=document.getElementById('wl-email').value.trim().toLowerCase(),btn=f.querySelector('button');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>254){note.textContent='Please check the email address.';return}
+  btn.disabled=true;
+  try{
+    const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email));
+    const id=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,40);
+    const r=await fetch('https://firestore.googleapis.com/v1/'+P+':commit?key=AIzaSyAV6Nxg7B4z46jN2Su1E9MDWtguUGrlf10',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({writes:[{update:{name:P+'/waitlist/'+id,fields:{email:{stringValue:email},consent:{stringValue:CONSENT}}},
+        updateTransforms:[{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})});
+    // 409 = this address is already on the list: same answer, so the form tells nothing about who signed up.
+    if(!r.ok&&r.status!==409)throw new Error(r.status);
+    f.remove();note.style.opacity='1';
+    note.innerHTML="You're on the list. We'll email you once, on the day it's out. Have a Windows PC or a Mac? <a href=\"desktop.html\" style=\"color:inherit;text-decoration:underline\">HappyHuman already works there</a>.";
+  }catch(_){btn.disabled=false;note.textContent="That didn't go through. Please try again, or write to lewetech.company@gmail.com.";}
+});})();
 // Slide-to-block: while you scroll, each block slides to BLOCKED and turns from red to green.
 (()=>{
 const sl=document.querySelector('.sl');if(!sl)return;
