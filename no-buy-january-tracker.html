@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No-Buy January 2027 tracker – HappyHuman</title>
+<meta name="description" content="Free No-Buy January 2027 tracker: write your rules, mark each day, see your streak and what you didn't spend. Works on your phone or printed on paper.">
+<link rel="canonical" href="https://happyhuman.info/no-buy-january-tracker.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="No-Buy January 2027 tracker">
+<meta property="og:description" content="Free No-Buy January 2027 tracker: write your rules, mark each day, see your streak and what you didn't spend. Works on your phone or printed on paper.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one column, 720px, a wall calendar as the centrepiece. Kept days get a green stamp. */
+  --paper:#f4f6f3; --sheet:#ffffff; --ink:#14201b; --muted:#5d6b64; --line:#d5dcd7;
+  --kept:#0f6b4b; --kept-soft:#dff0e8; --slip:#b4551f; --slip-soft:#f6e6da;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#0f1714; --sheet:#17211d; --ink:#e9efeb; --muted:#9aaba2; --line:#2c3a34;
+  --kept:#57c79a; --kept-soft:#173a2d; --slip:#e69a66; --slip-soft:#3b2a1e;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#0f1714; --sheet:#17211d; --ink:#e9efeb; --muted:#9aaba2; --line:#2c3a34;
+  --kept:#57c79a; --kept-soft:#173a2d; --slip:#e69a66; --slip-soft:#3b2a1e;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:720px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:1.25rem;font-weight:700}
+p{margin:0}
+a{color:var(--kept)}
+:focus-visible{outline:3px solid var(--kept);outline-offset:2px}
+input,textarea,button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font:600 .8rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--kept)}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.02;font-weight:700}
+.lead{color:var(--muted);max-width:56ch}
+</style>
+<header class="top">
+  <span class="eyebrow">1 – 31 January 2027</span>
+  <h1>No-Buy January tracker</h1>
+  <p class="lead">Essentials only for 31 days. Write your own rules, then tap each day: once if you kept them, twice if you slipped. It works on your phone, or print it and use a pen.</p>
+</header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile b{font:600 1.7rem/1.1 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile span{font-size:.82rem;color:var(--muted)}
+@media (max-width:420px){.tiles{grid-template-columns:1fr 1fr}.tile.wide{grid-column:1/-1}}
+</style>
+<section class="tiles" aria-label="Your progress">
+  <div class="tile"><b id="t-kept">0/31</b><span>days kept</span></div>
+  <div class="tile"><b id="t-streak">0</b><span>days in a row now</span></div>
+  <div class="tile wide"><b id="t-saved">–</b><span>not spent so far, estimate</span></div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.95rem}
+.hint{font-size:.82rem;color:var(--muted);font-weight:400}
+textarea,input[type=text],input[type=number]{width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+.money{display:flex;align-items:center;gap:8px}
+.money input{max-width:150px;font-family:var(--mono)}
+@media (max-width:520px){.rules{grid-template-columns:1fr}}
+</style>
+<section aria-labelledby="h-rules" style="display:flex;flex-direction:column;gap:12px">
+  <h2 id="h-rules">My rules</h2>
+  <div class="rules">
+    <div class="field"><label for="keep">I keep buying</label>
+      <textarea id="keep" placeholder="Groceries, rent, bills, transport, medicine"></textarea></div>
+    <div class="field"><label for="stop">I don't buy</label>
+      <textarea id="stop" placeholder="Clothes, gadgets, takeaway, decor, in-app purchases"></textarea></div>
+    <div class="field full"><label for="why">Why I'm doing this</label>
+      <input type="text" id="why" placeholder="One sentence you can read on a hard day"></div>
+    <div class="field full"><label for="usual">In a normal month I spend this much on things I don't need <span class="hint">(optional, your own currency)</span></label>
+      <div class="money"><input type="number" id="usual" min="0" step="1" inputmode="decimal" placeholder="0"><span class="hint">Used only for the estimate above. It stays in this browser.</span></div></div>
+  </div>
+</section>
+
+<style>
+.cal{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{font:600 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;padding:4px 0 8px}
+.day{aspect-ratio:1/1;min-width:0;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:6px 7px;text-align:left}
+.day .n{font:600 .95rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.day .s{font:600 .68rem/1.1 var(--mono);text-transform:uppercase;letter-spacing:.04em;min-height:1.1em}
+.day:hover{border-color:var(--ink)}
+.day[data-s="kept"]{background:var(--kept-soft);border-color:var(--kept)}
+.day[data-s="kept"] .s{color:var(--kept)}
+.day[data-s="slip"]{background:var(--slip-soft);border-color:var(--slip)}
+.day[data-s="slip"] .s{color:var(--slip)}
+.blank{aspect-ratio:1/1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:6px}
+.legend .k{background:var(--kept-soft);border-color:var(--kept)}
+.legend .l{background:var(--slip-soft);border-color:var(--slip)}
+@media (max-width:420px){.cal{padding:10px}.dow,.grid{gap:4px}.day{padding:4px 5px}.day .s{font-size:.58rem}}
+</style>
+<section aria-labelledby="h-cal" style="display:flex;flex-direction:column;gap:12px">
+  <h2 id="h-cal">January 2027</h2>
+  <div class="cal">
+    <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i class="k"></i>Kept my rules</span><span><i class="l"></i>Slipped. Write it down and keep going.</span><span><i></i>Not marked yet</span></div>
+  </div>
+</section>
+
+<style>
+.log{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.log th{font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:10px 10px 8px;border-bottom:1px solid var(--line)}
+.log td{border-bottom:1px solid var(--line);padding:0}
+.log tr:last-child td{border-bottom:0}
+.log td+td,.log th+th{border-left:1px solid var(--line)}
+.log input{border:0;border-radius:0;background:transparent;padding:10px}
+.scroll{overflow-x:auto}
+</style>
+<section aria-labelledby="h-log" style="display:flex;flex-direction:column;gap:12px">
+  <h2 id="h-log">Urge log</h2>
+  <p class="lead">When you want to buy something, write it here instead. Most urges pass within a day.</p>
+  <div class="scroll"><table class="log">
+    <thead><tr><th style="width:34%">What I wanted</th><th style="width:33%">What set it off</th><th>What I did instead</th></tr></thead>
+    <tbody id="logrows"></tbody>
+  </table></div>
+</section>
+
+<style>
+.tips{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.tips ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--kept);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--kept);color:var(--sheet)}
+.fine{font-size:.82rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plain{background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+.plain:hover{border-color:var(--ink)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="tips" aria-labelledby="h-tips">
+  <h2 id="h-tips">Make slipping harder</h2>
+  <ol>
+    <li>Remove saved cards from your browser and from the shops you use most.</li>
+    <li>Unsubscribe from sale emails and turn off shop notifications.</li>
+    <li>Give every non-essential purchase 24 hours. Put it in the urge log first.</li>
+    <li>Lock pay-later, quick-loan and instant-credit apps and sites with HappyHuman's Strict mode. Pick how long, and there is no off switch until the timer ends.</li>
+    <li>Turn on Zen mode in HappyHuman for the hours you usually shop. Your phone then shows only the apps you chose.</li>
+  </ol>
+  <div class="cta">
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dno-buy-january-tracker">Get HappyHuman on Google Play</a>
+    <a class="btn" href="https://happyhuman.info/desktop.html">Windows, Mac and Linux</a>
+  </div>
+  <p class="fine">Free for 7 days, no card needed. HappyHuman is a blocker, not financial advice. If debt is the worry, a free debt counselling service in your country is the place to start.</p>
+</section>
+
+<div class="actions" id="actions">
+  <button type="button" class="plain" id="reset">Clear my marks</button>
+  <span class="fine" id="savednote">Your marks are saved in this browser only.</span>
+</div>
+
+<footer><a href="no-buy-january.html">How to do a No-Buy January: rules and tips</a> · <a href="index.html">happyhuman.info</a> · No-Buy January 2027 tracker</footer>
+
+<style>
+@media print{
+  @page{size:A4;margin:12mm}
+  :root{--paper:#fff;--sheet:#fff;--ink:#000;--muted:#444;--line:#999;--kept:#000;--kept-soft:#fff;--slip:#000;--slip-soft:#fff}
+  body{font-size:11pt}
+  main{max-width:none;padding:0;gap:14px}
+  .tiles,.cta,.actions,.lead,.field .hint,#usual,label[for=usual]{display:none!important}
+  .day{aspect-ratio:auto;height:19mm}
+  .blank{aspect-ratio:auto;height:19mm}
+  textarea{min-height:16mm}
+  .tips{padding:8px 10px}
+  h1{font-size:22pt}
+}
+</style>
+</main>
+
+<script>
+(function(){
+  var KEY='nobuy-jan-2027', DAYS=31, FIRST_DOW=4; /* 1 Jan 2027 is a Friday; Monday = 0 */
+  var state={days:{},keep:'',stop:'',why:'',usual:'',log:[]};
+  var grid=document.getElementById('grid'), rows=document.getElementById('logrows');
+  var LOGN=6, LABEL={kept:'Kept',slip:'Slip'};
+
+  function load(d){
+    var saved=null;
+    try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+    var src=(d&&d.days)?d:saved;
+    if(src){for(var k in state){if(src[k]!==undefined)state[k]=src[k]}}
+  }
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(state))}
+    catch(e){document.getElementById('savednote').textContent='This browser is not saving your marks. Print the page to keep them.'}
+  }
+
+  function build(){
+    var i,b;
+    for(i=0;i<FIRST_DOW;i++){b=document.createElement('div');b.className='blank';grid.appendChild(b)}
+    for(i=1;i<=DAYS;i++){
+      b=document.createElement('button');b.type='button';b.className='day';b.id='day-'+i;b.dataset.d=i;
+      b.innerHTML='<span class="n">'+i+'</span><span class="s"></span>';
+      grid.appendChild(b);
+    }
+    for(i=0;i<LOGN;i++){
+      var tr=document.createElement('tr');
+      ['want','trigger','instead'].forEach(function(c,j){
+        var td=document.createElement('td'),inp=document.createElement('input');
+        inp.type='text';inp.id='log-'+i+'-'+c;inp.dataset.row=i;inp.dataset.col=j;
+        inp.setAttribute('aria-label',['What I wanted','What set it off','What I did instead'][j]+', row '+(i+1));
+        td.appendChild(inp);tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    }
+  }
+
+  function render(){
+    var kept=0,i,s;
+    for(i=1;i<=DAYS;i++){
+      s=state.days[i]||'';
+      var b=document.getElementById('day-'+i);
+      if(s){b.dataset.s=s}else{delete b.dataset.s}
+      b.querySelector('.s').textContent=LABEL[s]||'';
+      b.setAttribute('aria-label','January '+i+', '+(s==='kept'?'kept':s==='slip'?'slipped':'not marked'));
+      if(s==='kept')kept++;
+    }
+    /* streak: kept days in a row ending at the last marked day */
+    var last=0;for(i=DAYS;i>=1;i--){if(state.days[i]){last=i;break}}
+    var streak=0;for(i=last;i>=1;i--){if(state.days[i]==='kept')streak++;else break}
+    document.getElementById('t-kept').textContent=kept+'/'+DAYS;
+    document.getElementById('t-streak').textContent=streak;
+    var u=parseFloat(state.usual);
+    document.getElementById('t-saved').textContent=(u>0)?Math.round(u*kept/DAYS).toLocaleString():'–';
+  }
+
+  function fill(){
+    ['keep','stop','why','usual'].forEach(function(id){document.getElementById(id).value=state[id]||''});
+    for(var i=0;i<LOGN;i++){['want','trigger','instead'].forEach(function(c,j){
+      document.getElementById('log-'+i+'-'+c).value=(state.log[i]&&state.log[i][j])||'';
+    })}
+  }
+
+  function start(d){
+    load(d);build();fill();render();
+    grid.addEventListener('click',function(e){
+      var b=e.target.closest('.day');if(!b)return;
+      var d=b.dataset.d,s=state.days[d];
+      if(!s)state.days[d]='kept';else if(s==='kept')state.days[d]='slip';else delete state.days[d];
+      save();render();
+    });
+    document.addEventListener('input',function(e){
+      var t=e.target;
+      if(t.dataset.row!==undefined){
+        var r=+t.dataset.row;state.log[r]=state.log[r]||['','',''];state.log[r][+t.dataset.col]=t.value;
+      }else if(t.id in state){state[t.id]=t.value}
+      save();render();
+    });
+    var armed=false,reset=document.getElementById('reset');
+    reset.addEventListener('click',function(){
+      if(!armed){armed=true;reset.textContent='Tap again to clear all 31 days';return}
+      armed=false;reset.textContent='Clear my marks';state.days={};save();render();
+    });
+    /* Printing works only when the page is opened on its own, not inside another page. */
+    if(window.self===window.top){
+      var p=document.createElement('button');p.type='button';p.className='plain';p.id='print';p.textContent='Print the tracker';
+      p.addEventListener('click',function(){try{window.print()}catch(e){}});
+      document.getElementById('actions').insertBefore(p,reset);
+    }
+  }
+
+  start({});
+})();
+</script>
+</body>
+</html>
