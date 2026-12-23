@@ -19,6 +19,7 @@
 - [How to turn your Android into a minimalist phone](https://happyhuman.info/minimalist-phone-android.html)
 - [Make a New Year's resolution stick](https://happyhuman.info/new-year-resolution.html)
 - [Why a lock works when willpower doesn't](https://happyhuman.info/why-a-lock-works.html): What studies on commitment devices, short pauses and fresh starts say, and how to use a lock well.
+- [Gambling cost calculator](https://happyhuman.info/gambling-cost-calculator.html): A free calculator that multiplies a typical week's gambling losses into a month, a year and five years; nothing typed leaves the browser.
 
 ## Comparisons
 - [Gamban alternative](https://happyhuman.info/gamban-alternative.html)
