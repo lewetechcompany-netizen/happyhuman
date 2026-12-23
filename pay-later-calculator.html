@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay-later calculator: what small instalments add up to</title>
+<meta name="description" content="Free calculator: see what your pay-in-3 purchases take from each month once the plans overlap, and what they cost in a year. Nothing leaves your browser.">
+<link rel="canonical" href="https://happyhuman.info/pay-later-calculator.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/pay-later-calculator.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/maksa-myohemmin-laskuri.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Pay-later calculator: what small instalments add up to – HappyHuman">
+<meta property="og:description" content="Free calculator: see what your pay-in-3 purchases take from each month once the plans overlap, and what they cost in a year. Nothing leaves your browser.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pay-later calculator", "description": "Free calculator: see what your pay-in-3 purchases take from each month once the plans overlap, and what they cost in a year. Nothing leaves your browser.", "url": "https://happyhuman.info/pay-later-calculator.html", "inLanguage": "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero"><h1>What do your pay-later purchases add up to?</h1><p>Each instalment looks small. When you buy every month, the plans overlap. See what that takes from your account. What you enter stays in your browser.</p></section>
+<style>
+.hhc{max-width:760px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.hhc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:10px 0 4px}
+.hhc label output{font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400;white-space:nowrap;margin-left:12px}
+.hhc input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.hhc input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
+.hhc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+.hhc .res div{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.hhc .res b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.hhc .res span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.hhc .res .hl{background:var(--ink);border-color:var(--ink);color:#fff}.hhc .res .hl span{color:#d9d4ca}
+.hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<section class="hhc" aria-live="polite">
+<label for="pl-n">Pay-later purchases per month <output id="pl-no">3</output></label>
+<input type="range" id="pl-n" min="0" max="30" step="1" value="3">
+<label for="pl-a">Average purchase (in your currency)</label>
+<input type="number" id="pl-a" min="0" max="10000" step="5" value="60" inputmode="numeric">
+<label for="pl-r">Out of ten, how many would you skip if you had to wait until tomorrow? <output id="pl-ro">4 / 10</output></label>
+<input type="range" id="pl-r" min="0" max="10" step="1" value="4">
+<div class="res">
+<div><b id="pl-1">60</b><span>to pay in month 1</span></div>
+<div><b id="pl-2">120</b><span>to pay in month 2</span></div>
+<div class="hl"><b id="pl-3">180</b><span>to pay every month from month 3</span></div>
+<div><b id="pl-4">2,160</b><span>purchases in a year</span></div>
+<div><b id="pl-5">864</b><span>of that you would have skipped</span></div>
+</div>
+<p><button class="btn" id="pl-share" type="button">Copy a link to this result</button> <span id="pl-cp" class="small"></span></p>
+<p class="small">Assumes three equal monthly instalments, the first one paid when you buy, and the same purchases every month. Interest and late fees are not included.</p>
+</section>
+<section class="doc">
+<p class="crumbs"><a href="guides.html">Guides</a> › Pay-later calculator · <a href="maksa-myohemmin-laskuri.html" hreflang="fi">Suomeksi</a></p>
+<h2>Why it feels cheaper than it is</h2>
+<p>One purchase of 60 split in three costs 20 today. Make three of those every month and the first month costs 60, the second 120 and every month after that 180. That is the full price of the month&#x27;s purchases. Splitting the payments only moved the start.</p>
+<h2>Three ways to bring the number down</h2>
+<ol>
+<li><b>Let the running plans end first.</b> Make no new pay-later purchases until the last instalment is paid. With three-month plans that takes two months.</li>
+<li><b>Wait 24 hours.</b> Leave the item in the basket and decide tomorrow.</li>
+<li><b>Remove the button.</b> Delete saved cards and block the pay-later apps and sites for the days when you slip.</li>
+</ol>
+<p>Each step is explained in <a href="stop-impulse-spending.html">How to stop impulse spending and quick loans</a>. For a whole month off, see <a href="no-buy-january.html">No-Buy January</a> and its <a href="no-buy-january-tracker.html">free 31-day tracker</a>.</p>
+<h2>If you are behind on payments</h2>
+<p>Talk to a free debt advice service before you take new credit. In the UK, <a href="https://www.stepchange.org" target="_blank" rel="noopener">StepChange</a> is a debt charity that gives free advice. In Finland, the state&#x27;s financial and debt counselling is free and confidential (<a href="https://oikeus.fi/talousjavelkaneuvonta/en" target="_blank" rel="noopener">oikeus.fi</a>).</p>
+<div class="cta"><h2>Block pay-later with HappyHuman</h2>
+<p>HappyHuman blocks pay-later services, quick loans and impulse credit on your phone and your computer. Set a timer from 1 hour to 1 year. While it runs there is no PIN and no pause. Filtering happens on your device.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
+<p class="small">7 days free, no card needed.</p></div>
+</section>
+<script>
+(function(){
+var T={"locale": "en", "copied": "Link copied"};
+var nf=new Intl.NumberFormat(T.locale,{maximumFractionDigits:0});
+function $(i){return document.getElementById(i);}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v||0));}
+var n=$('pl-n'),a=$('pl-a'),r=$('pl-r'),q=new URLSearchParams(location.search);
+if(q.has('n'))n.value=clamp(parseInt(q.get('n'),10),0,30);
+if(q.has('a'))a.value=clamp(parseInt(q.get('a'),10),0,10000);
+if(q.has('r'))r.value=clamp(parseInt(q.get('r'),10),0,10);
+function calc(){
+ var c=+n.value,m=c*clamp(parseFloat(a.value),0,10000),k=+r.value;
+ $('pl-no').textContent=c;$('pl-ro').textContent=k+' / 10';
+ $('pl-1').textContent=nf.format(m/3);
+ $('pl-2').textContent=nf.format(m*2/3);
+ $('pl-3').textContent=nf.format(m);
+ $('pl-4').textContent=nf.format(m*12);
+ $('pl-5').textContent=nf.format(m*12*k/10);
+ $('pl-cp').textContent='';
+}
+[n,a,r].forEach(function(e){e.addEventListener('input',calc);});calc();
+$('pl-share').addEventListener('click',function(){
+ var url=location.origin+location.pathname+'?n='+n.value+'&a='+clamp(parseInt(a.value,10),0,10000)+'&r='+r.value;
+ try{navigator.clipboard.writeText(url).then(function(){$('pl-cp').textContent=T.copied;},function(){$('pl-cp').textContent=url;});}
+ catch(e){$('pl-cp').textContent=url;}
+});
+})();
+</script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+</body></html>
