@@ -21,6 +21,7 @@
 - [Why a lock works when willpower doesn't](https://happyhuman.info/why-a-lock-works.html): What studies on commitment devices, short pauses and fresh starts say, and how to use a lock well.
 - [Gambling cost calculator](https://happyhuman.info/gambling-cost-calculator.html): A free calculator that multiplies a typical week's gambling losses into a month, a year and five years; nothing typed leaves the browser.
 - [Pay-later calculator](https://happyhuman.info/pay-later-calculator.html): A free calculator that shows what overlapping pay-in-3 instalments take from each month and what the purchases cost in a year.
+- [How to block Klarna, Afterpay and other pay-later apps](https://happyhuman.info/block-klarna-afterpay.html): Four ways to stop using pay-later apps: switch credit off inside Klarna, deactivate Afterpay, remove saved payments, and lock the apps for a set time.
 
 ## Comparisons
 - [Gamban alternative](https://happyhuman.info/gamban-alternative.html)
