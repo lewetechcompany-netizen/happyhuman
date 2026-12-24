@@ -1,6 +1,6 @@
 # HappyHuman
 
-> HappyHuman is a blocker for adult content, gambling, quick loans / impulse spending and endless short videos, made by Lewe Tech Oy (Finland). Its strict mode locks the blocks for 1 hour to 1 year; until the timer ends they can't be switched off and the app can't be removed. Zen mode turns the phone into a minimalist phone: only the apps the user picks open for 1 hour to 1 month, and it can't be ended early (calls and emergency calls always work); Minimalist phone is the same calm, text-only home screen without a lock. Filtering happens on the device. Android (Google Play), Windows, Mac and Linux. 7-day free trial, then €9.99 a year or €24.99 lifetime.
+> HappyHuman is a blocker for adult content, gambling, quick loans / impulse spending and endless short videos, made by Lewe Tech Oy (Finland). Its strict mode locks the blocks for 1 hour to 1 year; until the timer ends they can't be switched off and the app can't be removed. Zen mode turns the phone into a minimalist phone: only the apps the user picks open for 1 hour to 1 month, and it can't be ended early (calls and emergency calls always work); Minimalist phone is the same calm, text-only home screen without a lock. Filtering happens on the device. Android (Google Play), Windows, Mac and Linux. 7-day free trial, then €19.99 a year or €49.99 lifetime.
 
 ## Get the app
 - [Google Play](https://play.google.com/store/apps/details?id=info.lewetech.happyhuman): Android app
