@@ -18,7 +18,7 @@
 </head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
 <main>
-<section class="hero"><h1>How to block porn on Windows 10 and 11</h1><p>A free family DNS filter blocks adult websites for the whole computer. Two more settings close the most common gaps.</p></section>
+<section class="hero"><h1>How to block porn on Windows 10 and 11</h1><p>A free family DNS filter blocks adult websites for the whole computer. Two more settings close the most common gaps, and one free trick makes the block hard to undo.</p></section>
 <section class="doc">
 <p class="crumbs"><a href="guides.html">Guides</a> › How to block porn on Windows 10 and 11</p>
 <h2>1. Set a family DNS filter on every network</h2>
@@ -43,16 +43,33 @@
 <h2>3. Turn on SafeSearch</h2>
 <p>Set Google to <b>Filter</b> at <span class="path">google.com/safesearch</span>, and choose <b>Strict</b> under SafeSearch in Bing's settings.</p>
 
-<h2>4. Check that the filter works</h2>
+<h2>4. Give up the administrator password</h2>
+<p>This is the strongest free step, and an easy one to miss. On a standard Windows account you can't change the DNS settings or install most programs without an administrator's password. So let someone else hold that password.</p>
+<ol>
+<li>Check first that your files are backed up and that the person can reach the computer when an update or a new program needs the password.</li>
+<li>Open <span class="path">Settings › Accounts › Other users</span> and add a new local account. On Windows 10 the page is called <b>Family &amp; other users</b>.</li>
+<li>Select the new account, choose <b>Change account type</b> and set it to <b>Administrator</b>. The person you trust sets its password.</li>
+<li>Sign in to that new account and change your own account to <b>Standard User</b> the same way.</li>
+</ol>
+<p>Do steps 1–3 of this guide before you switch. Never leave the computer without a working administrator account, or you can lock yourself out of repairs. More on what a standard account can and can't do: <a href="https://cleanbrowsing.org/learn/configure-standard-user-windows" target="_blank" rel="noopener">CleanBrowsing</a>.</p>
+
+<h2>5. Check that the filter works</h2>
 <p>Open <b>Command Prompt</b>, type <span class="path">ipconfig /flushdns</span> and press Enter, so that old lookups are forgotten. Close every browser window, open the browser again and try an adult site you know. It should fail to load. Repeat the test in each browser on the computer and on each network you use.</p>
 <p>If a site still opens, the browser is usually using its own secure DNS (step 2), or a VPN is running. To cover your phone too, see <a href="block-porn-android.html">How to block porn on Android</a>.</p>
 
 <h2>Why it still slips</h2>
-<p>On your own computer you are the administrator, so every one of these settings can be reversed in a minute. Private windows, a second browser or a VPN app can also get around them. That works on a calm afternoon and fails late at night.</p>
+<p>If you are the administrator of your own computer, each of the first three settings can be reversed in a minute. A second browser or a VPN app can also get around them. That works on a calm afternoon and fails late at night. Step 4 fixes most of it, but it needs another person and makes everyday updates slower.</p>
 <p>Comparing apps? See how HappyHuman differs from <a href="cold-turkey-alternative.html">Cold Turkey</a> and <a href="blockerx-alternative.html">BlockerX</a>.</p>
+<h2>Common questions</h2>
+<h3>Does the filter work in private windows?</h3>
+<p>Yes, if the browser uses the computer's own DNS (step 2). The filter doesn't look at the window, only at which site is being opened.</p>
+<h3>Can I set the filter on my router instead?</h3>
+<p>Yes. Enter the same addresses in the router's DNS settings and every device on that Wi-Fi is covered. It stops working when the laptop is on another network or a phone hotspot, so set it on the computer too.</p>
+<h3>Is Microsoft Family Safety an option?</h3>
+<p>It is built for a parent and a child: one account manages the other. For your own computer, the standard account in step 4 does a similar job with less setup.</p>
 <div class="cta"><h2>Make the block stick with HappyHuman</h2>
 <p>HappyHuman for Windows runs as a background service that starts with the computer. It filters website lookups on every network adapter, switches on SafeSearch and YouTube Restricted Mode through the browsers' own settings, blocks secure-DNS tricks, switches off private windows and closes VPN apps that try to get around the filter. Strict mode keeps running offline and ignores clock changes, and while it is on HappyHuman can't be removed. One purchase covers your phone and your computers.</p>
-<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dblock-porn-windows" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
+<p><a class="btn" href="desktop.html">Get it for Windows</a><a class="btn alt" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dblock-porn-windows" target="_blank" rel="noopener">Get it on Google Play</a></p>
 <p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
 </main>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
