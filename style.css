@@ -25,3 +25,7 @@ section h2.center,section>h2.center{font-size:clamp(30px,4vw,40px);margin:56px 0
 @media(max-width:640px){nav a{margin-left:12px;font-size:14px}nav a:nth-child(2),nav a:nth-child(4){display:none}.btn.alt{margin:10px 0 0}}
 .g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.faq{max-width:760px}
 .trailer{max-width:980px;margin:26px auto 0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:#000;box-shadow:0 30px 90px rgba(0,0,0,.55)}.trailer video{display:block;width:100%;height:100%;background:#000}
+
+/* Download button that stays in view on phones */
+.hh-sticky{display:none}
+@media (max-width:760px){.hh-sticky{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;background:#15181D;color:#fff;text-align:center;font-weight:700;text-decoration:none;padding:15px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18)}body:has(.hh-sticky){padding-bottom:84px}}
