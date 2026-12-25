@@ -1,6 +1,6 @@
 # HappyHuman
 
-> HappyHuman is a blocker for adult content, gambling, quick loans / impulse spending and endless short videos, made by Lewe Tech Oy (Finland). Its strict mode locks the blocks for 1 hour to 1 year; until the timer ends they can't be switched off and the app can't be removed. Zen mode turns the phone into a minimalist phone: only the apps the user picks open for 1 hour to 1 month, and it can't be ended early (calls and emergency calls always work); Minimalist phone is the same calm, text-only home screen without a lock. Filtering happens on the device. Android (Google Play), Windows, Mac and Linux. 7-day free trial, then €19.99 a year or €49.99 lifetime.
+> HappyHuman is a blocker for adult content, gambling, quick loans / impulse spending and endless short videos, made by Lewe Tech Oy (Finland). Its strict mode locks the blocks for 1 hour to 1 year; until the timer ends they can't be switched off and the app can't be removed. Zen mode turns the phone into a minimalist phone: only the apps the user picks open for 1 hour to 1 month, and it can't be ended early (calls and emergency calls always work); Minimalist phone is the same calm, text-only home screen without a lock. Filtering happens on the device. Android (Google Play), Windows, Mac and Linux. 7-day free trial, then €19.99 a year or €49.99 lifetime; a family plan for five people is €44.99 a year or €99.99 lifetime.
 
 ## Get the app
 - [Google Play](https://play.google.com/store/apps/details?id=info.lewetech.happyhuman): Android app
@@ -10,11 +10,12 @@
 - [How to block porn on Android](https://happyhuman.info/block-porn-android.html)
 - [How to block porn on Windows](https://happyhuman.info/block-porn-windows.html)
 - [How to block gambling sites and betting apps](https://happyhuman.info/block-gambling.html)
+- [Monzo gambling block: how to turn it on and what it misses](https://happyhuman.info/monzo-gambling-block.html): Cooldown from 2 days to 1 year, card payments only, and how to close the gaps.
 - [How to stop impulse spending and quick loans](https://happyhuman.info/stop-impulse-spending.html)
 - [No-Buy January 2027: rules and a free tracker](https://happyhuman.info/no-buy-january.html): How to do a no-buy month: write your own rules, track 31 days and lock the pay-later and quick-loan apps that make slipping easy.
 - [No-Buy January 2027 tracker](https://happyhuman.info/no-buy-january-tracker.html): A free 31-day tracker that works in the browser and prints on one page; marks are saved only in the visitor's browser.
 - [How to block YouTube Shorts on Android](https://happyhuman.info/block-youtube-shorts.html)
-- [How to block Instagram Reels on Android](https://happyhuman.info/block-instagram-reels.html)
+- [How to block or lock Instagram Reels on Android](https://happyhuman.info/block-instagram-reels.html)
 - [How to block TikTok on Android](https://happyhuman.info/block-tiktok.html)
 - [How to turn your Android into a minimalist phone](https://happyhuman.info/minimalist-phone-android.html)
 - [Make a New Year's resolution stick](https://happyhuman.info/new-year-resolution.html)
@@ -35,7 +36,7 @@
 - [Oppaat](https://happyhuman.info/oppaat.html)
 
 ## Company
-- Lewe Tech Oy, Finland · hello@happyhuman.info
+- Lewe Tech Oy, Finland · support@happyhuman.info
 - [Privacy policy](https://happyhuman.info/privacy.html) · [Terms](https://happyhuman.info/terms.html)
 
 ## Guides in other languages
