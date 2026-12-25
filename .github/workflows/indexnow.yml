@@ -1,0 +1,24 @@
+# Tells Bing, Yandex and other IndexNow engines about the site's pages.
+name: indexnow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap*.xml']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs
+        run: |
+          sleep 90   # let GitHub Pages publish first
+          python3 - <<'PY'
+          import glob, json, re, urllib.request
+          urls = sorted({u for f in glob.glob('sitemap*.xml') for u in re.findall(r'<loc>(https://happyhuman\.info/[^<]*)</loc>', open(f).read()) if not u.endswith('.xml')})
+          key = 'f5437e5e3438052ec4f9ccbec2165564'
+          body = json.dumps({'host': 'happyhuman.info', 'key': key, 'keyLocation': f'https://happyhuman.info/{key}.txt', 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', body, {'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print(len(urls), 'urls ->', r.status)
+          PY
