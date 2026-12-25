@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HappyHuman – Get Premium</title>
-<meta name="description" content="HappyHuman Premium: Yearly €19.99 or Lifetime €49.99. One plan for your phone and computer.">
+<meta name="description" content="HappyHuman Premium: Yearly €19.99 or Lifetime €49.99, Family for five €44.99 or €99.99. One plan for your phone and computer.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -75,6 +75,17 @@ footer a{color:var(--muted)}
     <span class="pt"><b>Lifetime</b><span class="badge">BEST VALUE</span><small>Pay once, protected forever. No subscription.</small></span>
     <span class="price">€49.99</span>
   </button>
+  <button class="plan" data-plan="family" type="button">
+    <span class="dot"></span>
+    <span class="pt"><b>Family Yearly</b><span class="badge">UP TO 5 PEOPLE</span><small>For you and 4 more people, each with their own account. Billed yearly. Cancel anytime.</small></span>
+    <span class="price">€44.99</span>
+  </button>
+  <button class="plan" data-plan="family_lifetime" type="button">
+    <span class="dot"></span>
+    <span class="pt"><b>Family Lifetime</b><span class="badge">UP TO 5 PEOPLE</span><small>For you and 4 more people. Pay once, no subscription.</small></span>
+    <span class="price">€99.99</span>
+  </button>
+  <div class="box" id="famphone" hidden><strong>Family is bought in the Android app.</strong> Open HappyHuman on an Android phone, choose Family on the plan page and pay with Google Play. It then works on your computers too: sign in with the same account and tap Restore purchases. The people you invite can use it on their own phones and computers.</div>
 
   <div class="acct" id="acct" hidden>
     <div id="signin">
@@ -115,12 +126,16 @@ footer a{color:var(--muted)}
 (function () {
   var PRICES = {
     yearly: 'pri_01m822c9mbf1jfg848mtz1rj8x',
-    lifetime: 'pri_01m822e8ztyc4dqj1twb3h1q44'
+    lifetime: 'pri_01m822e8ztyc4dqj1twb3h1q44',
+    // Empty = not sold here yet: the page then tells how to buy it in the Android app. Fill these in only after the
+    // prices exist in Paddle AND hhPaddleWebhook knows them, otherwise a buyer pays and gets nothing.
+    family: '',
+    family_lifetime: ''
   };
   var q = new URLSearchParams(location.search);
   var uid = (q.get('uid') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 128);
   var email = (q.get('email') || '').slice(0, 200);
-  var plan = q.get('plan') === 'lifetime' ? 'lifetime' : 'yearly';
+  var plan = PRICES.hasOwnProperty(q.get('plan')) ? q.get('plan') : 'yearly';
   var status = document.getElementById('status');
   var buy = document.getElementById('buy');
 
@@ -134,6 +149,9 @@ footer a{color:var(--muted)}
     document.querySelectorAll('.plan').forEach(function (b) {
       b.classList.toggle('on', b.dataset.plan === p);
     });
+    var here = !!PRICES[p];
+    document.getElementById('famphone').hidden = here;
+    buy.hidden = !here;
   }
   document.querySelectorAll('.plan').forEach(function (b) {
     b.addEventListener('click', function () { select(b.dataset.plan); });
@@ -263,7 +281,7 @@ footer a{color:var(--muted)}
   });
 
   buy.addEventListener('click', function () {
-    if (!uid) return;
+    if (!uid || !PRICES[plan]) return;
     var opts = {
       items: [{ priceId: PRICES[plan], quantity: 1 }],
       customData: { uid: uid, plan: plan },
