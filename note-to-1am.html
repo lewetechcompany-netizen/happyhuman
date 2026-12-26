@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leave yourself a note for 1 a.m. – HappyHuman</title>
+<meta name="description" content="Write one sentence while you are calm. Your own calendar shows it back to you every night for a month. Free, made in your browser.">
+<link rel="canonical" href="https://happyhuman.info/note-to-1am.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Leave yourself a note for 1 a.m.">
+<meta property="og:description" content="Write one sentence while you are calm. Your own calendar shows it back to you every night for a month. Free, made in your browser.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.doc .path{background:#efe9de;border-radius:6px;padding:1px 6px;font-size:15px}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+.maker{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;margin:24px 0}
+#cv{width:240px;height:auto;border-radius:28px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.ctl{flex:1;min-width:260px;max-width:380px}.ctl button.chip{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:inherit;cursor:pointer;color:inherit}
+.ctl button.chip[aria-pressed=true]{border-color:currentColor;font-weight:600}
+.ctl textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:14px;border:1px solid var(--line)}
+.ctl .btn{border:0;cursor:pointer;margin:10px 8px 0 0;font:inherit}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Leave yourself a note for 1 a.m.", "description": "Write one sentence while you are calm. Your own calendar shows it back to you every night for a month. Free, made in your browser.", "url": "https://happyhuman.info/note-to-1am.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero"><h1>Leave yourself a note for 1 a.m.</h1><p>Right now you know what matters. Tell the tired you, in your own words. The note comes back at night, when you need it.</p></section>
+<div class="maker"><div class="ctl">
+<p><label for="note">What should tonight's you remember?</label><br><textarea id="note" rows="3" maxlength="140" placeholder="Put the phone down. I want you rested."></textarea></p>
+<p><label for="at">Show it at </label><select id="at"><option value="23">23:00</option><option value="00">00:00</option><option value="01" selected>01:00</option><option value="02">02:00</option></select></p>
+<button class="btn" id="save" type="button">Add to my calendar</button>
+<p class="small" id="done" role="status"></p>
+<p class="small">Free. Downloads a calendar file with 31 nightly reminders. Open it and add it to your calendar. Delete the event whenever you like. Your words are not sent to us; if your calendar syncs online, it stores them like any other event.</p>
+</div></div>
+<section class="doc">
+<h2>When a note isn't enough</h2>
+<p>Some nights you swipe the reminder away. That doesn't make you weak. It means the choice has to be made before the night starts. HappyHuman locks it with a timer: <a href="app-blocker-you-cant-turn-off.html">see how strict mode works</a>. Or put the sentence on your <a href="lock-screen.html">lock screen</a>.</p>
+<div class="cta"><h2>Give tomorrow morning back to yourself</h2><p>Block what keeps you up on Android, and lock it in.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dnote-1am" target="_blank" rel="noopener">Get it on Google Play</a></p>
+<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
+<script>
+(function(){
+var n=document.getElementById('note'),at=document.getElementById('at');
+function p(v){return String(v).padStart(2,'0')}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function fold(line){var out='',len=0;Array.from(line).forEach(function(ch){var b=new Blob([ch]).size;if(len+b>73){out+='\r\n ';len=1}out+=ch;len+=b});return out}
+function day(d){return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())}
+document.getElementById('save').onclick=function(){
+var t=n.value.trim()||n.placeholder,h=+at.value,now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,0,0);
+if(d<=now)d.setDate(d.getDate()+1);
+var stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HappyHuman//Note//EN','BEGIN:VEVENT','UID:'+now.getTime()+'@happyhuman.info','DTSTAMP:'+stamp,'DTSTART:'+day(d)+'T'+p(h)+'0000','DURATION:PT10M','RRULE:FREQ=DAILY;COUNT=31','SUMMARY:'+esc(t),'DESCRIPTION:A note from you. happyhuman.info/note-to-1am','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='note-to-1am.ics';document.body.appendChild(a);a.click();a.remove();
+document.getElementById('done').textContent='Saved. Open the file to add it to your calendar.'};
+})();
+</script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+</body></html>
