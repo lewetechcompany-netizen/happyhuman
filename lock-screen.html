@@ -7,6 +7,7 @@
 <meta property="og:description" content="Make a free phone wallpaper with the sentence you need to see when you reach for your phone at night. Made in your browser, nothing is sent anywhere.">
 <meta property="og:image" content="https://happyhuman.info/img/feature.png">
 <link rel="stylesheet" href="style.css">
+<script src="tools-lang.js"></script>
 <style>
 .doc ol li,.doc ul li{margin:6px 0}
 .doc .path{background:#efe9de;border-radius:6px;padding:1px 6px;font-size:15px}
@@ -25,43 +26,44 @@
 </head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
 <main>
-<section class="hero"><h1>What do you wish you'd hear at 1 a.m.?</h1><p>You know what you want at noon. At night you forget. Put one sentence on your lock screen, so the calm you gets a word in.</p></section>
+<section class="hero"><h1 data-t="s0">What do you wish you'd hear at 1 a.m.?</h1><p data-t="s1">You know what you want at noon. At night you forget. Put one sentence on your lock screen, so the calm you gets a word in.</p></section>
 <div class="maker">
 <canvas id="cv" width="1170" height="2532" role="img" aria-label="Preview of your wallpaper"></canvas>
 <div class="ctl">
 <div id="chips"></div>
-<p><label for="own">Or write your own:</label><br><textarea id="own" rows="3" maxlength="90" placeholder="Something only you would say to you"></textarea></p>
-<p>Mood: <select id="mood"><option value="night">Late night</option><option value="dawn">First light</option><option value="forest">Deep forest</option></select></p>
-<button class="btn" id="save" type="button">Save wallpaper</button><button class="btn alt" id="share" type="button" hidden>Share</button>
-<p class="small">Free. Made on your device, nothing is sent anywhere. Then set it as your lock screen from your photos.</p>
+<p><label for="own" data-t="s8">Or write your own:</label><br><textarea id="own" rows="3" maxlength="90" placeholder="Something only you would say to you" data-ph="s9"></textarea></p>
+<p><span data-t="s10">Mood:</span> <select id="mood"><option value="night" data-t="s11">Late night</option><option value="dawn" data-t="s12">First light</option><option value="forest" data-t="s13">Deep forest</option></select></p>
+<button class="btn" id="save" type="button" data-t="s14">Save wallpaper</button><button class="btn alt" id="share" type="button" data-t="s15" hidden>Share</button>
+<p class="small" data-t="s16">Free. Made on your device, nothing is sent anywhere. Then set it as your lock screen from your photos.</p>
 </div></div>
 <section class="doc">
-<h2>When a sentence isn't enough</h2>
-<p>Some nights you read it and open the app anyway. That doesn't make you weak. It means the decision needs to be made before the night starts. HappyHuman locks your choice with a timer: <a href="app-blocker-you-cant-turn-off.html">see how strict mode works</a>. You can also <a href="note-to-1am.html">leave yourself a note for 1 a.m.</a></p>
-<div class="cta"><h2>Give tomorrow morning back to yourself</h2><p>Block adult content, gambling, quick loans and endless short videos on Android, and lock it in.</p>
-<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dlock-screen" target="_blank" rel="noopener">Get it on Google Play</a></p>
-<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
+<h2 class="en-only">When a sentence isn't enough</h2>
+<p class="en-only">Some nights you read it and open the app anyway. That doesn't make you weak. It means the decision needs to be made before the night starts. HappyHuman locks your choice with a timer: <a href="app-blocker-you-cant-turn-off.html">see how strict mode works</a>. You can also <a href="note-to-1am.html">leave yourself a note for 1 a.m.</a></p>
+<div class="cta"><h2 data-t="c1">Give tomorrow morning back to yourself</h2><p data-t="c2">Block adult content, gambling, quick loans and endless short videos on Android, and lock it in.</p>
+<p><a class="btn" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dlock-screen" target="_blank" rel="noopener">Get it on Google Play</a></p>
+<p class="small" data-t="c3">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
 <script>
 (function(){
 var L=["You wanted to sleep.","Tomorrow morning is yours. Keep it.","This feeling passes. Stay.","Someone would love the attention you're about to give a feed.","Your payday was meant for something better.","Be the one you promised to be at noon."];
 var M={night:["#0b1026","#2b2a5e","#f4f1ea"],dawn:["#2e3358","#f0a57a","#fffaf3"],forest:["#07160f","#24503c","#eef5ee"]};
 var cv=document.getElementById('cv'),x=cv.getContext('2d'),own=document.getElementById('own'),mood=document.getElementById('mood'),chips=document.getElementById('chips'),pick=0;
-function text(){return own.value.trim()||L[pick]}
+function line(i){return HH.t('s'+(i+2),L[i])}
+function text(){return own.value.trim()||line(pick)}
 function wrap(t,w){var out=[],l='';t.split(/\s+/).forEach(function(word){var n=l?l+' '+word:word;if(x.measureText(n).width<=w){l=n;return}if(l)out.push(l);l='';for(var i=0;i<word.length;i++){if(x.measureText(l+word[i]).width>w){out.push(l);l=''}l+=word[i]}});if(l)out.push(l);return out}
 function draw(){var c=M[mood.value],g=x.createLinearGradient(0,0,0,2532);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(0,0,1170,2532);
 if(mood.value==='night'){x.fillStyle='rgba(255,255,255,.55)';for(var i=0;i<90;i++){x.beginPath();var r=function(k){var v=Math.sin(i*k)*43758.5453;return v-Math.floor(v)};x.arc(r(12.9898)*1170,r(78.233)*1100,1+r(3.7)*2,0,7);x.fill()}}
 x.fillStyle=c[2];x.textAlign='center';x.font='600 92px Georgia, serif';var ls=wrap(text(),940),y=1500-ls.length*64;ls.forEach(function(l,i){x.fillText(l,585,y+i*128)});
 x.globalAlpha=.55;x.font='36px system-ui, sans-serif';x.fillText('happyhuman.info/lock-screen',585,2200);x.globalAlpha=1;
 [].forEach.call(chips.children,function(b,i){b.setAttribute('aria-pressed',String(!own.value.trim()&&i===pick))})}
-L.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s;b.onclick=function(){pick=i;own.value='';draw()};chips.appendChild(b)});
-own.oninput=draw;mood.onchange=draw;draw();
+L.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=line(i);b.onclick=function(){pick=i;own.value='';draw()};chips.appendChild(b)});
+own.oninput=draw;mood.onchange=draw;draw();HH.on(function(){[].forEach.call(chips.children,function(b,i){b.textContent=line(i)});draw()});
 function file(done){cv.toBlob(function(b){if(b)done(b)},'image/png')}
 document.getElementById('save').onclick=function(){file(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lock-screen.png';document.body.appendChild(a);a.click();a.remove()})};
 var sh=document.getElementById('share');
 try{var probe=new File([''],'a.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[probe]})){sh.hidden=false;sh.onclick=function(){file(function(b){navigator.share({files:[new File([b],'lock-screen.png',{type:'image/png'})]}).catch(function(){})})}}}catch(e){}
 })();
 </script>
-<p><a href="first-hour.html">New Year's Eve? Make your first-hour-of-2027 lock screen</a>.</p>
+<p class="en-only"><a href="first-hour.html">New Year's Eve? Make your first-hour-of-2027 lock screen</a>.</p>
 </main>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
-<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dlock-screen" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>
+<a class="hh-sticky" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dlock-screen" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>
