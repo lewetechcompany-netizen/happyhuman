@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What would you do with one hour back tonight? – HappyHuman</title>
+<meta name="description" content="Name what you would do with the hour you usually lose, and keep it as a card on your phone. Free, made in your browser.">
+<link rel="canonical" href="https://happyhuman.info/one-hour-back.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="What would you do with one hour back tonight?">
+<meta property="og:description" content="Name what you would do with the hour you usually lose, and keep it as a card on your phone. Free, made in your browser.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.doc .path{background:#efe9de;border-radius:6px;padding:1px 6px;font-size:15px}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+
+.in{width:100%;max-width:420px;box-sizing:border-box;font:inherit;padding:10px;border-radius:14px;border:1px solid var(--line)}
+.mid{text-align:center;margin:20px 0}.mid .btn{border:0;cursor:pointer;font:inherit;margin:8px 4px}
+#cv{width:270px;max-width:100%;height:auto;border-radius:24px;box-shadow:0 16px 40px rgba(0,0,0,.18)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"What would you do with one hour back tonight?","description":"Name what you would do with the hour you usually lose, and keep it as a card on your phone. Free, made in your browser.","url":"https://happyhuman.info/one-hour-back.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero"><h1>One hour back tonight. What is it for?</h1><p>Not "less screen time". Something you actually miss.</p></section>
+<div class="mid"><p><label for="w">With that hour I would…</label><br><input class="in" id="w" maxlength="80" placeholder="sleep before midnight"></p>
+<p><canvas id="cv" width="1080" height="1350" role="img" aria-label="Your card"></canvas></p>
+<button class="btn" id="save" type="button">Save my card</button>
+<p class="small">An hour a night is 30 hours in 30 nights. The card is drawn on your device; your words are not sent to us.</p></div>
+<section class="doc"><div class="cta"><h2>Make the hard days easier</h2><p>HappyHuman blocks the apps and sites you choose on Android and holds them with a timer. <a href="app-blocker-you-cant-turn-off.html">How strict mode works</a>. Right now? <a href="wait-10.html">Wait 10 minutes</a>.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Done-hour-back" target="_blank" rel="noopener">Get it on Google Play</a></p>
+<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
+<script>
+(function(){var c=document.getElementById('cv'),x=c.getContext('2d'),w=document.getElementById('w');
+function wrap(t,max){var o=[],l='';t.split(/\s+/).forEach(function(word){var n=l?l+' '+word:word;if(x.measureText(n).width<=max){l=n;return}if(l)o.push(l);l='';Array.from(word).forEach(function(ch){if(x.measureText(l+ch).width>max){o.push(l);l=''}l+=ch})});if(l)o.push(l);return o}
+function draw(){var t=w.value.trim()||w.placeholder;x.fillStyle='#16181d';x.fillRect(0,0,1080,1350);x.textAlign='center';x.fillStyle='#b9b3a6';x.font='44px Georgia,serif';x.fillText('Tonight, one hour is for',540,330);
+x.fillStyle='#f7f4ed';x.font='bold 96px Georgia,serif';var ls=wrap(t,900),y=700-(ls.length-1)*58;ls.forEach(function(l,i){x.fillText(l,540,y+i*116)});
+x.fillStyle='#b9b3a6';x.font='40px Georgia,serif';x.fillText('30 nights = 30 hours',540,1130);x.font='32px sans-serif';x.fillText('happyhuman.info',540,1270)}
+w.oninput=draw;draw();
+document.getElementById('save').onclick=function(){c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='one-hour-back.png';document.body.appendChild(a);a.click();a.remove()})};})();
+</script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+</body></html>
