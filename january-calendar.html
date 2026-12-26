@@ -10,6 +10,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="tools-lang.js"></script>
 <style>
 .doc ol li,.doc ul li{margin:6px 0}
 .doc .path{background:#efe9de;border-radius:6px;padding:1px 6px;font-size:15px}
@@ -29,22 +30,27 @@
 </head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
 <main>
-<section class="hero noprint"><h1>One cross for every day you didn't open it.</h1><p>Print it, put it on the fridge, and let January add up where you can see it.</p></section>
-<div class="mid noprint"><p><label for="what">What are you not opening? (optional)</label><br><input class="in" id="what" maxlength="40" placeholder="it"></p>
-<p><label for="why">Who or what is this for? (optional)</label><br><input class="in" id="why" maxlength="60" placeholder="better mornings"></p>
-<button class="btn" id="print" type="button">Print January</button></div>
-<div class="sheet"><h2>January 2027</h2><p id="t">I didn't open it.</p><p class="small" id="f">For better mornings.</p><div class="g" id="g"></div>
-<p class="small">Missed a day? Leave it blank and cross the next one. · happyhuman.info</p></div>
-<section class="doc noprint"><div class="cta"><h2>Make the hard days easier</h2><p>HappyHuman blocks the apps and sites you choose on Android and holds them with a timer. <a href="app-blocker-you-cant-turn-off.html">How strict mode works</a>. Right now? <a href="wait-10.html">Wait 10 minutes</a>.</p>
-<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Djanuary-calendar" target="_blank" rel="noopener">Get it on Google Play</a></p>
-<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
+<section class="hero noprint"><h1 data-t="j0">One cross for every day you didn't open it.</h1><p data-t="j1">Print it, put it on the fridge, and let January add up where you can see it.</p></section>
+<div class="mid noprint"><p><label for="what" data-t="j2">What are you not opening? (optional)</label><br><input class="in" id="what" maxlength="40" placeholder=""></p>
+<p><label for="why" data-t="j3">Who or what is this for? (optional)</label><br><input class="in" id="why" maxlength="60" placeholder="better mornings"></p>
+<button class="btn" id="print" type="button" data-t="j4">Print January</button></div>
+<div class="sheet"><h2 id="mon">January 2027</h2><p id="t">I didn't open it.</p><p class="small" id="f">For better mornings.</p><div class="g" id="g"></div>
+<p class="small"><span data-t="j8">Missed a day? Leave it blank and cross the next one.</span> · happyhuman.info</p></div>
+<section class="doc noprint"><div class="cta"><h2 data-t="c1">Make the hard days easier</h2><p data-t="c2">HappyHuman blocks the apps and sites you choose on Android and holds them with a timer. <a href="app-blocker-you-cant-turn-off.html">How strict mode works</a>. Right now? <a href="wait-10.html">Wait 10 minutes</a>.</p>
+<p><a class="btn" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Djanuary-calendar" target="_blank" rel="noopener">Get it on Google Play</a></p>
+<p class="small" data-t="c3">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
 <script>
-(function(){var g=document.getElementById('g'),h='';['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d){h+='<span>'+d+'</span>'});
-for(var i=0;i<4;i++)h+='<div class="x"></div>';for(var d=1;d<=31;d++)h+='<div>'+d+'</div>';g.innerHTML=h;
-var w=document.getElementById('what'),y=document.getElementById('why');
-function up(){var a=w.value.trim(),b=y.value.trim()||'better mornings';if(!/^for /i.test(b))b='for '+b;document.getElementById('t').textContent="I didn't open "+(a||'it')+'.';document.getElementById('f').textContent=b.charAt(0).toUpperCase()+b.slice(1)+(/[.!?]$/.test(b)?'':'.')}
-w.oninput=y.oninput=up;document.getElementById('print').onclick=function(){window.print()};})();
+(function(){var g=document.getElementById('g'),w=document.getElementById('what'),y=document.getElementById('why');
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function grid(){var h='',i,d;for(i=0;i<7;i++){d=new Date(Date.UTC(2027,0,4+i,12));h+='<span>'+new Intl.DateTimeFormat(HH.lang,{weekday:'short',timeZone:'UTC'}).format(d)+'</span>'}
+for(i=0;i<4;i++)h+='<div class="x"></div>';for(d=1;d<=31;d++)h+='<div>'+d+'</div>';g.innerHTML=h;
+document.getElementById('mon').textContent=cap(new Intl.DateTimeFormat(HH.lang,{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(2027,0,15))))}
+function up(){var a=w.value.trim(),b=y.value.trim(),en=HH.lang==='en';
+document.getElementById('t').textContent=a?HH.t('j6',"I didn't open {x}.").replace('{x}',function(){return a}):HH.t('j5',"I didn't open it.");
+if(!b)b=HH.t('j7','For better mornings.');else{if(en&&!/^for /i.test(b))b='for '+b;b=cap(b)+(/[.!?。]$/.test(b)?'':'.')}
+document.getElementById('f').textContent=b}
+grid();up();HH.on(function(){grid();up()});w.oninput=y.oninput=up;document.getElementById('print').onclick=function(){window.print()};})();
 </script>
 </main>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
-<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Djanuary-calendar" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>
+<a class="hh-sticky" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Djanuary-calendar" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>

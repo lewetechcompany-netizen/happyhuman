@@ -10,6 +10,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="tools-lang.js"></script>
 <style>
 .doc ol li,.doc ul li{margin:6px 0}
 .doc .path{background:#efe9de;border-radius:6px;padding:1px 6px;font-size:15px}
@@ -28,20 +29,20 @@
 </head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
 <main>
-<section class="hero"><h1>Leave yourself a note for 1 a.m.</h1><p>Right now you know what matters. Tell the tired you, in your own words. The note comes back at night, when you need it.</p></section>
+<section class="hero"><h1 data-t="n0">Leave yourself a note for 1 a.m.</h1><p data-t="n1">Right now you know what matters. Tell the tired you, in your own words. The note comes back at night, when you need it.</p></section>
 <div class="maker"><div class="ctl">
-<p><label for="note">What should tonight's you remember?</label><br><textarea id="note" rows="3" maxlength="140" placeholder="Put the phone down. I want you rested."></textarea></p>
-<p><label for="at">Show it at </label><select id="at"><option value="23">23:00</option><option value="00">00:00</option><option value="01" selected>01:00</option><option value="02">02:00</option></select></p>
-<button class="btn" id="save" type="button">Add to my calendar</button>
+<p><label for="note" data-t="n2">What should tonight's you remember?</label><br><textarea id="note" rows="3" maxlength="140" placeholder="Put the phone down. I want you rested." data-ph="n3"></textarea></p>
+<p><label for="at" data-t="n4">Show it at </label><select id="at"><option value="23">23:00</option><option value="00">00:00</option><option value="01" selected>01:00</option><option value="02">02:00</option></select></p>
+<button class="btn" id="save" type="button" data-t="n5">Add to my calendar</button>
 <p class="small" id="done" role="status"></p>
-<p class="small">Free. Downloads a calendar file with 31 nightly reminders. Open it and add it to your calendar. Delete the event whenever you like. Your words are not sent to us; if your calendar syncs online, it stores them like any other event.</p>
+<p class="small" data-t="n7">Free. Downloads a calendar file with 31 nightly reminders. Open it and add it to your calendar. Delete the event whenever you like. Your words are not sent to us; if your calendar syncs online, it stores them like any other event.</p>
 </div></div>
 <section class="doc">
-<h2>When a note isn't enough</h2>
-<p>Some nights you swipe the reminder away. That doesn't make you weak. It means the choice has to be made before the night starts. HappyHuman locks it with a timer: <a href="app-blocker-you-cant-turn-off.html">see how strict mode works</a>. Or put the sentence on your <a href="lock-screen.html">lock screen</a>. Feeling it right now? <a href="wait-10.html">Wait 10 minutes</a>.</p>
-<div class="cta"><h2>Give tomorrow morning back to yourself</h2><p>Block what keeps you up on Android, and lock it in.</p>
-<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dnote-1am" target="_blank" rel="noopener">Get it on Google Play</a></p>
-<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
+<h2 class="en-only">When a note isn't enough</h2>
+<p class="en-only">Some nights you swipe the reminder away. That doesn't make you weak. It means the choice has to be made before the night starts. HappyHuman locks it with a timer: <a href="app-blocker-you-cant-turn-off.html">see how strict mode works</a>. Or put the sentence on your <a href="lock-screen.html">lock screen</a>. Feeling it right now? <a href="wait-10.html">Wait 10 minutes</a>.</p>
+<div class="cta"><h2 data-t="c1">Give tomorrow morning back to yourself</h2><p data-t="c2">Block what keeps you up on Android, and lock it in.</p>
+<p><a class="btn" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dnote-1am" target="_blank" rel="noopener">Get it on Google Play</a></p>
+<p class="small" data-t="c3">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
 <script>
 (function(){
 var n=document.getElementById('note'),at=document.getElementById('at');
@@ -53,11 +54,11 @@ document.getElementById('save').onclick=function(){
 var t=n.value.trim()||n.placeholder,h=+at.value,now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,0,0);
 if(d<=now)d.setDate(d.getDate()+1);
 var stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HappyHuman//Note//EN','BEGIN:VEVENT','UID:'+now.getTime()+'@happyhuman.info','DTSTAMP:'+stamp,'DTSTART:'+day(d)+'T'+p(h)+'0000','DURATION:PT10M','RRULE:FREQ=DAILY;COUNT=31','SUMMARY:'+esc(t),'DESCRIPTION:A note from you. happyhuman.info/note-to-1am','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HappyHuman//Note//EN','BEGIN:VEVENT','UID:'+now.getTime()+'@happyhuman.info','DTSTAMP:'+stamp,'DTSTART:'+day(d)+'T'+p(h)+'0000','DURATION:PT10M','RRULE:FREQ=DAILY;COUNT=31','SUMMARY:'+esc(t),'DESCRIPTION:happyhuman.info/note-to-1am','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='note-to-1am.ics';document.body.appendChild(a);a.click();a.remove();
-document.getElementById('done').textContent='Saved. Open the file to add it to your calendar.'};
+document.getElementById('done').textContent=HH.t('n6','Saved. Open the file to add it to your calendar.')};
 })();
 </script>
 </main>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
-<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dnote-to-1am" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>
+<a class="hh-sticky" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dnote-to-1am" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>

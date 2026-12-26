@@ -12,6 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="tools-lang.js"></script>
 <style>
 .doc ol li,.doc ul li{margin:6px 0}
 .doc .path{background:#efe9de;border-radius:6px;padding:1px 6px;font-size:15px}
@@ -33,41 +34,41 @@
 </head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
 <main>
-<section class="hero"><h1>Wait 10 minutes.</h1><p>You don't have to promise forever. Not tonight. Just don't open it for the next ten minutes.</p></section>
+<section class="hero"><h1 data-t="w0">Wait 10 minutes.</h1><p data-t="w1">You don't have to promise forever. Not tonight. Just don't open it for the next ten minutes.</p></section>
 <div class="tm">
-<div class="ring" id="ring"><b id="clock" role="timer">10:00</b><span class="small" id="phase">ready</span></div>
-<p id="say" aria-live="polite">Press start, put the phone face down, and come back when you like.</p>
-<p><button class="btn" id="go" type="button">Start</button></p>
-<p id="end" hidden><button class="btn" id="passed" type="button">It eased</button> <button class="btn alt" id="again" type="button">Still there. 10 more</button></p>
+<div class="ring" id="ring"><b id="clock" role="timer">10:00</b><span class="small" id="phase" data-t="w2">ready</span></div>
+<p id="say" aria-live="polite" data-t="w5">Press start, put the phone face down, and come back when you like.</p>
+<p><button class="btn" id="go" type="button" data-t="w6">Start</button></p>
+<p id="end" hidden><button class="btn" id="passed" type="button" data-t="w8">It eased</button> <button class="btn alt" id="again" type="button" data-t="w9">Still there. 10 more</button></p>
 <p class="small" id="count"></p>
-<p class="small"><b>Tip:</b> add this page to your home screen and put it where that app used to be.</p>
-<p><button class="btn alt" id="share" type="button">Send this timer to someone</button></p>
-<p class="small">The count stays in this browser. This is a timer, not treatment. If you feel unsafe, call your local emergency number or find a helpline at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+<p class="small" data-t="w13"><b>Tip:</b> add this page to your home screen and put it where that app used to be.</p>
+<p><button class="btn alt" id="share" type="button" data-t="w14">Send this timer to someone</button></p>
+<p class="small">The count stays in this browser. <span data-t="w16">This is a timer, not treatment. If you feel unsafe, call your local emergency number or find a helpline at</span> <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
 </div>
 <section class="doc">
-<h2>While it runs</h2>
-<ul><li>Stand up and drink a glass of water.</li><li>Leave the phone in another room.</li><li>Say out loud what you were about to do. It sounds different in a real voice.</li><li>Think of who you want to be at breakfast.</li><li><a href="one-hour-back.html">Name what tonight's hour is for</a>.</li></ul>
-<div class="cta"><h2>Next time, have the door already locked</h2><p>HappyHuman blocks the apps and sites you choose on Android and holds them with a timer, so the decision is made while you are calm. <a href="app-blocker-you-cant-turn-off.html">How strict mode works</a>. Or <a href="note-to-1am.html">leave yourself a note for 1 a.m.</a></p>
-<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dwait-10" target="_blank" rel="noopener">Get it on Google Play</a></p>
-<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
+<h2 class="en-only">While it runs</h2>
+<ul class="en-only"><li>Stand up and drink a glass of water.</li><li>Leave the phone in another room.</li><li>Say out loud what you were about to do. It sounds different in a real voice.</li><li>Think of who you want to be at breakfast.</li><li><a href="one-hour-back.html">Name what tonight's hour is for</a>.</li></ul>
+<div class="cta"><h2 data-t="c1">Next time, have the door already locked</h2><p data-t="c2">HappyHuman blocks the apps and sites you choose on Android and holds them with a timer, so the decision is made while you are calm. <a href="app-blocker-you-cant-turn-off.html">How strict mode works</a>. Or <a href="note-to-1am.html">leave yourself a note for 1 a.m.</a></p>
+<p><a class="btn" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dwait-10" target="_blank" rel="noopener">Get it on Google Play</a></p>
+<p class="small" data-t="c3">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},T=600000,end=0,iv=null;
 var lines=[[0,"Breathe out slowly. Longer out than in."],[60,"An urge is loud. It is not an order."],[150,"What are you actually after? Rest, company, a break from your own head?"],[270,"Drop your shoulders. Unclench your jaw."],[360,"Think of tomorrow morning. How do you want to wake up?"],[480,"Under two minutes left. Look how long you have waited."],[570,"Almost there. Stay."]];
 function get(){try{return +localStorage.getItem('hh_wait')||0}catch(e){return 0}}
 var mem=get();
-function show(){$('count').textContent=mem?'Times you waited it out: '+mem:''}
-function tick(){var left=Math.max(0,Math.ceil((end-Date.now())/1000)),gone=600-left,i=lines.length-1;
+function show(){$('count').textContent=mem?HH.t('w10','Times you waited it out: ')+mem:''}
+var st="w2";function tick(){var left=Math.max(0,Math.ceil((end-Date.now())/1000)),gone=600-left,i=lines.length-1;
 $('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
-while(lines[i][0]>gone)i--;if(left&&$('say').textContent!==lines[i][1])$('say').textContent=lines[i][1];
-if(!left){clearInterval(iv);$('ring').classList.remove('on');$('phase').textContent='done';$('say').textContent='Ten minutes. You did that. How is it now?';$('end').hidden=false}}
-function start(){end=Date.now()+T;clearInterval(iv);$('go').hidden=true;$('end').hidden=true;$('ring').classList.add('on');$('phase').textContent='waiting';iv=setInterval(tick,500);tick()}
+while(lines[i][0]>gone)i--;if(left&&$('say').textContent!==HH.t('l'+i,lines[i][1]))$('say').textContent=HH.t('l'+i,lines[i][1]);
+if(!left){clearInterval(iv);$('ring').classList.remove('on');st='w4';$('phase').textContent=HH.t('w4','done');$('say').textContent=HH.t('w11','Ten minutes. You did that. How is it now?');$('end').hidden=false}}
+function start(){end=Date.now()+T;clearInterval(iv);$('go').hidden=true;$('end').hidden=true;$('ring').classList.add('on');st='w3';$('phase').textContent=HH.t('w3','waiting');iv=setInterval(tick,500);tick()}
 $('go').onclick=start;$('again').onclick=start;
-$('passed').onclick=function(){mem++;try{localStorage.setItem('hh_wait',mem)}catch(e){}$('end').hidden=true;$('go').hidden=false;$('go').textContent='Start again';$('phase').textContent='ready';$('clock').textContent='10:00';$('say').textContent='Good. Now go do one small kind thing for yourself.';show()};
-show();
-$('share').onclick=function(){var u='https://happyhuman.info/wait-10.html';if(navigator.share){navigator.share({title:'Wait 10 minutes',url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('share').textContent='Link copied'},function(){$('share').textContent=u})}else{$('share').textContent=u}};
+$('passed').onclick=function(){mem++;try{localStorage.setItem('hh_wait',mem)}catch(e){}$('end').hidden=true;$('go').hidden=false;$('go').textContent=HH.t('w7','Start again');st='w2';$('phase').textContent=HH.t('w2','ready');$('clock').textContent='10:00';$('say').textContent=HH.t('w12','Good. Now go do one small kind thing for yourself.');show()};
+show();HH.on(function(){show();$('phase').textContent=HH.t(st,{w2:'ready',w3:'waiting',w4:'done'}[st]);if(st==='w4')$('say').textContent=HH.t('w11','Ten minutes. You did that. How is it now?')});
+$('share').onclick=function(){var u='https://happyhuman.info/wait-10.html';if(navigator.share){navigator.share({title:'Wait 10 minutes',url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('share').textContent=HH.t('w15','Link copied')},function(){$('share').textContent=u})}else{$('share').textContent=u}};
 })();
 </script>
 </main>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
-<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dwait-10" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>
+<a class="hh-sticky" data-t="c0" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dwait-10" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script></body></html>
