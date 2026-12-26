@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The first hour of 2027 · free card maker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What will you do in the first hour of 2027, phone down? Make your card and keep it on your lock screen.">
+<link rel="canonical" href="https://happyhuman.info/first-hour.html">
+<meta property="og:title" content="The first hour of 2027 is yours.">
+<meta property="og:description" content="One hour, phone down. Make your card and keep it on your lock screen.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D1230;--ink:#FBF6EC;--dim:#B9BEDD;--gold:#FFD66B;--line:#333B6B}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif}
+main{max-width:940px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:28px}
+@media(min-width:760px){main{grid-template-columns:1fr 360px;grid-template-rows:auto auto 1fr;grid-template-areas:'h h' 'f c' 'a c';align-items:start;row-gap:0;column-gap:28px}header{grid-area:h;margin-bottom:28px}#form{grid-area:f}#view{grid-area:c}#act{grid-area:a}}
+h1{font:400 clamp(38px,7vw,62px)/1.05 'Instrument Serif',serif;margin:0;text-wrap:balance}
+header p{color:var(--dim);margin:12px 0 0;max-width:34em}
+button,input{font:inherit;color:inherit}
+button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:#141833;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lang{float:right;display:flex;gap:6px;font-size:14px}.lang button{padding:4px 11px}
+label{display:block;font-weight:600;margin:0 0 10px}
+input{width:100%;background:#171D45;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}
+.chips button{font-size:15px}
+.main{background:var(--gold);color:#1B1630;border-color:var(--gold);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.note{color:var(--dim);font-size:15px}
+img#card{width:100%;max-width:360px;display:block;margin:0 auto;border-radius:22px;aspect-ratio:9/16;background:#141A42}
+aside{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:15px;color:var(--dim)}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="fi">FI</button></div>
+<div style="clear:both"></div>
+<h1 data-t="h"></h1>
+<p data-t="sub"></p>
+</header>
+<section id="form">
+<label for="plan" data-t="label"></label>
+<input id="plan" maxlength="70" autocomplete="off">
+<div class="chips" id="chips"></div>
+<label data-t="sky"></label>
+<div class="chips" id="skies"></div>
+</section>
+<section id="view"><img id="card" alt=""></section>
+<section id="act">
+<div class="row">
+<button type="button" class="main" id="save" data-t="save"></button>
+<button type="button" id="share" data-t="share" hidden></button>
+<button type="button" id="invite" data-t="invite"></button>
+</div>
+<p class="note" data-t="hold"></p>
+<p class="note" data-t="tip"></p>
+<p class="note" data-t="private"></p>
+<aside><span data-t="hh"></span> <a href="/">happyhuman.info</a></aside>
+</section>
+</main>
+<script>
+const T={
+en:{h:'The first hour of 2027 is yours.',sub:'Midnight comes, the year turns. One hour, phone down. What do you want to remember doing?',label:'In the first hour of 2027, I will…',ph:'watch the sky with someone I love',sky:'Your sky',save:'Save the image',share:'Share',invite:'Invite someone into your hour',copied:'Link copied',hold:'On a phone you can also press and hold the picture to save it.',tip:'Set it as your lock screen. The next time you reach for the phone, your own plan is there.',private:'What you write stays on your device.',hh:'From the HappyHuman team. If you want help keeping the hour, Zen mode in the HappyHuman Android app leaves only the apps you choose. 7 days free, no card needed.',top:'In the first hour of 2027,',will:'I will',foot:'Phone down · 1 January, 00:00–01:00',alt:'Your card: ',
+chips:['watch the sky with someone I love','call someone I miss','walk out into the quiet','dance in the kitchen','write down one wish','stay in the conversation','do absolutely nothing'],skies:['Fireworks','Snowfall','First light']},
+fi:{h:'Vuoden 2027 ensimmäinen tunti on sinun.',sub:'Kello lyö kaksitoista ja vuosi vaihtuu. Tunti puhelin syrjässä. Mitä haluat muistaa tehneesi?',label:'Vuoden 2027 ensimmäisen tunnin aikana aion…',ph:'katsoa taivasta rakkaan ihmisen kanssa',sky:'Oma taivaasi',save:'Tallenna kuva',share:'Jaa',invite:'Kutsu joku mukaan tuntiisi',copied:'Linkki kopioitu',hold:'Puhelimella voit myös tallentaa kuvan painamalla sitä pitkään.',tip:'Aseta kuva lukitusnäytöksi. Kun seuraavan kerran tartut puhelimeen, oma suunnitelmasi on vastassa.',private:'Kirjoittamasi teksti pysyy omalla laitteellasi.',hh:'HappyHuman-tiimiltä. Jos haluat apua tunnin pitämiseen, HappyHuman-sovelluksen Zen-tila (Android) jättää käyttöön vain valitsemasi sovellukset. 7 päivää ilmaiseksi, korttia ei tarvita.',top:'Vuoden 2027 ensimmäisen tunnin',will:'aion',foot:'Puhelin syrjässä · 1.1. klo 00–01',alt:'Korttisi: ',
+chips:['katsoa taivasta rakkaan ihmisen kanssa','soittaa jollekulle, jota ikävöin','kävellä ulos hiljaisuuteen','tanssia keittiössä','kirjoittaa ylös yhden toiveen','pysyä mukana keskustelussa','olla tekemättä yhtään mitään'],skies:['Ilotulitus','Lumisade','Ensivalo']}};
+const $=id=>document.getElementById(id),img=$('card'),plan=$('plan');
+const S="'Instrument Serif',serif",I="Inter,system-ui,sans-serif";
+let st={l:(navigator.language||'').startsWith('fi')?'fi':'en',sky:0,text:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('firsthour'))||{})}catch(e){}
+function rnd(seed){return()=>(seed=(seed*16807)%2147483647)/2147483647}
+const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const c=cv.getContext('2d');
+function grad(stops){const g=c.createLinearGradient(0,0,0,1920);stops.forEach(([o,k])=>g.addColorStop(o,k));c.fillStyle=g;c.fillRect(0,0,1080,1920)}
+function dot(x,y,r,col,a=1){c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.globalAlpha=1}
+function glow(x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col+'88');g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function burst(x,y,r,col,n,R){glow(x,y,r*1.5,col);c.strokeStyle=col;c.lineWidth=7;c.lineCap='round';for(let i=0;i<n;i++){const a=6.283*i/n,a0=r*(.36+R()*.1),a1=r*(.85+R()*.2);c.beginPath();c.moveTo(x+a0*Math.cos(a),y+a0*Math.sin(a));c.lineTo(x+a1*Math.cos(a),y+a1*Math.sin(a));c.stroke();dot(x+(a1+22)*Math.cos(a),y+(a1+22)*Math.sin(a),4,col)}}
+function roofs(col,win,R){let x=0;while(x<1080){const w=110+R()*80,h=150+R()*130,y=1800-h;c.fillStyle=col;c.beginPath();c.moveTo(x,1920);c.lineTo(x,y);c.lineTo(x+w/2,y-48);c.lineTo(x+w,y);c.lineTo(x+w,1920);c.fill();c.fillStyle=win;for(let wx=x+22;wx<x+w-30;wx+=42)if(R()<.45)c.fillRect(wx,y+40,18,24);x+=w}}
+function lines(s,max){const out=[];let cur='';for(let w of s.split(/\s+/)){while(c.measureText(w).width>max){let i=w.length;while(c.measureText(w.slice(0,i)).width>max)i--;if(cur){out.push(cur);cur=''}out.push(w.slice(0,i));w=w.slice(i)}const t=cur?cur+' '+w:w;if(c.measureText(t).width>max){out.push(cur);cur=w}else cur=t}if(cur)out.push(cur);return out}
+function draw(){
+  const t=T[st.l],R=rnd(27),light=st.sky===2;
+  if(st.sky===0){grad([[0,'#0B1030'],[1,'#3B2A5C']]);for(let i=0;i<150;i++)dot(R()*1080,R()*1500,1+R()*1.8,'#FFFFFF',.2+R()*.6);burst(270,470,170,'#FF8FA3',22,R);burst(830,380,135,'#FFD66B',18,R);burst(820,1480,100,'#8FE3C8',16,R);roofs('#0A0A18','#FFC66B',R)}
+  else if(st.sky===1){grad([[0,'#14213F'],[1,'#53689B']]);glow(860,300,330,'#DDE6FF');dot(860,300,70,'#F2F5FF');for(let i=0;i<420;i++){const x=R()*1080,y=R()*1920,r=1.5+R()*4,a=.25+R()*.6;dot(x,y,r,'#FFFFFF',y>640&&y<1200?a*.3:a)}roofs('#141B35','#FFC66B',R)}
+  else{grad([[0,'#9CC6E8'],[.55,'#F6C7B0'],[1,'#FFE3B0']]);glow(540,1540,520,'#FFF6C8');dot(540,1560,120,'#FFD36E');roofs('#2F4A5C','#FFE3B0',R)}
+  const ink=light?'#1E2430':'#FBF6EC';c.fillStyle=ink;c.textAlign='center';c.textBaseline='alphabetic';
+  c.font='400 44px '+I;c.fillText(t.top,540,700);c.fillText(t.will,540,756);
+  const text=(st.text.trim()||t.ph);let size=100,ls;
+  do{c.font=`400 ${size}px ${S}`;ls=lines(text+'.',900);size-=6}while(ls.length>4&&size>40);
+  const lh=(size+6)*1.12;ls.forEach((s,i)=>c.fillText(s,540,890+i*lh));
+  c.font='600 34px '+I;c.fillText(t.foot,540,890+(ls.length-1)*lh+130);
+  c.font='400 30px '+I;c.globalAlpha=.85;c.fillText('#FirstHour2027  ·  happyhuman.info',540,890+(ls.length-1)*lh+184);c.globalAlpha=1;
+  img.src=cv.toDataURL('image/jpeg',.92);img.alt=t.alt+t.top+' '+t.will+' '+text;
+}
+function pressed(box,i){[...box.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
+function chips(){
+  const t=T[st.l];
+  $('chips').replaceChildren(...t.chips.map((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>{plan.value=st.text=s;save();pressed($('chips'),i);draw()};return b}));
+  $('skies').replaceChildren(...t.skies.map((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>{st.sky=i;save();pressed($('skies'),i);draw()};return b}));
+  pressed($('chips'),t.chips.indexOf(st.text));pressed($('skies'),st.sky);
+}
+function save(){try{localStorage.setItem('firsthour',JSON.stringify(st))}catch(e){}}
+function apply(){
+  const t=T[st.l];document.documentElement.lang=st.l;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.l));
+  plan.placeholder=t.ph;plan.value=st.text;chips();draw();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=T[st.l].chips.indexOf(st.text);st.l=b.dataset.l;if(i>=0)st.text=T[st.l].chips[i];save();apply()});
+let tm;plan.addEventListener('input',()=>{st.text=plan.value;save();pressed($('chips'),-1);clearTimeout(tm);tm=setTimeout(draw,150)});
+const file=()=>new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+$('save').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(await file());a.download='first-hour-2027.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+if(navigator.canShare&&navigator.canShare({files:[new File([],'a.jpg',{type:'image/jpeg'})]})){
+  $('share').hidden=false;$('share').onclick=async()=>{try{await navigator.share({files:[new File([await file()],'first-hour-2027.jpg',{type:'image/jpeg'})]})}catch(e){}}}
+$('invite').onclick=async()=>{const url=location.href.split(/[?#]/)[0];try{if(navigator.share)await navigator.share({url});else{await navigator.clipboard.writeText(url);$('invite').textContent=T[st.l].copied}}catch(e){}};
+apply();
+Promise.all([document.fonts.load("400 80px 'Instrument Serif'"),document.fonts.load('400 40px Inter'),document.fonts.load('600 34px Inter')]).finally(draw);
+</script>
+</body>
+</html>
