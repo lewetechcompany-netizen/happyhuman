@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Time Receipt · HappyHuman</title>
-<meta name="claude:search" content="Time Receipt turns daily scrolling time into a shop-receipt style picture showing hours and days per year. Move two sliders, then save the picture. Available in over 30 languages.">
+<link rel="canonical" href="https://happyhuman.info/receipt.html">
+<meta property="og:title" content="Your time receipt">
+<meta property="og:description" content="What did the feed charge you this year?">
 <meta name="description" content="What does scrolling cost you in a year? Get your time receipt. Runs in your browser, nothing is sent anywhere.">
 <style>
 body{margin:0;background:#17130f;color:#f4ecdd;font:16px/1.45 system-ui,sans-serif;display:flex;justify-content:center}
@@ -59,7 +61,7 @@ function draw(){
 for(const k in T)$('lang').add(new Option(T[k].name,k));
 $('lang').onchange=()=>{L=$('lang').value;draw()};
 $('share').onclick=()=>c.toBlob(async b=>{const f=new File([b],'time-receipt.png',{type:'image/png'});
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:T[L].text+' https://happyhuman.info/receipt'});return}
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:T[L].text+' https://happyhuman.info/receipt.html'});return}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}catch(e){}});
 if(!location.hostname.endsWith("happyhuman.info"))$("share").style.display="none";
 draw();
