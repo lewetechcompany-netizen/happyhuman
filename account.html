@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HappyHuman – My account</title>
+<meta name="description" content="Sign in to see your HappyHuman plan, manage or cancel your subscription and manage your family.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b10;--card:#151824;--line:#232738;--text:#eef0f7;--muted:#9aa0b4;--gold:#e8c27a;--gold2:#f6dfae;--green:#5fd7a1}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:40px 20px 60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;margin-bottom:36px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#1a1408;font-style:normal;font-size:15px}
+h1{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:44px;line-height:1.1;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px}
+.plan{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px;color:var(--text);font:inherit;cursor:pointer;transition:.15s}
+.plan:hover{border-color:#3a4058}
+.plan.on{border:2px solid var(--gold);background:#1b1a17}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);flex:none;display:grid;place-items:center}
+.plan.on .dot{border-color:var(--gold)}
+.plan.on .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.pt{flex:1}
+.pt b{font-size:17px}
+.badge{display:inline-block;margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:20px;background:var(--gold);color:#1a1408;vertical-align:middle}
+.pt small{display:block;color:var(--muted);font-size:13px}
+.price{font-weight:700;font-size:18px}
+.buy{display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:999px;font:600 16px Inter,sans-serif;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;cursor:pointer;box-shadow:0 8px 30px rgba(232,194,122,.25)}
+.buy:disabled{opacity:.6;cursor:default}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:22px;font-size:14px;color:var(--muted)}
+.box strong{color:var(--text)}
+.ok{border-color:var(--green)}
+.err{border-color:#d64545}
+.acct{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}
+.acct h2{font-size:17px;margin-bottom:4px}
+.acct .hint{color:var(--muted);font-size:14px;margin-bottom:14px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:12px;border-radius:999px;border:0;background:#fff;color:#1f1f1f;font:600 15px Inter,sans-serif;cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.acct input{display:block;width:100%;min-height:48px;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid var(--line);background:#0f1119;color:var(--text);font:16px Inter,sans-serif}
+.acct input:focus,.gbtn:focus-visible,.sbtn:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sbtn{width:100%;min-height:48px;padding:12px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font:600 15px Inter,sans-serif;cursor:pointer}
+.gbtn:disabled,.sbtn:disabled{opacity:.6;cursor:default}
+.links2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.links2 a{color:var(--muted)}
+.me{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.me b{color:var(--text);word-break:break-all}
+.amsg{font-size:13px;margin-top:12px;color:#ff8a8a}
+.amsg.good{color:var(--green)}
+.apple{color:var(--muted);font-size:13px;margin-top:14px}
+footer{margin-top:34px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.card h2{font-size:17px;margin-bottom:6px}.card p{color:var(--muted);font-size:14px}
+.big{font-size:22px;font-weight:700;color:var(--text)!important}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.code{font:700 26px ui-monospace,monospace;letter-spacing:.12em;margin:8px 0}
+.act{display:block;width:100%;text-align:center;text-decoration:none;margin-top:10px}
+.card input{display:block;width:100%;min-height:48px;padding:12px 14px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:#0f1119;color:var(--text);font:16px Inter,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="logo" href="index.html"><i>☺</i>HappyHuman</a>
+  <h1>My account</h1>
+  <p class="sub">Your plan, your subscription and your family.</p>
+
+  <div class="acct" id="signin" hidden>
+    <h2>Sign in</h2>
+    <p class="hint">Use the same sign-in as in the app.</p>
+    <button class="gbtn" id="google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+    <div class="or">or with email</div>
+    <form id="emailForm" novalidate>
+      <input type="email" id="em" placeholder="Email" autocomplete="email" aria-label="Email">
+      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" aria-label="Password">
+      <button class="sbtn" id="emailBtn" type="submit">Sign in</button>
+    </form>
+    <div class="links2"><button class="linkbtn" id="forgot" type="button">Forgot password?</button><a href="index.html">New to HappyHuman? Get the app</a></div>
+    <p class="apple">Signed up with Apple? See your plan in the app.</p>
+  </div>
+  <p class="amsg" id="amsg" role="status" hidden></p>
+  <p class="note" id="loading">Loading…</p>
+
+  <div id="account" hidden>
+    <div class="acct"><div class="me"><span>Signed in as <b id="who"></b></span><button class="linkbtn" id="out" type="button">Sign out</button></div></div>
+
+    <div class="card"><h2>Your plan</h2><p class="big" id="plan">Loading…</p><p id="planinfo"></p>
+      <a class="sbtn act" id="seeplans" href="buy.html">See plans</a></div>
+
+    <div class="card" id="family" hidden><h2>Family</h2><div id="fambody"></div></div>
+
+    <div class="card"><h2>Manage or cancel your subscription</h2>
+      <p>Cancel where you paid. A cancelled yearly plan stays active until the end of the paid year. Lifetime has nothing to cancel.</p>
+      <a class="sbtn act" href="https://customer-portal.paddle.com/cpl_01m8225555vh6d3rqt51a58wf9" target="_blank" rel="noopener">Paid on this website or a computer</a>
+      <a class="sbtn act" href="https://play.google.com/store/account/subscriptions?package=info.lewetech.happyhuman" target="_blank" rel="noopener">Paid with Google Play</a>
+      <a class="sbtn act" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Paid with Apple</a>
+      <p style="margin-top:12px"><a href="refund.html">Refunds</a></p></div>
+
+    <div class="card"><h2>Account</h2>
+      <p><button class="linkbtn" id="reset" type="button">Send a password reset email</button></p>
+      <p style="margin-top:8px"><a href="delete-account.html">Delete my account</a></p>
+      <p style="margin-top:8px">Help: <a href="mailto:support@happyhuman.info">support@happyhuman.info</a></p></div>
+  </div>
+
+  <footer><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Lewe Tech Oy</footer>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+<script>
+(function () {
+  var FB = {
+      apiKey: 'AIzaSyAV6Nxg7B4z46jN2Su1E9MDWtguUGrlf10',
+      authDomain: 'happy-human-z8lr83.firebaseapp.com',
+      projectId: 'happy-human-z8lr83',
+      appId: '1:53642742166:web:6d3c77af368491bb2cf5b7'
+    };
+  function $(id) { return document.getElementById(id); }
+  function say(text, good) {
+    var m = $('amsg');
+    m.hidden = !text; m.className = 'amsg' + (good ? ' good' : ''); m.textContent = text || '';
+  }
+  if (!window.firebase) { $('loading').textContent = 'Could not load. Check your connection and reload.'; return; }
+  firebase.initializeApp(FB);
+  var auth = firebase.auth(), db = firebase.firestore(), fn = firebase.functions().httpsCallable('hhFamily');
+
+  function ms(v) { return v && v.toMillis ? v.toMillis() : 0; }
+  function day(t) { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  var LIFE = Date.UTC(2099, 0, 1);
+
+  function showPlan(ent) {
+    var now = Date.now(), own = ms(ent.paidUntil), fam = ms(ent.familyUntil);
+    var trial = Math.max(ms(ent.trialStartedAt), ms(ent.desktopTrialStartedAt));
+    var name = 'No active plan', info = 'Choose a plan to keep your blocks running.';
+    if (own >= LIFE) { name = 'Lifetime'; info = 'Yours for good. Nothing renews.'; }
+    else if (fam >= LIFE) { name = 'Family Lifetime'; info = 'Active through your family.'; }
+    else if (own > now && own >= fam) { name = ent.plan === 'family' ? 'Family Yearly' : 'Yearly'; info = 'Paid until ' + day(own) + '.'; }
+    else if (fam > now) { name = 'Family'; info = 'Active through your family.'; }
+    else if (trial && trial + 7 * 864e5 > now) { name = 'Free trial'; info = 'Ends ' + day(trial + 7 * 864e5) + '.'; }
+    $('plan').textContent = name; $('planinfo').textContent = info;
+    $('seeplans').hidden = own >= LIFE;
+  }
+  function loadPlan(u) {
+    return db.collection('entitlements').doc(u.uid).get().then(function (s) { showPlan(s.data() || {}); })
+      .catch(function () { $('plan').textContent = 'Could not read your plan'; $('planinfo').textContent = 'Reload the page to try again.'; });
+  }
+
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  var WHY = { bad_code: 'That code is not in use. Check it with the person who invited you.', family_full: 'This family is already full.',
+    own_family: 'This is your own family code.', already_in_family: 'Leave your current family first.', has_own_family: 'You already have your own Family plan.' };
+  function call(data, u) {
+    say('');
+    return fn(data).then(function (r) {
+      var d = r.data || {};
+      if (d.ok === false) say(WHY[d.reason] || 'That did not work. Try again later.');
+      return Promise.all([family(u), loadPlan(u)]);
+    }).catch(function () { say('No connection to the server. Try again.'); });
+  }
+  function family(u) {
+    return fn({ action: 'status' }).then(function (r) {
+      var d = r.data || {}, box = $('fambody');
+      box.textContent = '';
+      $('family').hidden = false;
+      if (d.role === 'owner') {
+        box.appendChild(el('p', 'Share this code. ' + d.used + ' of ' + d.seats + ' places are in use, yours included.'));
+        box.appendChild(el('p', d.code.slice(0, 4) + '-' + d.code.slice(4), 'code'));
+        (d.members || []).forEach(function (m) {
+          var row = el('div', '', 'row'), b = el('button', 'Remove', 'linkbtn');
+          row.appendChild(el('span', m.name || 'Family member')); b.type = 'button';
+          b.onclick = function () { if (confirm('Remove this person from your family?')) call({ action: 'remove', uid: m.uid }, u); };
+          row.appendChild(b); box.appendChild(row);
+        });
+        var n = el('button', 'Make a new code', 'linkbtn'); n.type = 'button';
+        n.onclick = function () { if (confirm('The old code stops working. Continue?')) call({ action: 'newCode' }, u); };
+        box.appendChild(n);
+      } else if (d.role === 'member') {
+        box.appendChild(el('p', 'You are in ' + (d.owner ? d.owner + '’s' : 'a') + ' family.'));
+        var l = el('button', 'Leave this family', 'linkbtn'); l.type = 'button';
+        l.onclick = function () { if (confirm('Leave this family?')) call({ action: 'leave' }, u); };
+        box.appendChild(l);
+      } else {
+        box.appendChild(el('p', 'Got a family code? Enter it to join.'));
+        var i = el('input'); i.placeholder = 'ABCD-EFGH'; i.maxLength = 12; i.setAttribute('aria-label', 'Family code');
+        var j = el('button', 'Join family', 'sbtn act'); j.type = 'button';
+        j.onclick = function () { call({ action: 'join', code: i.value }, u); };
+        box.appendChild(i); box.appendChild(j);
+      }
+    }).catch(function () { $('family').hidden = true; });
+  }
+
+  auth.onAuthStateChanged(function (u) {
+    $('loading').hidden = true;
+    $('signin').hidden = !!u; $('account').hidden = !u;
+    $('family').hidden = true; say('');
+    if (!u) return;
+    $('who').textContent = u.email || 'your account';
+    $('reset').parentNode.hidden = !(u.providerData || []).some(function (p) { return p.providerId === 'password'; });
+    loadPlan(u); family(u);
+  });
+
+  function explain(e) {
+    var c = (e && e.code) || '';
+    if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return '';
+    if (/invalid-credential|invalid-login|wrong-password|user-not-found/.test(c)) return 'Wrong email or password.';
+    if (c === 'auth/too-many-requests') return 'Too many attempts. Wait a moment and try again.';
+    if (c === 'auth/popup-blocked') return 'Allow pop-ups for this site and try again.';
+    if (c === 'auth/operation-not-allowed' || c === 'auth/unauthorized-domain') return 'This sign-in option is not available on the website yet. Use the app.';
+    return 'Sign-in failed. Check the fields and try again.';
+  }
+  function popup(provider) { say(''); auth.signInWithPopup(provider).catch(function (e) { say(explain(e)); }); }
+  $('google').onclick = function () { popup(new firebase.auth.GoogleAuthProvider()); };
+  $('emailForm').onsubmit = function (e) {
+    e.preventDefault(); say('');
+    auth.signInWithEmailAndPassword($('em').value.trim(), $('pw').value)
+      .then(function () { $('pw').value = ''; }).catch(function (x) { say(explain(x)); });
+  };
+  function sendReset(m) {
+    var done = function () { say('If ' + m + ' has an account, a password reset email is on its way.', true); };
+    auth.sendPasswordResetEmail(m).then(done, function (x) { if (x.code === 'auth/user-not-found') done(); else say(explain(x)); });
+  }
+  $('forgot').onclick = function () { var m = $('em').value.trim(); if (!m) { say('Type your email above first.'); return; } sendReset(m); };
+  $('reset').onclick = function () { sendReset(auth.currentUser.email); };
+  $('out').onclick = function () { auth.signOut(); };
+})();
+</script>
+</body>
+</html>
