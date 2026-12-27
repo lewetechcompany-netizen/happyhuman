@@ -191,3 +191,21 @@
 - [안드로이드에서 쇼츠·릴스·틱톡 스크롤 멈추는 법](https://happyhuman.info/shorts-reels-tiktok-chadan.html) (ko)
 - [如何在安卓上停止刷 Shorts、Reels 和 TikTok](https://happyhuman.info/jielv-duanshipin.html) (zh)
 - [如何在 Android 上停止滑 Shorts、Reels 和 TikTok](https://happyhuman.info/jie-duan-yingpian.html) (zh-TW)
+
+## Questions and answers
+- [How do I block porn on Linux?](https://happyhuman.info/answers/en/block-porn-linux.html): The quickest free way is to use a family DNS filter: set your connection's DNS to 1.1.1.3 and 1.0.0.3. Then check your browser's secure DNS setting, because it can bypass the system DNS.
+- [Can I block YouTube Shorts and Reels on a computer but keep YouTube?](https://happyhuman.info/answers/en/block-shorts-on-computer.html): Yes, but not by blocking youtube.com, which would remove everything. You need a tool that targets only the short-video feed: a browser extension, or a blocker such as HappyHuman that closes Shorts, Reels and TikTok while long videos keep working.
+- [Can I turn my smartphone into a dumb phone without buying one?](https://happyhuman.info/answers/en/dumb-phone-without-buying.html): Yes. Remove feeds from the home screen, turn off notifications, switch to grayscale, or use a minimalist home screen that lists only the apps you choose. You keep the things a basic phone lacks, such as maps and banking.
+- [Is there a porn blocker that works without an accountability partner?](https://happyhuman.info/answers/en/porn-blocker-without-accountability-partner.html): Yes. Instead of another person holding the key, a time lock can hold it: in HappyHuman's strict mode the block stays on and the app cannot be removed until the timer you set ends. You involve nobody and nothing is reported to anyone.
+- [Which porn blocker does not send my browsing history anywhere?](https://happyhuman.info/answers/en/private-porn-blocker.html): Choose a blocker that filters on the device. HappyHuman filters locally and does not send your browsing to its servers. Some accountability tools work the opposite way: reporting activity is their purpose.
+- [Is there an app blocker without a monthly subscription?](https://happyhuman.info/answers/en/blocker-one-time-payment.html): Yes. Your phone's built-in screen-time tools are free, BetBlocker is free for gambling, and HappyHuman has a one-time lifetime option at €49.99 besides a €19.99 yearly plan. There is no monthly fee.
+- [What is a good way to block adult and gambling sites for a whole family?](https://happyhuman.info/answers/en/family-blocker.html): Start with a family DNS filter on your router for adult sites, use the built-in parental controls on children's devices, and add a blocker on devices that leave home. HappyHuman's family plan covers five people.
+- [Is there one blocker for both my phone and my computer?](https://happyhuman.info/answers/en/blocker-for-phone-and-computer.html): Yes. HappyHuman runs on Android, Windows, macOS and Linux, and one purchase covers your phone and computers with the same account. Blocking only the phone leaves the laptop as the easy way around.
+- [How do I block crypto casinos and offshore betting sites?](https://happyhuman.info/answers/en/block-crypto-casinos.html): Block them on your devices. Crypto casinos usually take no card payments and are often outside national self-exclusion, so a bank block or a self-exclusion register may never touch them.
+- [How do I block adult websites on an iPhone?](https://happyhuman.info/answers/en/block-adult-sites-iphone.html): Open Settings › Screen Time, turn on Content & Privacy Restrictions, open the web content setting and choose Limit Adult Websites. Set a Screen Time passcode so it is not a one-tap switch.
+- [Kysymyksiä sovellusten ja sivustojen estämisestä (Suomi)](https://happyhuman.info/answers/fi/)
+- [Preguntas sobre cómo bloquear apps y webs (Español)](https://happyhuman.info/answers/es/)
+- [Fragen zum Sperren von Apps und Webseiten (Deutsch)](https://happyhuman.info/answers/de/)
+- [Questions sur le blocage d'applications et de sites (Français)](https://happyhuman.info/answers/fr/)
+- [Perguntas sobre como bloquear apps e sites (Português (Brasil))](https://happyhuman.info/answers/pt-BR/)
+- [Domande su come bloccare app e siti (Italiano)](https://happyhuman.info/answers/it/)
