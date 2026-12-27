@@ -6,6 +6,18 @@
 - [Google Play](https://play.google.com/store/apps/details?id=info.lewetech.happyhuman): Android app
 - [Windows, Mac and Linux](https://happyhuman.info/desktop.html): desktop versions
 
+## Answers
+- [What is HappyHuman?](https://happyhuman.info/what-is-happyhuman.html): HappyHuman (Happy Human) is a blocker for Android, Windows, Mac and Linux by Lewe Tech Oy, Finland. What it blocks, what it costs, what it needs and how strict mode works.
+- [How to lock your phone for a set time](https://happyhuman.info/how-to-lock-your-phone.html): Lock your phone or the distracting apps for an hour or longer on Android: Focus mode, app pinning, Bedtime mode and a lock you can’t end early.
+- [Block distracting apps while you study](https://happyhuman.info/block-apps-while-studying.html): A simple phone setup for exams: what to block, free Android tools, how long to lock and what to keep open.
+- [How to stop scrolling at night](https://happyhuman.info/stop-scrolling-at-night.html): Why 1 a.m. scrolling is hard to stop and what helps: charger placement, Bedtime mode, app timers and a lock set during the day.
+- [How to choose an app blocker: 9 questions](https://happyhuman.info/how-to-choose-an-app-blocker.html): Nine questions that separate a reminder from a block: bypass routes, uninstall, clock changes, private tabs, privacy, price and more.
+- [How to block social media apps on Android](https://happyhuman.info/block-social-media-apps-android.html): Block or limit Instagram, Facebook, X, Reddit, Snapchat and TikTok on Android with free timers or a lock that holds.
+- [Block shopping apps before the next sale](https://happyhuman.info/block-shopping-apps.html): Steps to stop impulse shopping on your phone: remove saved cards, turn off sales notifications and block shopping apps for a set time.
+- [Make screen time limits stick](https://happyhuman.info/make-app-timers-stick.html): Why Android app timers are easy to skip and four ways to make a limit hold, from a second person to strict mode.
+- [How to block websites on Android](https://happyhuman.info/block-websites-on-android.html): Block specific websites or whole categories on Android: Private DNS family filter, Digital Wellbeing and your own blocklist.
+- [A digital detox without switching the phone off](https://happyhuman.info/digital-detox-on-your-phone.html): Do a weekend or week-long digital detox without losing calls, maps or payments: plan the list, tell people and lock it.
+
 ## Guides
 - [How to block porn on Android](https://happyhuman.info/block-porn-android.html)
 - [How to block porn on Windows](https://happyhuman.info/block-porn-windows.html)
@@ -109,3 +121,25 @@
 - [Combien les jeux d'argent vous coûtent-ils par an ?](https://happyhuman.info/calculateur-cout-jeux-argent.html) (fr): Calculateur gratuit : entrez vos pertes d'une semaine normale et voyez le total par mois, par an et sur cinq ans. Rien ne quitte votre navigateur.
 - [Quanto ti costa il gioco in un anno?](https://happyhuman.info/calcolatore-costo-gioco.html) (it): Calcolatore gratuito: scrivi quanto perdi in una settimana normale e vedi il totale al mese, all'anno e in cinque anni. Nulla lascia il tuo browser.
 - [Ile kosztuje cię hazard w ciągu roku?](https://happyhuman.info/kalkulator-kosztow-hazardu.html) (pl): Darmowy kalkulator: wpisz, ile przegrywasz w typowym tygodniu, i zobacz sumę na miesiąc, rok i pięć lat. Nic nie opuszcza twojej przeglądarki.
+
+## What is HappyHuman, by language
+- [Suomi](https://happyhuman.info/what-is-happyhuman-fi.html)
+- [Svenska](https://happyhuman.info/what-is-happyhuman-sv.html)
+- [Deutsch](https://happyhuman.info/what-is-happyhuman-de.html)
+- [Français](https://happyhuman.info/what-is-happyhuman-fr.html)
+- [Español](https://happyhuman.info/what-is-happyhuman-es.html)
+- [Português](https://happyhuman.info/what-is-happyhuman-pt.html)
+- [Italiano](https://happyhuman.info/what-is-happyhuman-it.html)
+- [Nederlands](https://happyhuman.info/what-is-happyhuman-nl.html)
+- [Polski](https://happyhuman.info/what-is-happyhuman-pl.html)
+- [Türkçe](https://happyhuman.info/what-is-happyhuman-tr.html)
+- [Bahasa Indonesia](https://happyhuman.info/what-is-happyhuman-id.html)
+- [Tiếng Việt](https://happyhuman.info/what-is-happyhuman-vi.html)
+- [Русский](https://happyhuman.info/what-is-happyhuman-ru.html)
+- [العربية](https://happyhuman.info/what-is-happyhuman-ar.html)
+- [हिन्दी](https://happyhuman.info/what-is-happyhuman-hi.html)
+- [বাংলা](https://happyhuman.info/what-is-happyhuman-bn.html)
+- [اردو](https://happyhuman.info/what-is-happyhuman-ur.html)
+- [日本語](https://happyhuman.info/what-is-happyhuman-ja.html)
+- [한국어](https://happyhuman.info/what-is-happyhuman-ko.html)
+- [中文](https://happyhuman.info/what-is-happyhuman-zh.html)
