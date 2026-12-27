@@ -9,7 +9,6 @@
 ## Answers
 - [What is HappyHuman?](https://happyhuman.info/what-is-happyhuman.html): HappyHuman (Happy Human) is a blocker for Android, Windows, Mac and Linux by Lewe Tech Oy, Finland. What it blocks, what it costs, what it needs and how strict mode works.
 - [How to lock your phone for a set time](https://happyhuman.info/how-to-lock-your-phone.html): Lock your phone or the distracting apps for an hour or longer on Android: Focus mode, app pinning, Bedtime mode and a lock you can’t end early.
-- [Block distracting apps while you study](https://happyhuman.info/block-apps-while-studying.html): A simple phone setup for exams: what to block, free Android tools, how long to lock and what to keep open.
 - [How to stop scrolling at night](https://happyhuman.info/stop-scrolling-at-night.html): Why 1 a.m. scrolling is hard to stop and what helps: charger placement, Bedtime mode, app timers and a lock set during the day.
 - [How to choose an app blocker: 9 questions](https://happyhuman.info/how-to-choose-an-app-blocker.html): Nine questions that separate a reminder from a block: bypass routes, uninstall, clock changes, private tabs, privacy, price and more.
 - [How to block social media apps on Android](https://happyhuman.info/block-social-media-apps-android.html): Block or limit Instagram, Facebook, X, Reddit, Snapchat and TikTok on Android with free timers or a lock that holds.
@@ -143,3 +142,51 @@
 - [日本語](https://happyhuman.info/what-is-happyhuman-ja.html)
 - [한국어](https://happyhuman.info/what-is-happyhuman-ko.html)
 - [中文](https://happyhuman.info/what-is-happyhuman-zh.html)
+## Questions answered
+- [How to block adult sites on a Mac](https://happyhuman.info/block-adult-sites-mac.html): Turn on the free adult website filter in macOS Screen Time, add a family DNS filter, and see how to stop the block being switched off.
+- [How to block gambling sites on a Windows PC or laptop](https://happyhuman.info/block-gambling-sites-pc.html): Free and paid ways to block online casinos and betting sites on Windows, including national self-exclusion, BetBlocker and a timed lock.
+- [Private DNS family filter on Android: the free adult content block](https://happyhuman.info/private-dns-family-filter-android.html): The exact Private DNS host names for Cloudflare for Families and CleanBrowsing, how to enter them on Android, and what they do not cover.
+- [How to block Reddit, X and other endless feeds on your phone](https://happyhuman.info/block-reddit-x-feeds.html): Ways to limit or fully block Reddit, X, and other feeds in both the app and the browser, so deleting the app is not undone by the website.
+- [YouTube Shorts limit set to zero but still scrolling?](https://happyhuman.info/zero-shorts-limit-not-working.html): Why the Shorts feed limit can be ignored or missed, what to check, and how to block Shorts so the choice is not yours at midnight.
+
+## Free browser tools (no account)
+- [Time receipt](https://happyhuman.info/receipt.html): Daily scrolling printed as a receipt, 33 languages.
+- [Your life in squares](https://happyhuman.info/life.html): Life as a grid of months and how many the feed takes, 33 languages.
+- [Your 2027: days back](https://happyhuman.info/days-back.html): Whole days won back in 2027 by scrolling less, 33 languages.
+- [Shorts time calculator](https://happyhuman.info/shorts-time-calculator.html): Minutes a day turned into days a year.
+- [Wait 10 minutes](https://happyhuman.info/wait-10.html): A timer for the urge.
+- [Note to 1 a.m.](https://happyhuman.info/note-to-1am.html): A calendar reminder written by your daytime self.
+
+## Stop scrolling Shorts, Reels and TikTok, by language
+- [How to stop scrolling Shorts, Reels and TikTok on Android](https://happyhuman.info/stop-scrolling-shorts-reels-tiktok.html) (en)
+- [Näin lopetat Shorts-, Reels- ja TikTok-selaamisen Androidissa](https://happyhuman.info/shortsit-reelsit-tiktok-pois.html) (fi)
+- [Cómo dejar de ver Shorts, Reels y TikTok en Android](https://happyhuman.info/bloquear-shorts-reels-tiktok.html) (es)
+- [Como parar de rolar Shorts, Reels e TikTok no Android](https://happyhuman.info/bloquear-shorts-reels-tiktok-android.html) (pt)
+- [Shorts, Reels und TikTok auf Android nicht mehr endlos scrollen](https://happyhuman.info/shorts-reels-tiktok-blockieren.html) (de)
+- [Comment arrêter de scroller les Shorts, Reels et TikTok sur Android](https://happyhuman.info/bloquer-shorts-reels-tiktok.html) (fr)
+- [Come smettere di scorrere Shorts, Reels e TikTok su Android](https://happyhuman.info/bloccare-shorts-reels-tiktok.html) (it)
+- [Stoppen met scrollen door Shorts, Reels en TikTok op Android](https://happyhuman.info/shorts-reels-tiktok-blokkeren.html) (nl)
+- [Sluta skrolla Shorts, Reels och TikTok på Android](https://happyhuman.info/blockera-shorts-reels-tiktok.html) (sv)
+- [Slutt å scrolle Shorts, Reels og TikTok på Android](https://happyhuman.info/blokkere-shorts-reels-tiktok.html) (no)
+- [Stop med at scrolle Shorts, Reels og TikTok på Android](https://happyhuman.info/bloker-shorts-reels-tiktok.html) (da)
+- [Jak przestać przewijać Shorts, Reels i TikToka na Androidzie](https://happyhuman.info/zablokuj-shorts-reels-tiktok.html) (pl)
+- [Jak přestat scrollovat Shorts, Reels a TikTok na Androidu](https://happyhuman.info/blokovat-shorts-reels-tiktok.html) (cs)
+- [Cum oprești derularea de Shorts, Reels și TikTok pe Android](https://happyhuman.info/blocare-shorts-reels-tiktok.html) (ro)
+- [Hogyan hagyd abba a Shorts, Reels és TikTok görgetését Androidon](https://happyhuman.info/shorts-reels-tiktok-tiltasa.html) (hu)
+- [Android’de Shorts, Reels ve TikTok kaydırmayı nasıl bırakırsın](https://happyhuman.info/shorts-reels-tiktok-engelleme.html) (tr)
+- [Как перестать листать Shorts, Reels и TikTok на Android](https://happyhuman.info/zablokirovat-shorts-reels-tiktok.html) (ru)
+- [Як припинити гортати Shorts, Reels і TikTok на Android](https://happyhuman.info/zablokuvaty-shorts-reels-tiktok.html) (uk)
+- [Πώς να σταματήσεις το σκρολάρισμα σε Shorts, Reels και TikTok στο Android](https://happyhuman.info/mplokarisma-shorts-reels-tiktok.html) (el)
+- [كيف تتوقف عن تصفّح Shorts وReels وTikTok على أندرويد](https://happyhuman.info/hajb-shorts-reels-tiktok.html) (ar)
+- [איך להפסיק לגלול Shorts, Reels ו-TikTok באנדרואיד](https://happyhuman.info/chasimat-shorts-reels-tiktok.html) (he)
+- [چطور اسکرول Shorts، Reels و تیک‌تاک را در اندروید متوقف کنیم](https://happyhuman.info/masdoud-shorts-reels-tiktok.html) (fa)
+- [اینڈرائیڈ پر Shorts، Reels اور TikTok اسکرول کرنا کیسے روکیں](https://happyhuman.info/shorts-reels-tiktok-band-karein.html) (ur)
+- [Android पर Shorts, Reels और TikTok स्क्रॉल करना कैसे रोकें](https://happyhuman.info/shorts-reels-tiktok-kaise-band-kare.html) (hi)
+- [Android-এ Shorts, Reels ও TikTok স্ক্রল করা কীভাবে থামাবেন](https://happyhuman.info/shorts-reels-tiktok-bondho.html) (bn)
+- [Cara berhenti scroll Shorts, Reels, dan TikTok di Android](https://happyhuman.info/blokir-shorts-reels-tiktok.html) (id)
+- [Cách ngừng lướt Shorts, Reels và TikTok trên Android](https://happyhuman.info/chan-shorts-reels-tiktok.html) (vi)
+- [วิธีหยุดไถ Shorts, Reels และ TikTok บน Android](https://happyhuman.info/block-shorts-reels-tiktok.html) (th)
+- [AndroidでShorts・リール・TikTokのだらだら視聴をやめる方法](https://happyhuman.info/shorts-reels-tiktok-yameru.html) (ja)
+- [안드로이드에서 쇼츠·릴스·틱톡 스크롤 멈추는 법](https://happyhuman.info/shorts-reels-tiktok-chadan.html) (ko)
+- [如何在安卓上停止刷 Shorts、Reels 和 TikTok](https://happyhuman.info/jielv-duanshipin.html) (zh)
+- [如何在 Android 上停止滑 Shorts、Reels 和 TikTok](https://happyhuman.info/jie-duan-yingpian.html) (zh-TW)
