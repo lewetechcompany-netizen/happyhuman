@@ -59,4 +59,4 @@ $('share').onclick=()=>c.toBlob(async b=>{const f=new File([b],'life-in-squares.
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:T[L].text+' https://happyhuman.info/life.html?lang='+L});return}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}catch(e){}});
 draw();
-</script></body></html>
+</script><script id="hh-play">if(/Android/i.test(navigator.userAgent))document.getElementById("cta").href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&referrer=utm_source%3Dsite%26utm_medium%3Dtool%26utm_campaign%3Dlife"</script></body></html>
