@@ -44,12 +44,14 @@
 .hhc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.hhc .say{min-height:1.6em;font-weight:600;margin:10px 0}
 .hhc.sim .res,.hhc.mart .res,.hhc.rtp .res{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.hhc.sim .res b,.hhc.mart .res b,.hhc.rtp .res b{font-size:clamp(25px,7vw,34px)}
 .langs{font-size:14px;color:var(--muted)}
+.emb{margin:14px 0 0;font-size:15px}.emb summary{cursor:pointer;font-weight:600}.emb textarea{width:100%;box-sizing:border-box;font:13px/1.45 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
 .hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 </style>
 <section class="hhc sim" id="cs" data-tool="sim">
 <label for="cs-g">Gra</label><select id="cs-g"><option value="eu">Ruletka europejska, jedno zero</option><option value="us">Ruletka amerykańska, dwa zera</option><option value="coin">Uczciwa moneta, bez kasyna</option></select><canvas id="cs-cv" role="img" aria-label="Symulator ruletki"></canvas><p><button class="btn" id="cs-go" type="button">Start</button></p><div class="res"><div class=hl><b id="cs-r1">–</b><span>wciąż na plusie</span></div><div><b id="cs-r2">–</b><span>na minusie</span></div><div><b id="cs-r3">–</b><span>średni wynik na osobę</span></div><div><b id="cs-r4">–</b><span>obrotów na osobę</span></div></div><p class="say" id="cs-say" aria-live="polite"></p>
 <p><button class="btn alt" id="cs-share" type="button" style="background:transparent;border:1.5px solid var(--ink);margin-left:0">Kopiuj link do tego wyniku</button> <span id="cs-cp" class="small"></span></p>
 <p class="small">Liczby losowe w Twojej przeglądarce, 1 zł na obrót, bez dolnej granicy. Bez pieniędzy, bez konta, nic nie jest wysyłane.</p>
+<!--emb--><details class="emb"><summary>Umieść ten symulator na swojej stronie</summary><p>Bezpłatnie dla szkół, poradni i mediów. Wklej ten kod na stronę:</p><textarea readonly rows="4" onclick="this.select()" aria-label="HTML">&lt;iframe src=&quot;https://happyhuman.info/symulator-ruletki.html?embed=1&quot; title=&quot;Symulator ruletki&quot; width=&quot;100%&quot; height=&quot;780&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</textarea></details><!--/emb-->
 </section>
 <section class="doc">
 <p class="crumbs"><a href="guides.html">Poradniki</a> › Symulator ruletki · <a href="roulette-simulator.html" hreflang="en" lang="en">en</a> · <a href="rulettisimulaattori.html" hreflang="fi" lang="fi">fi</a> · <a href="simulador-ruleta.html" hreflang="es" lang="es">es</a> · <a href="simulador-roleta.html" hreflang="pt-BR" lang="pt-BR">pt</a> · <a href="roulette-simulator-deutsch.html" hreflang="de" lang="de">de</a> · <a href="simulateur-roulette.html" hreflang="fr" lang="fr">fr</a> · <a href="simulatore-roulette.html" hreflang="it" lang="it">it</a></p>
@@ -65,7 +67,7 @@
 <h2>Bezpłatna i poufna pomoc</h2>
 <p>Jeśli hazard sprawia problemy tobie albo komuś bliskiemu, nie musisz radzić sobie z tym sam. <b>Telefon Zaufania – uzależnienia behawioralne</b> działa codziennie w godzinach 17–22 pod numerem <a href="tel:801889880">801 889 880</a> (koszt jak za zwykłe połączenie). Spotkania grup wsparcia znajdziesz na <a href="https://anonimowihazardzisci.org" target="_blank" rel="noopener">anonimowihazardzisci.org</a>.</p>
 <h2>Więcej darmowych narzędzi</h2>
-<ul><li><a href="symulator-martingale.html">Symulator martingale</a>: „Po prostu podwajaj, aż wygrasz”.</li><li><a href="kalkulator-rtp.html">Kalkulator RTP</a>: „Zwrot 96%”. Od czego?</li><li><a href="kalkulator-kosztow-hazardu.html">Kalkulator kosztów hazardu</a></li></ul>
+<ul><!--les--><li><a href="lekcja-prawdopodobienstwo-ruletka.html">Scenariusz lekcji: czy można pokonać ruletkę? 45 minut i karta pracy</a></li><li><a href="symulator-martingale.html">Symulator martingale</a>: „Po prostu podwajaj, aż wygrasz”.</li><li><a href="kalkulator-rtp.html">Kalkulator RTP</a>: „Zwrot 96%”. Od czego?</li><li><a href="kalkulator-kosztow-hazardu.html">Kalkulator kosztów hazardu</a></li></ul>
 <div class="cta"><h2>Zablokuj hazard z HappyHuman</h2>
 <p>HappyHuman blokuje strony i aplikacje kasyn, bukmacherów i pokera na telefonie i komputerze. Ustaw czas od 1 godziny do 1 roku. Dopóki trwa, nie ma kodu PIN ani pauzy. Filtrowanie odbywa się na twoim urządzeniu.</p>
 <p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dsymulator-ruletki" target="_blank" rel="noopener">Pobierz z Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac i Linux</a></p>

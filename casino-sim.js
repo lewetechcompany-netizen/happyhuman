@@ -11,6 +11,12 @@
   }
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function seed() { return Math.floor(Math.random() * 1e9); }
+  // ?embed=1: only the tool, for an <iframe> on somebody else's page, with one plain link home.
+  if (q.has('embed')) {
+    var css = document.createElement('style'); css.textContent = 'body>header,main>.hero,main>.doc,footer,.hh-sticky,#device-bar,.emb{display:none!important}html,body{background:transparent}main{padding:0;margin:0;max-width:none}.hhc{max-width:none;margin:0;padding:14px 16px}.hhc.sim canvas{height:300px}.hhc.mart canvas{height:240px}.hhc.rtp canvas{height:200px}.hhc p{margin:8px 0}.hhc p:has(#cs-share){display:none}.hhc .res{gap:8px;margin:10px 0 4px}.hhc .res b{font-size:27px!important}.hhc .res div{padding:9px 11px}@media(max-width:560px){.hhc .res{grid-template-columns:1fr 1fr!important}.hhc.mart .row{grid-template-columns:1fr 1fr 1fr}.hhc.mart label{font-size:13px;min-height:2.6em}}';
+    document.head.appendChild(css); var by = document.createElement('p'); by.className = 'small'; by.style.margin = '10px 4px 0';
+    var home = document.createElement('a'); home.href = location.pathname; home.target = '_blank'; home.rel = 'noopener'; home.textContent = 'happyhuman.info'; by.appendChild(home); root.appendChild(by);
+  }
   var cv = $('cv'), x = cv && cv.getContext('2d'), W = 0, H = 0;
   function size() { var r = Math.min(2, devicePixelRatio || 1), b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * r; cv.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); }
   function font(px, w) { return (w || 600) + ' ' + px + 'px Inter,system-ui,sans-serif'; }

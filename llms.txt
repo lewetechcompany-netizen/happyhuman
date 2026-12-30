@@ -34,6 +34,7 @@
 - [Make a New Year's resolution stick](https://happyhuman.info/new-year-resolution.html)
 - [Why a lock works when willpower doesn't](https://happyhuman.info/why-a-lock-works.html): What studies on commitment devices, short pauses and fresh starts say, and how to use a lock well.
 - [Gambling cost calculator](https://happyhuman.info/gambling-cost-calculator.html): A free calculator that multiplies a typical week's gambling losses into a month, a year and five years; nothing typed leaves the browser.
+- [Probability lesson plan: can you beat roulette?](https://happyhuman.info/probability-lesson-roulette.html): free 45-minute maths lesson on probability and expected value with two simulators, a printable one-page worksheet and answers; also in Finnish, Spanish, Portuguese, German, French, Italian and Polish
 - [Roulette simulator](https://happyhuman.info/roulette-simulator.html): 1,000 simulated people bet 1 on red up to 10,000 times each; shows how many are still ahead on a European wheel, an American wheel and a fair coin.
 - [Martingale simulator](https://happyhuman.info/martingale-simulator.html): 1,000 evenings of doubling after every loss at European roulette; how many end ahead, how many run out of money, and the average result.
 - [RTP calculator](https://happyhuman.info/rtp-calculator.html): What a slot's return to player (for example 96%) costs per hour, month and year at a given stake and pace, and what is left of 100 after betting it again and again.

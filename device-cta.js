@@ -4,7 +4,7 @@
 (function () {
   var ua = navigator.userAgent, D = document;
   var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (!android && !ios) return;
+  if ((!android && !ios) || window.top !== window.self) return; // never inside somebody else's page
   // [Play bar, iPhone bar, heading, text, email, button, promise, done, error, close]
   var T = {
     en: ['Free for 7 days on Google Play', 'On iPhone? Get one email when it’s out', 'HappyHuman for iPhone is on its way', 'Leave your email. We write once, on the day it’s out.', 'Your email', 'Tell me when it’s ready', 'We use your email for this one message only.', 'You’re on the list. One email, on the day it’s out.', 'That didn’t go through. Please try again.', 'Close'],
