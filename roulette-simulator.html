@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roulette simulator: 1,000 players, one casino. Who is still ahead?</title>
+<meta name="description" content="Free simulation: 1,000 people bet on red up to 10,000 times. Watch how many are still ahead, on a European wheel, an American wheel and a fair coin.">
+<link rel="canonical" href="https://happyhuman.info/roulette-simulator.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/roulette-simulator.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/rulettisimulaattori.html">
+<link rel="alternate" hreflang="es" href="https://happyhuman.info/simulador-ruleta.html">
+<link rel="alternate" hreflang="pt-BR" href="https://happyhuman.info/simulador-roleta.html">
+<link rel="alternate" hreflang="de" href="https://happyhuman.info/roulette-simulator-deutsch.html">
+<link rel="alternate" hreflang="fr" href="https://happyhuman.info/simulateur-roulette.html">
+<link rel="alternate" hreflang="it" href="https://happyhuman.info/simulatore-roulette.html">
+<link rel="alternate" hreflang="pl" href="https://happyhuman.info/symulator-ruletki.html">
+<link rel="alternate" hreflang="x-default" href="https://happyhuman.info/roulette-simulator.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="1,000 people walk into a casino.">
+<meta property="og:description" content="Each of them puts 1 on red, again and again. Press start and count who is still ahead.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Roulette simulator", "description": "Free simulation: 1,000 people bet on red up to 10,000 times. Watch how many are still ahead, on a European wheel, an American wheel and a fair coin.", "url": "https://happyhuman.info/roulette-simulator.html", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero"><h1>1,000 people walk into a casino.</h1><p>Each of them puts 1 on red, again and again. Press start and count who is still ahead.</p></section>
+<style>
+.hhc{max-width:760px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.hhc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:10px 0 4px}
+.hhc label output{font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400}
+.hhc input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.hhc input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
+.hhc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+.hhc .res div{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.hhc .res b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.hhc .res span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.hhc .res .hl{background:var(--ink);border-color:var(--ink);color:#fff}.hhc .res .hl span{color:#d9d4ca}
+.hhc select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.hhc canvas{display:block;width:100%;height:min(62vh,460px);border-radius:16px;margin:14px 0 4px;background:#0d1512}.hhc.rtp canvas{height:260px}.hhc.mart canvas{height:320px}
+.hhc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.hhc .say{min-height:1.6em;font-weight:600;margin:10px 0}
+.hhc.sim .res,.hhc.mart .res,.hhc.rtp .res{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.hhc.sim .res b,.hhc.mart .res b,.hhc.rtp .res b{font-size:clamp(25px,7vw,34px)}
+.langs{font-size:14px;color:var(--muted)}
+.hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<section class="hhc sim" id="cs" data-tool="sim">
+<label for="cs-g">Game</label><select id="cs-g"><option value="eu">European roulette, one zero</option><option value="us">American roulette, two zeros</option><option value="coin">A fair coin, no casino</option></select><canvas id="cs-cv" role="img" aria-label="Roulette simulator"></canvas><p><button class="btn" id="cs-go" type="button">Start</button></p><div class="res"><div class=hl><b id="cs-r1">–</b><span>still ahead</span></div><div><b id="cs-r2">–</b><span>behind</span></div><div><b id="cs-r3">–</b><span>average result per person</span></div><div><b id="cs-r4">–</b><span>spins each</span></div></div><p class="say" id="cs-say" aria-live="polite"></p>
+<p><button class="btn alt" id="cs-share" type="button" style="background:transparent;border:1.5px solid var(--ink);margin-left:0">Copy a link to this result</button> <span id="cs-cp" class="small"></span></p>
+<p class="small">Random numbers in your browser, 1 per spin, no limit to how far a player can fall. No money, no account, nothing is sent.</p>
+</section>
+<section class="doc">
+<p class="crumbs"><a href="guides.html">Guides</a> › Roulette simulator · <a href="rulettisimulaattori.html" hreflang="fi" lang="fi">fi</a> · <a href="simulador-ruleta.html" hreflang="es" lang="es">es</a> · <a href="simulador-roleta.html" hreflang="pt-BR" lang="pt-BR">pt</a> · <a href="roulette-simulator-deutsch.html" hreflang="de" lang="de">de</a> · <a href="simulateur-roulette.html" hreflang="fr" lang="fr">fr</a> · <a href="simulatore-roulette.html" hreflang="it" lang="it">it</a> · <a href="symulator-ruletki.html" hreflang="pl" lang="pl">pl</a></p>
+<h2>Why almost nobody stays ahead</h2>
+<p>On a European wheel, red wins on 18 of 37 numbers. Every bet gives back 97.3% on average, on an American wheel 94.7%. In the first spins luck decides, and hundreds of people are ahead. After thousands of spins the small missing part decides, and it never goes the other way. Choose the fair coin to see the same evening without the zero.</p>
+<h2>What helps when you want to stop</h2>
+<ol>
+<li><b>Block gambling payments at your bank.</b> Many banks let you switch off gambling payments on your card in the app.</li>
+<li><b>Exclude yourself from the betting companies.</b> Licensed operators close your account for a period you choose, and some countries have a national scheme that covers every licensed site at once.</li>
+<li><b>Block the sites and apps on your devices.</b> A block you can&#x27;t switch off covers the unlicensed sites the registers don&#x27;t reach.</li>
+</ol>
+<p>Each step is explained in <a href="block-gambling.html">How to block gambling sites and betting apps</a>. If you want to know why locking it in advance helps, see <a href="why-a-lock-works.html">Why a lock works when willpower doesn&#x27;t</a>.</p>
+<h2>Free and confidential support</h2>
+<p>If gambling is causing problems for you or someone close to you: in Finland, Peluuri&#x27;s free and confidential helpline is <a href="tel:0800100101">0800 100 101</a> (<a href="https://peluuri.fi" target="_blank" rel="noopener">peluuri.fi</a>); in the UK, the National Gambling Helpline is 0808 8020 133.</p>
+<h2>More free tools</h2>
+<ul><li><a href="martingale-simulator.html">Martingale simulator</a>: “Just double it until you win.”</li><li><a href="rtp-calculator.html">RTP calculator</a>: “96% payout.” Of what?</li><li><a href="gambling-cost-calculator.html">Gambling cost calculator</a></li></ul>
+<div class="cta"><h2>Block gambling with HappyHuman</h2>
+<p>HappyHuman blocks casino, betting and poker sites and apps on your phone and your computer. Set a timer from 1 hour to 1 year. While it runs there is no PIN and no pause. Filtering happens on your device.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Droulette-simulator" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
+<p class="small">7 days free, no card needed.</p></div>
+</section>
+<script type="application/json" id="cs-t">{"pc": "%", "loc": "en-US", "cur": "USD", "copied": "Link copied", "line": "money they came with", "spins": "spins", "say": "After 10,000 spins, {a} of 1,000 are ahead.", "again": "Run it again"}</script>
+<script src="casino-sim.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Droulette-simulator" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script><script src="/device-cta.js" defer></script></body></html>

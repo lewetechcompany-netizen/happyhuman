@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur de martingale : ce que donne vraiment doubler après chaque perte</title>
+<meta name="description" content="Calculateur de martingale gratuit : choisissez la première mise, l’argent et les tours, et regardez 1 000 soirées à doubler à la roulette. De petits gains, et les soirées qui les effacent.">
+<link rel="canonical" href="https://happyhuman.info/simulateur-martingale.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/tuplausstrategia-simulaattori.html">
+<link rel="alternate" hreflang="es" href="https://happyhuman.info/simulador-martingala.html">
+<link rel="alternate" hreflang="pt-BR" href="https://happyhuman.info/simulador-martingale.html">
+<link rel="alternate" hreflang="de" href="https://happyhuman.info/martingale-simulator-deutsch.html">
+<link rel="alternate" hreflang="fr" href="https://happyhuman.info/simulateur-martingale.html">
+<link rel="alternate" hreflang="it" href="https://happyhuman.info/simulatore-martingala.html">
+<link rel="alternate" hreflang="pl" href="https://happyhuman.info/symulator-martingale.html">
+<link rel="alternate" hreflang="x-default" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="« Il suffit de doubler jusqu’à gagner. »">
+<meta property="og:description" content="Doubler après chaque perte gagne souvent et peu, jusqu’au jour où l’on perd une fois et beaucoup. Voici 1 000 soirées à une roulette européenne.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulateur de martingale", "description": "Calculateur de martingale gratuit : choisissez la première mise, l’argent et les tours, et regardez 1 000 soirées à doubler à la roulette. De petits gains, et les soirées qui les effacent.", "url": "https://happyhuman.info/simulateur-martingale.html", "inLanguage": "fr", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html">Accueil</a><a href="index.html#pricing">Tarifs</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero"><h1>« Il suffit de doubler jusqu’à gagner. »</h1><p>Doubler après chaque perte gagne souvent et peu, jusqu’au jour où l’on perd une fois et beaucoup. Voici 1 000 soirées à une roulette européenne.</p></section>
+<style>
+.hhc{max-width:760px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.hhc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:10px 0 4px}
+.hhc label output{font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400}
+.hhc input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.hhc input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
+.hhc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+.hhc .res div{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.hhc .res b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.hhc .res span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.hhc .res .hl{background:var(--ink);border-color:var(--ink);color:#fff}.hhc .res .hl span{color:#d9d4ca}
+.hhc select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.hhc canvas{display:block;width:100%;height:min(62vh,460px);border-radius:16px;margin:14px 0 4px;background:#0d1512}.hhc.rtp canvas{height:260px}.hhc.mart canvas{height:320px}
+.hhc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.hhc .say{min-height:1.6em;font-weight:600;margin:10px 0}
+.hhc.sim .res,.hhc.mart .res,.hhc.rtp .res{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.hhc.sim .res b,.hhc.mart .res b,.hhc.rtp .res b{font-size:clamp(25px,7vw,34px)}
+.langs{font-size:14px;color:var(--muted)}
+.hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<section class="hhc mart" id="cs" data-tool="mart">
+<div class="row"><div><label for="cs-b">Première mise</label><input type="number" id="cs-b" min="1" max="1000" step="1" value="5" inputmode="decimal"></div><div><label for="cs-m">L’argent que vous apportez</label><input type="number" id="cs-m" min="10" max="1000000" step="5" value="1275" inputmode="decimal"></div><div><label for="cs-n">Tours par soirée</label><input type="number" id="cs-n" min="10" max="1000" step="10" value="100" inputmode="decimal"></div></div><canvas id="cs-cv" role="img" aria-label="Simulateur de martingale"></canvas><p><button class="btn" id="cs-go" type="button">1 000 autres soirées</button></p><div class="res"><div><b id="cs-r1">–</b><span>soirées terminées en gain</span></div><div class=hl><b id="cs-r2">–</b><span>soirées sans assez d’argent pour doubler</span></div><div><b id="cs-r3">–</b><span>gain moyen d’une bonne soirée</span></div><div><b id="cs-r4">–</b><span>résultat moyen de toutes les soirées</span></div></div><p class="say" id="cs-say" aria-live="polite"></p>
+<p><button class="btn alt" id="cs-share" type="button" style="background:transparent;border:1.5px solid var(--ink);margin-left:0">Copier le lien vers ce résultat</button> <span id="cs-cp" class="small"></span></p>
+<p class="small">Mise sur le rouge à la roulette européenne (18 sur 37). Les limites de table, qui arrêtent la série encore plus tôt, ne sont pas comptées. Pas d’argent, rien n’est envoyé.</p>
+</section>
+<section class="doc">
+<p class="crumbs"><a href="guides.html">Guides</a> › Simulateur de martingale · <a href="martingale-simulator.html" hreflang="en" lang="en">en</a> · <a href="tuplausstrategia-simulaattori.html" hreflang="fi" lang="fi">fi</a> · <a href="simulador-martingala.html" hreflang="es" lang="es">es</a> · <a href="simulador-martingale.html" hreflang="pt-BR" lang="pt-BR">pt</a> · <a href="martingale-simulator-deutsch.html" hreflang="de" lang="de">de</a> · <a href="simulatore-martingala.html" hreflang="it" lang="it">it</a> · <a href="symulator-martingale.html" hreflang="pl" lang="pl">pl</a></p>
+<h2>Pourquoi les bonnes soirées ne suffisent pas</h2>
+<p>La mise suivante double toujours : 5, 10, 20, 40. Après huit pertes d’affilée, vous avez misé 1 275 pour gagner 5, et huit d’affilée arrivent environ une fois sur 207 essais. Une soirée de 100 tours en compte des dizaines. Doubler ne change pas ce que rend chaque mise. Cela déplace seulement la perte de nombreuses petites soirées vers quelques-unes qui prennent tout.</p>
+<h2>Ce qui aide quand on veut arrêter</h2>
+<ol>
+<li><b>Bloquez les paiements de jeux dans votre banque.</b> De plus en plus de banques le proposent dans leur appli.</li>
+<li><b>Demandez une interdiction volontaire de jeux.</b> En France, elle vous ferme les sites agréés et les casinos.</li>
+<li><b>Bloquez les sites et applis sur vos appareils.</b> Un blocage que vous ne pouvez pas désactiver couvre aussi les sites non agréés, que l&#x27;interdiction n&#x27;atteint pas.</li>
+</ol>
+<p>Chaque étape est expliquée ici : <a href="bloquer-jeux-argent.html">Bloquer les sites de paris et les applis de casino</a>.</p>
+<h2>Aide gratuite et confidentielle</h2>
+<p>Si le jeu vous pose problème, à vous ou à un proche, vous n'êtes pas obligé d'y faire face seul. <b>Joueurs Info Service</b> répond au <a href="tel:0974751313">09 74 75 13 13</a> (appel non surtaxé), 7 jours sur 7 de 8 h à 2 h. Plus d'informations sur <a href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener">joueurs-info-service.fr</a>.</p>
+<h2>Autres outils gratuits</h2>
+<ul><li><a href="simulateur-roulette.html">Simulateur de roulette</a>: 1 000 personnes entrent dans un casino.</li><li><a href="calculateur-rtp.html">Calculateur de RTP</a>: « 96 % de redistribution. » De quoi ?</li><li><a href="calculateur-cout-jeux-argent.html">Calculateur du coût des jeux d&#x27;argent</a></li></ul>
+<div class="cta"><h2>Bloquez les jeux d&#x27;argent avec HappyHuman</h2>
+<p>HappyHuman bloque les sites et applis de casino, de paris et de poker sur votre téléphone et votre ordinateur. Réglez une durée de 1 heure à 1 an. Pendant ce temps, il n&#x27;y a ni code PIN ni pause. Le filtrage se fait sur votre appareil.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dsimulateur-martingale" target="_blank" rel="noopener">Disponible sur Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac et Linux</a></p>
+<p class="small">7 jours gratuits, sans carte.</p></div>
+</section>
+<script type="application/json" id="cs-t">{"pc": " %", "loc": "fr-FR", "cur": "EUR", "copied": "Lien copié", "line": "1 000 soirées, une ligne chacune", "say": "{g} soirées se terminent en gain. {b} se terminent faute d’argent."}</script>
+<script src="casino-sim.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Accueil</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Ordinateurs</a> · <a href="privacy.html">Confidentialité</a> · <a href="terms.html">Conditions</a></footer>
+<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dsimulateur-martingale" target="_blank" rel="noopener">Disponible sur Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script><script src="/device-cta.js" defer></script></body></html>

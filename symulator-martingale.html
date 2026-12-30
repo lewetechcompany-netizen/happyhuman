@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Symulator martingale: co naprawdę daje podwajanie po każdej przegranej</title>
+<meta name="description" content="Darmowy kalkulator martingale: wybierz pierwszą stawkę, pieniądze i liczbę rund i zobacz 1000 wieczorów podwajania w ruletce. Małe wygrane i wieczory, które je kasują.">
+<link rel="canonical" href="https://happyhuman.info/symulator-martingale.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/tuplausstrategia-simulaattori.html">
+<link rel="alternate" hreflang="es" href="https://happyhuman.info/simulador-martingala.html">
+<link rel="alternate" hreflang="pt-BR" href="https://happyhuman.info/simulador-martingale.html">
+<link rel="alternate" hreflang="de" href="https://happyhuman.info/martingale-simulator-deutsch.html">
+<link rel="alternate" hreflang="fr" href="https://happyhuman.info/simulateur-martingale.html">
+<link rel="alternate" hreflang="it" href="https://happyhuman.info/simulatore-martingala.html">
+<link rel="alternate" hreflang="pl" href="https://happyhuman.info/symulator-martingale.html">
+<link rel="alternate" hreflang="x-default" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="„Po prostu podwajaj, aż wygrasz”.">
+<meta property="og:description" content="Podwajanie po każdej przegranej wygrywa często i mało, aż raz przegra dużo. Oto 1000 wieczorów przy europejskiej ruletce.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Symulator martingale", "description": "Darmowy kalkulator martingale: wybierz pierwszą stawkę, pieniądze i liczbę rund i zobacz 1000 wieczorów podwajania w ruletce. Małe wygrane i wieczory, które je kasują.", "url": "https://happyhuman.info/symulator-martingale.html", "inLanguage": "pl", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html">Start</a><a href="index.html#pricing">Cennik</a><a href="guides.html">Poradniki</a><a href="mailto:support@happyhuman.info">Kontakt</a></nav></header>
+<main>
+<section class="hero"><h1>„Po prostu podwajaj, aż wygrasz”.</h1><p>Podwajanie po każdej przegranej wygrywa często i mało, aż raz przegra dużo. Oto 1000 wieczorów przy europejskiej ruletce.</p></section>
+<style>
+.hhc{max-width:760px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.hhc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:10px 0 4px}
+.hhc label output{font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400}
+.hhc input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.hhc input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
+.hhc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+.hhc .res div{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.hhc .res b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.hhc .res span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.hhc .res .hl{background:var(--ink);border-color:var(--ink);color:#fff}.hhc .res .hl span{color:#d9d4ca}
+.hhc select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.hhc canvas{display:block;width:100%;height:min(62vh,460px);border-radius:16px;margin:14px 0 4px;background:#0d1512}.hhc.rtp canvas{height:260px}.hhc.mart canvas{height:320px}
+.hhc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.hhc .say{min-height:1.6em;font-weight:600;margin:10px 0}
+.hhc.sim .res,.hhc.mart .res,.hhc.rtp .res{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.hhc.sim .res b,.hhc.mart .res b,.hhc.rtp .res b{font-size:clamp(25px,7vw,34px)}
+.langs{font-size:14px;color:var(--muted)}
+.hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<section class="hhc mart" id="cs" data-tool="mart">
+<div class="row"><div><label for="cs-b">Pierwsza stawka</label><input type="number" id="cs-b" min="1" max="1000" step="1" value="5" inputmode="decimal"></div><div><label for="cs-m">Pieniądze, które zabierasz</label><input type="number" id="cs-m" min="10" max="1000000" step="5" value="1275" inputmode="decimal"></div><div><label for="cs-n">Rundy w ciągu wieczoru</label><input type="number" id="cs-n" min="10" max="1000" step="10" value="100" inputmode="decimal"></div></div><canvas id="cs-cv" role="img" aria-label="Symulator martingale"></canvas><p><button class="btn" id="cs-go" type="button">Kolejne 1000 wieczorów</button></p><div class="res"><div><b id="cs-r1">–</b><span>wieczorów skończyło się na plusie</span></div><div class=hl><b id="cs-r2">–</b><span>wieczorów, gdy zabrakło na kolejne podwojenie</span></div><div><b id="cs-r3">–</b><span>średnia wygrana w dobry wieczór</span></div><div><b id="cs-r4">–</b><span>średni wynik wszystkich wieczorów</span></div></div><p class="say" id="cs-say" aria-live="polite"></p>
+<p><button class="btn alt" id="cs-share" type="button" style="background:transparent;border:1.5px solid var(--ink);margin-left:0">Kopiuj link do tego wyniku</button> <span id="cs-cp" class="small"></span></p>
+<p class="small">Zakład na czerwone w ruletce europejskiej (18 z 37). Limity stołu, które kończą podwajanie jeszcze wcześniej, nie są liczone. Bez pieniędzy, nic nie jest wysyłane.</p>
+</section>
+<section class="doc">
+<p class="crumbs"><a href="guides.html">Poradniki</a> › Symulator martingale · <a href="martingale-simulator.html" hreflang="en" lang="en">en</a> · <a href="tuplausstrategia-simulaattori.html" hreflang="fi" lang="fi">fi</a> · <a href="simulador-martingala.html" hreflang="es" lang="es">es</a> · <a href="simulador-martingale.html" hreflang="pt-BR" lang="pt-BR">pt</a> · <a href="martingale-simulator-deutsch.html" hreflang="de" lang="de">de</a> · <a href="simulateur-martingale.html" hreflang="fr" lang="fr">fr</a> · <a href="simulatore-martingala.html" hreflang="it" lang="it">it</a></p>
+<h2>Dlaczego dobre wieczory nie wystarczą</h2>
+<p>Kolejna stawka zawsze się podwaja: 5, 10, 20, 40. Po ośmiu przegranych z rzędu masz w grze 1275, żeby wygrać 5, a osiem z rzędu zdarza się mniej więcej raz na 207 prób. W wieczór złożony ze 100 rund prób są dziesiątki. Podwajanie nie zmienia tego, ile oddaje każdy zakład. Przenosi tylko stratę z wielu małych wieczorów na kilka, które zabierają wszystko.</p>
+<h2>Co pomaga, gdy chcesz przestać</h2>
+<ol>
+<li><b>Zablokuj płatności na hazard w banku.</b> Wiele banków pozwala to zrobić w aplikacji.</li>
+<li><b>Zamknij konta i wyklucz się u operatorów.</b> Poproś każdego operatora, u którego masz konto, o samowykluczenie.</li>
+<li><b>Zablokuj strony i aplikacje na swoich urządzeniach.</b> Blokada, której nie możesz wyłączyć, obejmuje też nielegalne strony.</li>
+</ol>
+<p>Każdy krok opisuje poradnik <a href="blokada-hazardu.html">Jak zablokować strony bukmacherskie i aplikacje kasyn</a>.</p>
+<h2>Bezpłatna i poufna pomoc</h2>
+<p>Jeśli hazard sprawia problemy tobie albo komuś bliskiemu, nie musisz radzić sobie z tym sam. <b>Telefon Zaufania – uzależnienia behawioralne</b> działa codziennie w godzinach 17–22 pod numerem <a href="tel:801889880">801 889 880</a> (koszt jak za zwykłe połączenie). Spotkania grup wsparcia znajdziesz na <a href="https://anonimowihazardzisci.org" target="_blank" rel="noopener">anonimowihazardzisci.org</a>.</p>
+<h2>Więcej darmowych narzędzi</h2>
+<ul><li><a href="symulator-ruletki.html">Symulator ruletki</a>: 1000 osób wchodzi do kasyna.</li><li><a href="kalkulator-rtp.html">Kalkulator RTP</a>: „Zwrot 96%”. Od czego?</li><li><a href="kalkulator-kosztow-hazardu.html">Kalkulator kosztów hazardu</a></li></ul>
+<div class="cta"><h2>Zablokuj hazard z HappyHuman</h2>
+<p>HappyHuman blokuje strony i aplikacje kasyn, bukmacherów i pokera na telefonie i komputerze. Ustaw czas od 1 godziny do 1 roku. Dopóki trwa, nie ma kodu PIN ani pauzy. Filtrowanie odbywa się na twoim urządzeniu.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dsymulator-martingale" target="_blank" rel="noopener">Pobierz z Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac i Linux</a></p>
+<p class="small">7 dni za darmo, bez karty.</p></div>
+</section>
+<script type="application/json" id="cs-t">{"pc": "%", "loc": "pl-PL", "cur": "PLN", "copied": "Link skopiowany", "line": "1000 wieczorów, każdy to jedna linia", "say": "{g} wieczorów skończyło się na plusie. {b} skończyło się, gdy zabrakło pieniędzy."}</script>
+<script src="casino-sim.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Start</a> · <a href="guides.html">Poradniki</a> · <a href="desktop.html">Komputery</a> · <a href="privacy.html">Prywatność</a> · <a href="terms.html">Warunki</a></footer>
+<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dsymulator-martingale" target="_blank" rel="noopener">Pobierz z Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script><script src="/device-cta.js" defer></script></body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTP calculator: what a 96% slot costs you per hour</title>
+<meta name="description" content="What does 96% RTP mean? Enter your stake and pace and see the average loss per hour, month and year, and how 100 shrinks when you keep betting it.">
+<link rel="canonical" href="https://happyhuman.info/rtp-calculator.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/rtp-calculator.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/palautusprosentti-laskuri.html">
+<link rel="alternate" hreflang="es" href="https://happyhuman.info/calculadora-rtp.html">
+<link rel="alternate" hreflang="pt-BR" href="https://happyhuman.info/calculadora-rtp-slots.html">
+<link rel="alternate" hreflang="de" href="https://happyhuman.info/rtp-rechner.html">
+<link rel="alternate" hreflang="fr" href="https://happyhuman.info/calculateur-rtp.html">
+<link rel="alternate" hreflang="it" href="https://happyhuman.info/calcolatore-rtp.html">
+<link rel="alternate" hreflang="pl" href="https://happyhuman.info/kalkulator-rtp.html">
+<link rel="alternate" hreflang="x-default" href="https://happyhuman.info/rtp-calculator.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="“96% payout.” Of what?">
+<meta property="og:description" content="96% comes back from every bet, not from every evening. Enter your stake and pace and see what the missing 4% adds up to.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RTP calculator", "description": "What does 96% RTP mean? Enter your stake and pace and see the average loss per hour, month and year, and how 100 shrinks when you keep betting it.", "url": "https://happyhuman.info/rtp-calculator.html", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero"><h1>“96% payout.” Of what?</h1><p>96% comes back from every bet, not from every evening. Enter your stake and pace and see what the missing 4% adds up to.</p></section>
+<style>
+.hhc{max-width:760px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.hhc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:10px 0 4px}
+.hhc label output{font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400}
+.hhc input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.hhc input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
+.hhc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+.hhc .res div{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.hhc .res b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.hhc .res span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.hhc .res .hl{background:var(--ink);border-color:var(--ink);color:#fff}.hhc .res .hl span{color:#d9d4ca}
+.hhc select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.hhc canvas{display:block;width:100%;height:min(62vh,460px);border-radius:16px;margin:14px 0 4px;background:#0d1512}.hhc.rtp canvas{height:260px}.hhc.mart canvas{height:320px}
+.hhc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.hhc .say{min-height:1.6em;font-weight:600;margin:10px 0}
+.hhc.sim .res,.hhc.mart .res,.hhc.rtp .res{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.hhc.sim .res b,.hhc.mart .res b,.hhc.rtp .res b{font-size:clamp(25px,7vw,34px)}
+.langs{font-size:14px;color:var(--muted)}
+.hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<section class="hhc rtp" id="cs" data-tool="rtp">
+<div><label for="cs-b">Stake per spin</label><input type="number" id="cs-b" min="0" max="1000" step="0.1" value="1" inputmode="decimal"></div><label for="cs-n">Spins per minute <output id="cs-no"></output></label><input type="range" id="cs-n" min="1" max="30" step="1" value="10"><label for="cs-h">Hours per week <output id="cs-ho"></output></label><input type="range" id="cs-h" min="0" max="60" step="1" value="3"><label for="cs-r">Return to player (RTP) <output id="cs-ro"></output></label><input type="range" id="cs-r" min="80" max="99" step="0.5" value="96"><div class="res"><div><b id="cs-r1">–</b><span>average loss per hour</span></div><div><b id="cs-r2">–</b><span>average loss per month</span></div><div class=hl><b id="cs-r3">–</b><span>average loss per year</span></div><div><b id="cs-r4">–</b><span>left of 100 after betting it all 50 times</span></div></div><canvas id="cs-cv" role="img" aria-label="What is left of 100, by number of times you bet it"></canvas>
+<p><button class="btn alt" id="cs-share" type="button" style="background:transparent;border:1.5px solid var(--ink);margin-left:0">Copy a link to this result</button> <span id="cs-cp" class="small"></span></p>
+<p class="small">Averages, not a prediction of your next session. A year is 52 weeks. Nothing you enter leaves your browser.</p>
+</section>
+<section class="doc">
+<p class="crumbs"><a href="guides.html">Guides</a> › RTP calculator · <a href="palautusprosentti-laskuri.html" hreflang="fi" lang="fi">fi</a> · <a href="calculadora-rtp.html" hreflang="es" lang="es">es</a> · <a href="calculadora-rtp-slots.html" hreflang="pt-BR" lang="pt-BR">pt</a> · <a href="rtp-rechner.html" hreflang="de" lang="de">de</a> · <a href="calculateur-rtp.html" hreflang="fr" lang="fr">fr</a> · <a href="calcolatore-rtp.html" hreflang="it" lang="it">it</a> · <a href="kalkulator-rtp.html" hreflang="pl" lang="pl">pl</a></p>
+<h2>What RTP leaves out</h2>
+<p>RTP is counted over every bet, across millions of spins. If you put in 100 and the machine gives back 96, you usually don’t stop: you bet the 96 again, and 96% of that comes back. After 50 times about 13 is left. That is why a high percentage and an empty account fit in the same evening. A single evening can also end ahead. The average is what remains when there are many.</p>
+<h2>What helps when you want to stop</h2>
+<ol>
+<li><b>Block gambling payments at your bank.</b> Many banks let you switch off gambling payments on your card in the app.</li>
+<li><b>Exclude yourself from the betting companies.</b> Licensed operators close your account for a period you choose, and some countries have a national scheme that covers every licensed site at once.</li>
+<li><b>Block the sites and apps on your devices.</b> A block you can&#x27;t switch off covers the unlicensed sites the registers don&#x27;t reach.</li>
+</ol>
+<p>Each step is explained in <a href="block-gambling.html">How to block gambling sites and betting apps</a>. If you want to know why locking it in advance helps, see <a href="why-a-lock-works.html">Why a lock works when willpower doesn&#x27;t</a>.</p>
+<h2>Free and confidential support</h2>
+<p>If gambling is causing problems for you or someone close to you: in Finland, Peluuri&#x27;s free and confidential helpline is <a href="tel:0800100101">0800 100 101</a> (<a href="https://peluuri.fi" target="_blank" rel="noopener">peluuri.fi</a>); in the UK, the National Gambling Helpline is 0808 8020 133.</p>
+<h2>More free tools</h2>
+<ul><li><a href="roulette-simulator.html">Roulette simulator</a>: 1,000 people walk into a casino.</li><li><a href="martingale-simulator.html">Martingale simulator</a>: “Just double it until you win.”</li><li><a href="gambling-cost-calculator.html">Gambling cost calculator</a></li></ul>
+<div class="cta"><h2>Block gambling with HappyHuman</h2>
+<p>HappyHuman blocks casino, betting and poker sites and apps on your phone and your computer. Set a timer from 1 hour to 1 year. While it runs there is no PIN and no pause. Filtering happens on your device.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Drtp-calculator" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
+<p class="small">7 days free, no card needed.</p></div>
+</section>
+<script type="application/json" id="cs-t">{"pc": "%", "loc": "en-US", "cur": "USD", "copied": "Link copied", "line": "What is left of 100, by number of times you bet it", "hour": "h"}</script>
+<script src="casino-sim.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Drtp-calculator" target="_blank" rel="noopener">Get it on Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script><script src="/device-cta.js" defer></script></body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuplausstrategia ruletissa: mitä martingale oikeasti tekee</title>
+<meta name="description" content="Ilmainen martingale-laskuri: valitse ensimmäinen panos, kassa ja kierrokset ja katso 1 000 iltaa tuplaamista ruletissa. Pieniä voittoja ja illat, jotka pyyhkivät ne pois.">
+<link rel="canonical" href="https://happyhuman.info/tuplausstrategia-simulaattori.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/tuplausstrategia-simulaattori.html">
+<link rel="alternate" hreflang="es" href="https://happyhuman.info/simulador-martingala.html">
+<link rel="alternate" hreflang="pt-BR" href="https://happyhuman.info/simulador-martingale.html">
+<link rel="alternate" hreflang="de" href="https://happyhuman.info/martingale-simulator-deutsch.html">
+<link rel="alternate" hreflang="fr" href="https://happyhuman.info/simulateur-martingale.html">
+<link rel="alternate" hreflang="it" href="https://happyhuman.info/simulatore-martingala.html">
+<link rel="alternate" hreflang="pl" href="https://happyhuman.info/symulator-martingale.html">
+<link rel="alternate" hreflang="x-default" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="”Tuplaa vain, kunnes voitat.”">
+<meta property="og:description" content="Tuplaaminen jokaisen häviön jälkeen voittaa usein ja vähän, kunnes se häviää kerran ja paljon. Tässä on 1 000 iltaa eurooppalaisen ruletin ääressä.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tuplausstrategian simulaattori", "description": "Ilmainen martingale-laskuri: valitse ensimmäinen panos, kassa ja kierrokset ja katso 1 000 iltaa tuplaamista ruletissa. Pieniä voittoja ja illat, jotka pyyhkivät ne pois.", "url": "https://happyhuman.info/tuplausstrategia-simulaattori.html", "inLanguage": "fi", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Ominaisuudet</a><a href="index.html#pricing">Hinnat</a><a href="oppaat.html">Oppaat</a><a href="mailto:support@happyhuman.info">Yhteys</a></nav></header>
+<main>
+<section class="hero"><h1>”Tuplaa vain, kunnes voitat.”</h1><p>Tuplaaminen jokaisen häviön jälkeen voittaa usein ja vähän, kunnes se häviää kerran ja paljon. Tässä on 1 000 iltaa eurooppalaisen ruletin ääressä.</p></section>
+<style>
+.hhc{max-width:760px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.hhc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:10px 0 4px}
+.hhc label output{font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400}
+.hhc input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.hhc input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
+.hhc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+.hhc .res div{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.hhc .res b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.hhc .res span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.hhc .res .hl{background:var(--ink);border-color:var(--ink);color:#fff}.hhc .res .hl span{color:#d9d4ca}
+.hhc select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.hhc canvas{display:block;width:100%;height:min(62vh,460px);border-radius:16px;margin:14px 0 4px;background:#0d1512}.hhc.rtp canvas{height:260px}.hhc.mart canvas{height:320px}
+.hhc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.hhc .say{min-height:1.6em;font-weight:600;margin:10px 0}
+.hhc.sim .res,.hhc.mart .res,.hhc.rtp .res{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.hhc.sim .res b,.hhc.mart .res b,.hhc.rtp .res b{font-size:clamp(25px,7vw,34px)}
+.langs{font-size:14px;color:var(--muted)}
+.hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<section class="hhc mart" id="cs" data-tool="mart">
+<div class="row"><div><label for="cs-b">Ensimmäinen panos</label><input type="number" id="cs-b" min="1" max="1000" step="1" value="5" inputmode="decimal"></div><div><label for="cs-m">Raha, jonka otat mukaan</label><input type="number" id="cs-m" min="10" max="1000000" step="5" value="1275" inputmode="decimal"></div><div><label for="cs-n">Kierroksia illassa</label><input type="number" id="cs-n" min="10" max="1000" step="10" value="100" inputmode="decimal"></div></div><canvas id="cs-cv" role="img" aria-label="Tuplausstrategian simulaattori"></canvas><p><button class="btn" id="cs-go" type="button">Toiset 1 000 iltaa</button></p><div class="res"><div><b id="cs-r1">–</b><span>iltaa päättyi voitolle</span></div><div class=hl><b id="cs-r2">–</b><span>iltana seuraavaan tuplaukseen ei ollut rahaa</span></div><div><b id="cs-r3">–</b><span>voitto keskimäärin hyvänä iltana</span></div><div><b id="cs-r4">–</b><span>kaikkien iltojen tulos keskimäärin</span></div></div><p class="say" id="cs-say" aria-live="polite"></p>
+<p><button class="btn alt" id="cs-share" type="button" style="background:transparent;border:1.5px solid var(--ink);margin-left:0">Kopioi linkki tähän tulokseen</button> <span id="cs-cp" class="small"></span></p>
+<p class="small">Panos punaiselle eurooppalaisella pyörällä (18/37). Pöydän ylärajaa, joka lopettaa tuplaamisen vielä aiemmin, ei ole laskettu. Ei rahaa, eikä mitään lähetetä.</p>
+</section>
+<section class="doc">
+<p class="crumbs"><a href="oppaat.html">Oppaat</a> › Tuplausstrategian simulaattori · <a href="martingale-simulator.html" hreflang="en" lang="en">en</a> · <a href="simulador-martingala.html" hreflang="es" lang="es">es</a> · <a href="simulador-martingale.html" hreflang="pt-BR" lang="pt-BR">pt</a> · <a href="martingale-simulator-deutsch.html" hreflang="de" lang="de">de</a> · <a href="simulateur-martingale.html" hreflang="fr" lang="fr">fr</a> · <a href="simulatore-martingala.html" hreflang="it" lang="it">it</a> · <a href="symulator-martingale.html" hreflang="pl" lang="pl">pl</a></p>
+<h2>Miksi hyvät illat eivät riitä</h2>
+<p>Seuraava panos on aina kaksinkertainen: 5, 10, 20, 40. Kun häviät kahdeksan kertaa peräkkäin, olet laittanut peliin 1 275 voittaaksesi 5, ja kahdeksan putki tulee noin kerran 207 yrityksessä. Sadan kierroksen illassa yrityksiä on kymmeniä. Tuplaaminen ei muuta sitä, mitä panoksesta palaa. Se vain siirtää häviön monesta pienestä illasta muutamaan, jotka vievät kaiken.</p>
+<h2>Mikä auttaa, kun haluat lopettaa</h2>
+<ol>
+<li><b>Estä rahapelimaksut pankissa.</b> Moni pankki antaa kytkeä kortin rahapelimaksut pois sovelluksesta.</li>
+<li><b>Sulje itsesi pois peliyhtiöistä.</b> Luvanvaraiset peliyhtiöt sulkevat tilisi valitsemaksesi ajaksi, kun asetat pelikiellon tilin asetuksista.</li>
+<li><b>Estä sivut ja sovellukset laitteillasi.</b> Esto, jota ei voi kytkeä pois, kattaa myös luvattomat sivustot, joihin pelikiellot eivät yllä.</li>
+</ol>
+<p>Jokainen vaihe on selitetty oppaassa <a href="rahapelien-esto.html">Näin estät rahapelit ja vedonlyönnin</a>. Jos haluat tietää, miksi päätöksen lukitseminen etukäteen auttaa, lue <a href="miksi-lukko-toimii.html">Miksi lukko toimii, kun tahdonvoima ei riitä</a>.</p>
+<h2>Maksutonta tukea</h2>
+<p>Jos rahapelaaminen aiheuttaa ongelmia sinulle tai läheisellesi, Peluurin auttava puhelin <a href="tel:0800100101">0800 100 101</a> on maksuton ja luottamuksellinen (<a href="https://peluuri.fi" target="_blank" rel="noopener">peluuri.fi</a>). Valtion talous- ja velkaneuvonta on maksutonta ja luottamuksellista (<a href="https://oikeus.fi/talousjavelkaneuvonta/fi/index.html" target="_blank" rel="noopener">oikeus.fi</a>).</p>
+<h2>Lisää ilmaisia työkaluja</h2>
+<ul><li><a href="rulettisimulaattori.html">Rulettisimulaattori</a>: 1 000 ihmistä astuu kasinolle.</li><li><a href="palautusprosentti-laskuri.html">Palautusprosenttilaskuri</a>: ”Palautusprosentti 96.” Mistä?</li><li><a href="rahapelilaskuri.html">Rahapelilaskuri</a></li></ul>
+<div class="cta"><h2>Estä rahapelit HappyHumanilla</h2>
+<p>HappyHuman estää kasino-, vedonlyönti- ja pokerisivut ja -sovellukset puhelimessa ja tietokoneella. Aseta ajastin tunnista vuoteen. Sen aikana ei ole PIN-koodia eikä taukoa. Suodatus tapahtuu laitteellasi.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dtuplausstrategia-simulaattori" target="_blank" rel="noopener">Lataa Google Playsta</a><a class="btn alt" href="desktop.html">Windows, Mac ja Linux</a></p>
+<p class="small">7 päivää ilmaiseksi, ei korttia.</p></div>
+</section>
+<script type="application/json" id="cs-t">{"pc": " %", "loc": "fi-FI", "cur": "EUR", "copied": "Linkki kopioitu", "line": "1 000 iltaa, yksi viiva kustakin", "say": "{g} iltaa päättyi voitolle. {b} päättyi siihen, että rahat loppuivat."}</script>
+<script src="casino-sim.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Etusivu</a> · <a href="oppaat.html">Oppaat</a> · <a href="guides.html">Guides in English</a> · <a href="desktop.html">Tietokoneet</a> · <a href="privacy.html">Tietosuoja</a> · <a href="terms.html">Ehdot</a></footer>
+<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dtuplausstrategia-simulaattori" target="_blank" rel="noopener">Lataa Google Playsta</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script><script src="/device-cta.js" defer></script></body></html>

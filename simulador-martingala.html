@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de martingala: qué pasa de verdad al doblar tras cada pérdida</title>
+<meta name="description" content="Calculadora de martingala gratis: elige la primera apuesta, tu dinero y las rondas y mira 1.000 noches doblando en la ruleta. Ganancias pequeñas y las noches que las borran.">
+<link rel="canonical" href="https://happyhuman.info/simulador-martingala.html">
+<link rel="alternate" hreflang="en" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="alternate" hreflang="fi" href="https://happyhuman.info/tuplausstrategia-simulaattori.html">
+<link rel="alternate" hreflang="es" href="https://happyhuman.info/simulador-martingala.html">
+<link rel="alternate" hreflang="pt-BR" href="https://happyhuman.info/simulador-martingale.html">
+<link rel="alternate" hreflang="de" href="https://happyhuman.info/martingale-simulator-deutsch.html">
+<link rel="alternate" hreflang="fr" href="https://happyhuman.info/simulateur-martingale.html">
+<link rel="alternate" hreflang="it" href="https://happyhuman.info/simulatore-martingala.html">
+<link rel="alternate" hreflang="pl" href="https://happyhuman.info/symulator-martingale.html">
+<link rel="alternate" hreflang="x-default" href="https://happyhuman.info/martingale-simulator.html">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="«Dobla hasta que ganes».">
+<meta property="og:description" content="Doblar tras cada pérdida gana a menudo y poco, hasta que pierde una vez y mucho. Aquí tienes 1.000 noches en una ruleta europea.">
+<meta property="og:image" content="https://happyhuman.info/img/feature.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.crumbs{font-size:14px;color:var(--muted);margin:8px 0 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simulador de martingala", "description": "Calculadora de martingala gratis: elige la primera apuesta, tu dinero y las rondas y mira 1.000 noches doblando en la ruleta. Ganancias pequeñas y las noches que las borran.", "url": "https://happyhuman.info/simulador-martingala.html", "inLanguage": "es", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html">Inicio</a><a href="index.html#pricing">Precios</a><a href="guides.html">Guías</a><a href="mailto:support@happyhuman.info">Contacto</a></nav></header>
+<main>
+<section class="hero"><h1>«Dobla hasta que ganes».</h1><p>Doblar tras cada pérdida gana a menudo y poco, hasta que pierde una vez y mucho. Aquí tienes 1.000 noches en una ruleta europea.</p></section>
+<style>
+.hhc{max-width:760px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.hhc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin:10px 0 4px}
+.hhc label output{font-family:"DM Serif Display",Georgia,serif;font-size:24px;font-weight:400}
+.hhc input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.hhc input[type=number]{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
+.hhc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+.hhc .res div{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.hhc .res b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.hhc .res span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.hhc .res .hl{background:var(--ink);border-color:var(--ink);color:#fff}.hhc .res .hl span{color:#d9d4ca}
+.hhc select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.hhc canvas{display:block;width:100%;height:min(62vh,460px);border-radius:16px;margin:14px 0 4px;background:#0d1512}.hhc.rtp canvas{height:260px}.hhc.mart canvas{height:320px}
+.hhc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.hhc .say{min-height:1.6em;font-weight:600;margin:10px 0}
+.hhc.sim .res,.hhc.mart .res,.hhc.rtp .res{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.hhc.sim .res b,.hhc.mart .res b,.hhc.rtp .res b{font-size:clamp(25px,7vw,34px)}
+.langs{font-size:14px;color:var(--muted)}
+.hhc button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+</style>
+<section class="hhc mart" id="cs" data-tool="mart">
+<div class="row"><div><label for="cs-b">Primera apuesta</label><input type="number" id="cs-b" min="1" max="1000" step="1" value="5" inputmode="decimal"></div><div><label for="cs-m">Dinero que llevas</label><input type="number" id="cs-m" min="10" max="1000000" step="5" value="1275" inputmode="decimal"></div><div><label for="cs-n">Rondas por noche</label><input type="number" id="cs-n" min="10" max="1000" step="10" value="100" inputmode="decimal"></div></div><canvas id="cs-cv" role="img" aria-label="Simulador de martingala"></canvas><p><button class="btn" id="cs-go" type="button">Otras 1.000 noches</button></p><div class="res"><div><b id="cs-r1">–</b><span>noches que acabaron ganando</span></div><div class=hl><b id="cs-r2">–</b><span>noches sin dinero para doblar otra vez</span></div><div><b id="cs-r3">–</b><span>ganancia media en una buena noche</span></div><div><b id="cs-r4">–</b><span>resultado medio de todas las noches</span></div></div><p class="say" id="cs-say" aria-live="polite"></p>
+<p><button class="btn alt" id="cs-share" type="button" style="background:transparent;border:1.5px solid var(--ink);margin-left:0">Copiar el enlace a este resultado</button> <span id="cs-cp" class="small"></span></p>
+<p class="small">Apuesta al rojo en una ruleta europea (18 de 37). No se cuentan los límites de mesa, que cortan antes la serie. Sin dinero, no se envía nada.</p>
+</section>
+<section class="doc">
+<p class="crumbs"><a href="guides.html">Guías</a> › Simulador de martingala · <a href="martingale-simulator.html" hreflang="en" lang="en">en</a> · <a href="tuplausstrategia-simulaattori.html" hreflang="fi" lang="fi">fi</a> · <a href="simulador-martingale.html" hreflang="pt-BR" lang="pt-BR">pt</a> · <a href="martingale-simulator-deutsch.html" hreflang="de" lang="de">de</a> · <a href="simulateur-martingale.html" hreflang="fr" lang="fr">fr</a> · <a href="simulatore-martingala.html" hreflang="it" lang="it">it</a> · <a href="symulator-martingale.html" hreflang="pl" lang="pl">pl</a></p>
+<h2>Por qué las buenas noches no compensan</h2>
+<p>La siguiente apuesta siempre se duplica: 5, 10, 20, 40. Tras ocho pérdidas seguidas has puesto 1.275 para ganar 5, y ocho seguidas salen más o menos una vez cada 207 intentos. En una noche de 100 rondas hay decenas de intentos. Doblar no cambia lo que devuelve cada apuesta. Solo mueve la pérdida de muchas noches pequeñas a unas pocas que se lo llevan todo.</p>
+<h2>Qué ayuda cuando quieres parar</h2>
+<ol>
+<li><b>Bloquea los pagos de juego en tu banco.</b> Muchos bancos permiten bloquear estos pagos con tarjeta desde su app.</li>
+<li><b>Autoexclúyete.</b> En España, el RGIAJ te cierra el acceso a los operadores con licencia.</li>
+<li><b>Bloquea las webs y apps en tus dispositivos.</b> Un bloqueo que no puedes quitar cubre también las webs sin licencia, donde el registro no llega.</li>
+</ol>
+<p>Cada paso está explicado en <a href="bloquear-apuestas.html">Cómo bloquear webs de apuestas y apps de casino</a>.</p>
+<h2>Ayuda gratuita y confidencial</h2>
+<p>Si el juego te está causando problemas a ti o a alguien cercano, no tienes que afrontarlo solo. En España, las asociaciones de la <b>Federación Española de Jugadores de Azar Rehabilitados (FEJAR)</b> ayudan a jugadores y familias, y tu médico de familia puede derivarte a una unidad especializada.</p>
+<h2>Más herramientas gratis</h2>
+<ul><li><a href="simulador-ruleta.html">Simulador de ruleta</a>: 1.000 personas entran en un casino.</li><li><a href="calculadora-rtp.html">Calculadora de RTP</a>: «Devuelve el 96 %». ¿De qué?</li><li><a href="calculadora-gasto-apuestas.html">Calculadora de gasto en apuestas</a></li></ul>
+<div class="cta"><h2>Bloquea el juego con HappyHuman</h2>
+<p>HappyHuman bloquea webs y apps de casino, apuestas y póker en tu móvil y en tu ordenador. Pon un temporizador de 1 hora a 1 año. Mientras corre no hay PIN ni pausa. El filtrado se hace en tu dispositivo.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dsimulador-martingala" target="_blank" rel="noopener">Descárgalo en Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac y Linux</a></p>
+<p class="small">7 días gratis, sin tarjeta.</p></div>
+</section>
+<script type="application/json" id="cs-t">{"pc": " %", "loc": "es-ES", "cur": "EUR", "copied": "Enlace copiado", "line": "1.000 noches, una línea cada una", "say": "{g} noches acabaron ganando. {b} acabaron al quedarse sin dinero."}</script>
+<script src="casino-sim.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Inicio</a> · <a href="guides.html">Guías</a> · <a href="desktop.html">Ordenadores</a> · <a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos</a></footer>
+<a class="hh-sticky" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsticky%26utm_campaign%3Dsimulador-martingala" target="_blank" rel="noopener">Descárgalo en Google Play</a><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.querySelector(".hh-sticky").remove()</script><script src="/device-cta.js" defer></script></body></html>
