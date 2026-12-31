@@ -156,6 +156,7 @@
 - [How to block gambling sites on a Windows PC or laptop](https://happyhuman.info/block-gambling-sites-pc.html): Free and paid ways to block online casinos and betting sites on Windows, including national self-exclusion, BetBlocker and a timed lock.
 - [Private DNS family filter on Android: the free adult content block](https://happyhuman.info/private-dns-family-filter-android.html): The exact Private DNS host names for Cloudflare for Families and CleanBrowsing, how to enter them on Android, and what they do not cover.
 - [How to block Reddit, X and other endless feeds on your phone](https://happyhuman.info/block-reddit-x-feeds.html): Ways to limit or fully block Reddit, X, and other feeds in both the app and the browser, so deleting the app is not undone by the website.
+- [Pause Point on Android: which phones have it and how to turn it on](https://happyhuman.info/pause-point.html): Pause Point makes a chosen app wait 10 seconds. See if your Pixel, Samsung or OnePlus has it, the exact setting, and what to do on any other phone.
 - [YouTube Shorts limit set to zero but still scrolling?](https://happyhuman.info/zero-shorts-limit-not-working.html): Why the Shorts feed limit can be ignored or missed, what to check, and how to block Shorts so the choice is not yours at midnight.
 
 ## Free browser tools (no account)
