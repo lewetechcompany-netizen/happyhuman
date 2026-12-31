@@ -142,7 +142,11 @@ footer a{color:var(--muted)}
     var name = 'No active plan', info = 'Choose a plan to keep your blocks running.';
     if (own >= LIFE) { name = 'Lifetime'; info = 'Yours for good. Nothing renews.'; }
     else if (fam >= LIFE) { name = 'Family Lifetime'; info = 'Active through your family.'; }
-    else if (own > now && own >= fam) { name = ent.plan === 'family' ? 'Family Yearly' : 'Yearly'; info = 'Paid until ' + day(own) + '.'; }
+    else if (own > now && own >= fam) {
+      // While a plan renews, the account works a few days over the paid year: the store's own day is shown.
+      var ends = ms(ent.storeEndsAt), shown = ends > now && ends <= own && own - ends < 4 * 864e5 ? ends : own;
+      name = ent.plan === 'family' ? 'Family Yearly' : 'Yearly'; info = 'Paid until ' + day(shown) + '.';
+    }
     else if (fam > now) { name = 'Family'; info = 'Active through your family.'; }
     else if (trial && trial + 7 * 864e5 > now) { name = 'Free trial'; info = 'Ends ' + day(trial + 7 * 864e5) + '.'; }
     $('plan').textContent = name; $('planinfo').textContent = info;
