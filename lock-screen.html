@@ -21,6 +21,10 @@
 .ctl button.chip[aria-pressed=true]{border-color:currentColor;font-weight:600}
 .ctl textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:14px;border:1px solid var(--line)}
 .ctl .btn{border:0;cursor:pointer;margin:10px 8px 0 0;font:inherit}
+@font-face{font-family:HHF;src:url(/fonts/fraunces-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
+#moods{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+#moods button{width:50px;height:92px;padding:0;border:2px solid var(--card);outline:1px solid var(--line);border-radius:12px;background:#ccc center/cover;cursor:pointer}
+#moods button[aria-pressed=true]{outline:3px solid var(--ink)}#moods button:focus-visible{outline:3px solid var(--gold)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "A lock screen that talks to you at 1 a.m.", "description": "Make a free phone wallpaper with the sentence you need to see when you reach for your phone at night. Made in your browser, nothing is sent anywhere.", "url": "https://happyhuman.info/lock-screen.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Lewe Tech Oy"}}</script>
 <meta name="apple-itunes-app" content="app-id=6845003992">
@@ -31,9 +35,9 @@
 <div class="maker">
 <canvas id="cv" width="1170" height="2532" role="img" aria-label="Preview of your wallpaper"></canvas>
 <div class="ctl">
+<div><span data-t="s10">Mood:</span><div id="moods" role="group" aria-label="Mood"></div></div>
 <div id="chips"></div>
 <p><label for="own" data-t="s8">Or write your own:</label><br><textarea id="own" rows="3" maxlength="90" placeholder="Something only you would say to you" data-ph="s9"></textarea></p>
-<p><span data-t="s10">Mood:</span> <select id="mood"><option value="night" data-t="s11">Late night</option><option value="dawn" data-t="s12">First light</option><option value="forest" data-t="s13">Deep forest</option></select></p>
 <button class="btn" id="save" type="button" data-t="s14">Save wallpaper</button><button class="btn alt" id="share" type="button" data-t="s15" hidden>Share</button>
 <p class="small" data-t="s16">Free. Made on your device, nothing is sent anywhere. Then set it as your lock screen from your photos.</p>
 </div></div>
@@ -47,19 +51,38 @@
 <p class="small" data-t="c3">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div></section>
 <script>
 (function(){
-var L=["You wanted to sleep.","Tomorrow morning is yours. Keep it.","This feeling passes. Stay.","Someone would love the attention you're about to give a feed.","Your payday was meant for something better.","Be the one you promised to be at noon."];
+var L=["You wanted to sleep.","Tomorrow morning is yours. Keep it.","This feeling passes. Stay.","Someone would love the attention you're about to give a feed.","Your payday was meant for something better.","Be the one you promised to be at noon.","One chapter first.","Put me down. Go look up.","What did you come here for?"];
+var K=['s2','s3','s4','s5','s6','s7','s17','s18','s19'];
+/* The drawn moods: picture, its own sentence, colour, where the words end (or start: a negative number). Plain ones: two colours. */
+var P={sleep:[0,'#fff',-1572],morning:[1,'#fff',1760],wave:[2,'#123B47',1560],tent:[4,'#fff',1640],noon:[5,'#FFF6E6',1690],chapter:[6,'#FFF1D2',1630],sky:[7,'#fff',1590],door:[8,'#FFE9C9',1596]};
 var M={night:["#0b1026","#2b2a5e","#f4f1ea"],dawn:["#2e3358","#f0a57a","#fffaf3"],forest:["#07160f","#24503c","#eef5ee"]};
-var cv=document.getElementById('cv'),x=cv.getContext('2d'),own=document.getElementById('own'),mood=document.getElementById('mood'),chips=document.getElementById('chips'),pick=0;
-function line(i){return HH.t('s'+(i+2),L[i])}
+var cv=document.getElementById('cv'),x=cv.getContext('2d'),own=document.getElementById('own'),moods=document.getElementById('moods'),chips=document.getElementById('chips'),pics={};
+var mood=(/[?&]p=([a-z]+)/.exec(location.search)||[])[1];if(!P[mood]&&!M[mood])mood='sleep';
+var pick=P[mood]?P[mood][0]:0;
+function line(i){return HH.t(K[i],L[i])}
 function text(){return own.value.trim()||line(pick)}
 function wrap(t,w){var out=[],l='';t.split(/\s+/).forEach(function(word){var n=l?l+' '+word:word;if(x.measureText(n).width<=w){l=n;return}if(l)out.push(l);l='';for(var i=0;i<word.length;i++){if(x.measureText(l+word[i]).width>w){out.push(l);l=''}l+=word[i]}});if(l)out.push(l);return out}
-function draw(){var c=M[mood.value],g=x.createLinearGradient(0,0,0,2532);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(0,0,1170,2532);
-if(mood.value==='night'){x.fillStyle='rgba(255,255,255,.55)';for(var i=0;i<90;i++){x.beginPath();var r=function(k){var v=Math.sin(i*k)*43758.5453;return v-Math.floor(v)};x.arc(r(12.9898)*1170,r(78.233)*1100,1+r(3.7)*2,0,7);x.fill()}}
-x.fillStyle=c[2];x.textAlign='center';x.font='600 92px Georgia, serif';var ls=wrap(text(),940),y=1500-ls.length*64;ls.forEach(function(l,i){x.fillText(l,585,y+i*128)});
-x.globalAlpha=.55;x.font='36px system-ui, sans-serif';x.fillText('happyhuman.info/lock-screen',585,2200);x.globalAlpha=1;
-[].forEach.call(chips.children,function(b,i){b.setAttribute('aria-pressed',String(!own.value.trim()&&i===pick))})}
+/* The largest letters that fill at most five lines. */
+function fit(t){for(var s=124;s>=64;s-=6){x.font='600 '+s+'px HHF, Georgia, "Noto Serif", serif';var a=wrap(t,950);if(a.length<=(t.length>60?5:t.length>22?3:2))break}
+/* No lonely last word: a narrower column with as many lines. */
+for(var w=930;w>420&&a.length>1;w-=20){var b=wrap(t,w);if(b.length>a.length)break;a=b}return{s:s,a:a}}
+function draw(){var p=P[mood],c=M[mood],col=p?p[1]:c[2];
+if(p){var im=pics[mood];if(!im){im=pics[mood]=new Image();im.onload=draw;im.src='img/lock/'+mood+'.jpg'}if(im.complete&&im.naturalWidth)x.drawImage(im,0,0,1170,2532);else{x.fillStyle='#1b2140';x.fillRect(0,0,1170,2532)}}
+else{var g=x.createLinearGradient(0,0,0,2532);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(0,0,1170,2532);
+if(mood==='night'){x.fillStyle='rgba(255,255,255,.55)';for(var i=0;i<90;i++){x.beginPath();var r=function(k){var v=Math.sin(i*k)*43758.5453;return v-Math.floor(v)};x.arc(r(12.9898)*1170,r(78.233)*1100,1+r(3.7)*2,0,7);x.fill()}}}
+x.fillStyle=col;x.textAlign='center';x.direction=HH.lang==='ar'?'rtl':'ltr';var f=fit(text()),h=f.s*1.2,e=p?p[2]:1560,y=e<0?-e+f.s*.8:e-(f.a.length-1)*h-f.s*.22;f.a.forEach(function(l,i){x.fillText(l,585,y+i*h)});
+x.globalAlpha=.6;x.font='600 32px Inter, system-ui, sans-serif';x.direction='ltr';x.fillText('happyhuman.info/lock-screen',585,2474);x.globalAlpha=1;
+[].forEach.call(chips.children,function(b,i){b.setAttribute('aria-pressed',String(!own.value.trim()&&i===pick))});
+[].forEach.call(moods.children,function(b){b.setAttribute('aria-pressed',String(b.value===mood))})}
 L.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=line(i);b.onclick=function(){pick=i;own.value='';draw()};chips.appendChild(b)});
-own.oninput=draw;mood.onchange=draw;draw();HH.on(function(){[].forEach.call(chips.children,function(b,i){b.textContent=line(i)});draw()});
+var names={night:['s11','Late night'],dawn:['s12','First light'],forest:['s13','Deep forest']};
+function name(m){return P[m]?line(P[m][0]):HH.t(names[m][0],names[m][1])}
+Object.keys(P).concat(Object.keys(M)).forEach(function(m){var b=document.createElement('button');b.type='button';b.value=m;b.style.backgroundImage=P[m]?'url(img/lock/t-'+m+'.jpg)':'linear-gradient('+M[m][0]+','+M[m][1]+')';
+/* A picture brings its own sentence, unless you have written yours. */
+b.onclick=function(){mood=m;if(P[m]&&!own.value.trim())pick=P[m][0];draw()};moods.appendChild(b)});
+function names_(){[].forEach.call(moods.children,function(b){b.setAttribute('aria-label',name(b.value));b.title=name(b.value)})}
+own.oninput=draw;draw();names_();if(document.fonts&&document.fonts.load)document.fonts.load('600 96px HHF').then(draw);
+HH.on(function(){[].forEach.call(chips.children,function(b,i){b.textContent=line(i)});names_();draw()});
 function file(done){cv.toBlob(function(b){if(b)done(b)},'image/png')}
 document.getElementById('save').onclick=function(){file(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lock-screen.png';document.body.appendChild(a);a.click();a.remove()})};
 var sh=document.getElementById('share');
