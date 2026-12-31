@@ -12,6 +12,9 @@
     var b = document.createElement('button'), i = document.createElement('img'), p = document.createElement('p');
     b.type = 'button'; b.setAttribute('aria-label', d.dataset.play); i.src = d.dataset.img; i.alt = ''; i.width = 960; i.height = 540; i.loading = 'lazy';
     b.appendChild(i); p.textContent = d.dataset.note; d.appendChild(b); d.appendChild(p); d.hidden = false;
+    /* data-over: the film takes the place of the page's own picture, which becomes its cover. */
+    var o = d.hasAttribute('data-over') && d.nextElementSibling, c = o && o.querySelector('img');
+    if (c) { i.src = c.currentSrc || c.src; i.loading = 'eager'; o.style.display = 'none'; d.style.maxWidth = '780px'; d.style.margin = '22px 0 28px'; }
     b.addEventListener('click', function () {
       var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + d.dataset.yt + '?autoplay=1&rel=0'; f.title = d.dataset.play;
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; d.replaceChild(f, b); f.focus();
