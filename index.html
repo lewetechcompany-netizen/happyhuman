@@ -191,6 +191,8 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 .feat-banner{margin:60px auto 0;max-width:900px;border-radius:24px;overflow:hidden;border:1px solid rgba(232,194,122,.3);box-shadow:0 30px 90px rgba(232,194,122,.1)}
 .feat-banner img{width:100%;display:block}
 @media(max-width:900px){.gal-btn{display:none}}
+/* phones: the download button is on the first screen */
+@media(max-width:600px){.hero{padding:30px 0 56px}.hero h1{font-size:clamp(38px,11vw,46px);line-height:1.06}.hero .lead{font-size:17px;line-height:1.5}.hero .lead-zen{display:none}}
 
 /* slide-to-block: while you scroll, each block slides to BLOCKED and turns from red to green */
 .sl{--navh:68px;padding:70px 0 30px;position:relative}
@@ -286,7 +288,7 @@ footer a{margin-left:20px}footer a:hover{color:var(--text)}
 <header class="hero"><div class="wrap">
 <span class="pill" id="now-on"><b></b>Now on Android, Windows, Mac and Linux · iPhone coming soon</span>
 <h1>Become the person<br>you <span class="serif gold">actually</span> want to be.</h1>
-<p class="lead">It's 1 a.m. and you meant to sleep an hour ago. HappyHuman helps you keep the promise you made at noon: it blocks adult content, online casinos and impulse spending, and strict mode has no off switch until your timer ends. <a href="#zen" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Zen mode</a> turns your phone into a calm, minimalist phone.</p>
+<p class="lead">It's 1 a.m. and you meant to sleep an hour ago. HappyHuman blocks Shorts, Reels and TikTok, adult content, online casinos and impulse spending, and strict mode has no off switch until your timer ends.<span class="lead-zen"> <a href="#zen" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Zen mode</a> turns your phone into a calm, minimalist phone.</span></p>
 <div class="cta">
 <a class="btn btn-gold" href="#pricing">Try 7 days free →</a>
 <a class="btn btn-ghost" id="dl-computer" href="desktop.html">Download for Windows, Mac &amp; Linux</a>
