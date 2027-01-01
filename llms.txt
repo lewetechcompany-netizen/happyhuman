@@ -159,6 +159,11 @@
 - [Private DNS family filter on Android: the free adult content block](https://happyhuman.info/private-dns-family-filter-android.html): The exact Private DNS host names for Cloudflare for Families and CleanBrowsing, how to enter them on Android, and what they do not cover.
 - [How to block Reddit, X and other endless feeds on your phone](https://happyhuman.info/block-reddit-x-feeds.html): Ways to limit or fully block Reddit, X, and other feeds in both the app and the browser, so deleting the app is not undone by the website.
 - [Pause Point on Android: which phones have it and how to turn it on](https://happyhuman.info/pause-point.html): Pause Point makes a chosen app wait 10 seconds. See if your Pixel, Samsung or OnePlus has it, the exact setting, and what to do on any other phone.
+- [How to block Character.AI and other AI companion apps](https://happyhuman.info/block-character-ai.html): Leave Character.AI, Replika or Chai for good: save your chats, stop the plan, delete the account and close the apps and websites on your phone.
+- [How to block trading and crypto apps on Android](https://happyhuman.info/block-trading-apps.html): Stop checking charts all day: what to settle before you block, how to silence the alerts, and how to close trading and crypto apps and sites on Android.
+- [How to take a break from dating apps, and block them on Android](https://happyhuman.info/block-dating-apps.html): Deleting Tinder from your phone doesn’t hide your profile or stop the plan. How to pause, cancel and block Tinder, Bumble and Hinge on Android.
+- [How to block adult websites on a Samsung phone](https://happyhuman.info/block-adult-websites-samsung.html): Samsung has its own block for explicit sites, but it covers only one browser. Turn it on, then cover Chrome and the rest with a free setting.
+- [How to stop adult Reels on Instagram](https://happyhuman.info/stop-adult-reels-instagram.html): Turn sensitive content to Less, hide words and reset your suggestions. What each Instagram setting covers, what it misses, and how to close Reels.
 - [YouTube Shorts limit set to zero but still scrolling?](https://happyhuman.info/zero-shorts-limit-not-working.html): Why the Shorts feed limit can be ignored or missed, what to check, and how to block Shorts so the choice is not yours at midnight.
 
 ## Free browser tools (no account)
