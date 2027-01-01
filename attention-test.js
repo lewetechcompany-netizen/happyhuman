@@ -3,7 +3,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)},cv=$('gc'),main=cv.getContext('2d'),g=main,stage=$('stage'),TAU=Math.PI*2;
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-// ---- the words. Other languages can set window.HHA before this file
+// ---- the words: English here, other languages in attention-lang.js
 var X={lang:'en',lv:'Level {n}',
  t1:'Follow the phone.',p1:'One point if you find it in the fast round.',
  t2:'Find the only person not on their phone.',p2:'Twelve seconds. A wrong tap costs three.',
@@ -17,7 +17,7 @@ var X={lang:'en',lv:'Level {n}',
  pts:'{n} out of 5',v5:'Nothing got past you today.',v4:'Almost everything stayed in sight.',v3:'More than half. Something small got away.',v2:'Something pulled you away. That’s what it’s built to do.',v0:'A tired day for your eyes. Try again after a walk.',
  k1:'Followed the phone',k2:'Found the person',k3:'Saw the window',k4:'Caught the dot',k5:'Did nothing',yes:'yes',no:'no',sec:'{n} s',of:'{n} of 5',
  stext:'I got {n} out of 5 in the attention span test and did nothing for {s} seconds. You?',copied:'Link copied',share:'Share'};
-if(window.HHA)for(var w_ in HHA)X[w_]=HHA[w_];
+if(window.HHA){for(var w_ in HHA)X[w_]=HHA[w_];var put=function(q,s){var e=document.querySelector(q);if(e&&s){e.textContent=s;e.lang=X.lang}};put('#top h1',X.h);put('#top p',X.p);put('#start h2',X.s1);put('#start p',X.s2);put('#go',X.play);put('#mute',X.mute);put('#again',X.again);put('.panel .go',X.cta);put('#os',X.small);['top','start','over','say','card'].forEach(function(i){$(i).lang=X.lang;if(X.lang=='ar')$(i).dir='rtl'})}
 var say_=function(k,n){return X[k].replace('{n}',n)};
 // ---- small helpers
 var cl=function(x,a,b){return Math.min(b==null?1:b,Math.max(a||0,x))},L=function(a,b,p){return a+(b-a)*p},out=function(x){return 1-Math.pow(1-cl(x),3)},ease=function(x){x=cl(x);return x*x*(3-2*x)},rnd=function(a,b){return a+Math.random()*(b-a)},pick=function(a){return a[Math.random()*a.length|0]},shuffle=function(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a};
