@@ -18,14 +18,14 @@
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
 #stage canvas:focus-visible{box-shadow:inset 0 0 0 4px #FFD24A;border-radius:26px}
 #hud{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;gap:14px;font-weight:700;pointer-events:none}
-#hud[hidden]{display:none}#hud .lv{min-width:74px}#bar{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}#bar i{display:block;height:100%;width:100%;background:#fff;border-radius:9px}#bar.hot i{background:#FF5A4E}
+#hud[hidden]{display:none}#hud .lv{min-width:74px;white-space:nowrap}#bar{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}#bar i{display:block;height:100%;width:100%;background:#fff;border-radius:9px}#bar.hot i{background:#FF5A4E}
 #snd{pointer-events:auto;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 #say{position:absolute;left:0;right:0;top:64px;text-align:center;pointer-events:none}#say b{display:inline-block;background:#fff;color:#101116;border-radius:14px;padding:6px 16px;font-size:clamp(18px,4.6vw,26px);transition:opacity .15s}
-.panel{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(7,11,32,.62)}.panel[hidden]{display:none}
-.panel>div{background:#fff;color:var(--ink);border-radius:24px;padding:26px 24px 22px;max-width:430px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.panel{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;background:rgba(7,11,32,.62)}.panel[hidden]{display:none}
+.panel>div{background:#fff;color:var(--ink);border-radius:24px;padding:24px 20px 20px;max-width:430px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.45)}
 .panel h2{text-wrap:balance;margin:0 0 8px;font-size:clamp(28px,7vw,38px)}.panel p{margin:0 0 16px;color:var(--muted)}
-.panel .btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;text-align:center;margin:0 0 10px}.panel .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.panel .btn.go{background:#1E4A40}
-.panel .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel .small{margin:4px 0 0}
+.panel .btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;text-align:center;margin:0 0 10px;padding:13px 14px;line-height:1.3;text-wrap:balance}.panel .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.panel .btn.go{background:#1E4A40}
+.panel .row{display:flex;flex-wrap:wrap;gap:0 10px}.panel .row .btn{flex:1 1 118px;white-space:nowrap}.panel .small{margin:4px 0 0}
 .playing #device-bar{display:none!important}
 .panel button:focus-visible,.panel a:focus-visible,#snd:focus-visible{outline:3px solid #FFB300;outline-offset:2px}
 </style>
@@ -34,7 +34,7 @@
 </head><body>
 <header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
 <main>
-<section class="hero play"><h1>Find the only person not on their phone</h1><p>Tap them before the time runs out. Every level has more people.</p></section>
+<section class="hero play" id="top"><h1>Find the only person not on their phone</h1><p>Tap them before the time runs out. Every level has more people.</p></section>
 <section id="stage" aria-label="Game">
 <canvas id="gc" tabindex="0" role="img" aria-label="A crowd in the evening. Everyone looks at a phone except one person. Move with the arrow keys and choose with Enter."></canvas>
 <div id="hud" hidden><span class="lv" id="lv">Level 1</span><div id="bar"><i></i></div><button id="snd" type="button" aria-pressed="true" aria-label="Sound"></button></div>
@@ -55,11 +55,15 @@
 <p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dplay" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
 <p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div>
 </section>
+<script src="play-lang.js"></script>
 <script>
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)},cv=$('gc'),main=cv.getContext('2d'),g=main,stage=$('stage'),TAU=Math.PI*2;
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---- the words: English here, other languages in play-lang.js
+var X={lang:'en',h:'',p:'',s1:'One of them is looking up.',s2:'Ten seconds a level. A wrong tap costs three.',play:'Play',mute:'Play without sound',lv:'Level {n}',ask:'Who is not on a phone?',cat:'Busy with a cat.',book:'One more page.',sky:'Looking at the sky.',wave:'Saying hi.',flower:'Waiting for someone.',wrong:'On the phone. Three seconds gone.',there:'There!',none:'The first one got away. Look for the face without light on it.',one:'You found 1 person who wasn’t on their phone.',many:'You found {n} people who weren’t on their phone.',best:' Your best today: {b}.',again:'Play again',share:'Share',stext:'I found {n} people not on their phone. How many can you find?',copied:'Link copied',cta:'Be the next one: get HappyHuman',small:'It blocks Shorts, Reels and TikTok. 7 days free on Google Play, no card needed.'};
+if(window.HHP){for(var w in HHP)X[w]=HHP[w];var put=function(e,t){if(e&&t){e.textContent=t;e.lang=X.lang}},rtl=X.lang=='ar';put(document.querySelector('#top h1'),X.h);put(document.querySelector('#top p'),X.p);put(document.querySelector('#start h2'),X.s1);put(document.querySelector('#start p'),X.s2);put($('go'),X.play);put($('mute'),X.mute);put($('again'),X.again);put($('share'),X.share);put(document.querySelector('.panel .go'),X.cta);put($('os'),X.small);if(rtl)['top','start','over','say'].forEach(function(i){$(i).dir='rtl'})}
 // ---- small helpers
 var cl=function(x,a,b){return Math.min(b==null?1:b,Math.max(a||0,x))},out=function(x){return 1-Math.pow(1-cl(x),3)},pick=function(a){return a[Math.random()*a.length|0]};
 function el(x,y,a,b,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fill()}
@@ -68,7 +72,7 @@ function line(c,w,p){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin=
 function arm(ax,ay,bx,by,c,skin,w,dir,l){var d=Math.min(Math.hypot(bx-ax,by-ay),2*l-.5),a=Math.atan2(by-ay,bx-ax),k=Math.acos(cl(d/(2*l),-1,1)),ex=ax+Math.cos(a+dir*k)*l,ey=ay+Math.sin(a+dir*k)*l,hx=ax+Math.cos(a)*d,hy=ay+Math.sin(a)*d;line(c,w,[ax,ay,ex,ey,ex+(hx-ex)*.72,ey+(hy-ey)*.72]);el(hx,hy,w*.54,w*.54,skin)}
 // ---- one person, drawn around (0,0), about 110 wide and 145 high
 var SKIN=['#F3C6A2','#E8B189','#D99F76','#B9794F','#8F5B3C','#6E432B','#F0BE98'],HAIR=['#2A1D1A','#4A2D1C','#7A4B2B','#A8672F','#D9A85A','#20191B','#B8B6BC','#8A3B22'],COAT=['#C5483A','#2F6F6B','#35518C','#E0A33A','#7B4B94','#3E7C4F','#D9705A','#4A5568','#A33E62','#2F8FA8','#8A6A4A','#5A4FA0'],SCARF=['#F2C14E','#EDE6DA','#E4585C','#5AA595','#9AA4D6','#F0955A','#3A4A78'],LIGHT=['120,170,255','255,160,200','150,235,215','255,214,150','180,160,255','140,210,255'];
-var KINDS={cat:'Busy with a cat.',book:'One more page.',sky:'Looking at the sky.',wave:'Saying hi.',flower:'Waiting for someone.'};
+var KINDS={cat:X.cat,book:X.book,sky:X.sky,wave:X.wave,flower:X.flower};
 function person(kind){
  var sk=pick(SKIN),hr=pick(HAIR),co=pick(COAT),sc=pick(SCARF),k=Math.random()*9|0,long=k==1||k==4,look=kind=='sky'?-1:kind=='wave'||kind=='flower'?0:1,f=kind?0:(Math.random()-.5)*8,hy=-95-(look<0?8:look?0:5);
  if(long)el(0,-88,31,44,hr);
@@ -122,11 +126,11 @@ function draw(t){
 // ---- the game
 var say=$('say'),bar=$('bar'),fill=bar.firstChild,sayT=0;
 function tell(s,ms){say.innerHTML='';var b=document.createElement('b');b.textContent=s;say.appendChild(b);clearTimeout(sayT);if(ms)sayT=setTimeout(function(){say.innerHTML=''},ms)}
-function level(n){S.lv=n;S.left=10;S.phase='play';S.t=0;S.tick=3;focus=-1;crowd(n<=N.length?N[n-1]:N[N.length-1]);if(n>N.length)S.left=Math.max(5,10-(n-N.length));S.max=S.left;$('lv').textContent='Level '+n;aurTo=Math.min(1,.12+n*.10);if(n==1)tell('Who is not on a phone?',2200)}
+function level(n){S.lv=n;S.left=10;S.phase='play';S.t=0;S.tick=3;focus=-1;crowd(n<=N.length?N[n-1]:N[N.length-1]);if(n>N.length)S.left=Math.max(5,10-(n-N.length));S.max=S.left;$('lv').textContent=X.lv.replace('{n}',n);aurTo=Math.min(1,.12+n*.10);if(n==1)tell(X.ask,2200)}
 function begin(sound){$('start').hidden=$('over').hidden=true;$('hud').hidden=false;S.found=0;setSound(sound);document.body.className='playing';level(1);stage.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});cv.focus({preventScroll:true})}
-function choose(i){if(S.phase!='play'||i<0)return;if(i==hit){S.found++;S.phase='found';S.t=0;tell(KINDS[P[hit].kind],1100);bell(1)}else{S.left-=3;S.shake=1;tell('On the phone. Three seconds gone.',900);bell(0)}}
-function over(){S.phase='lost';S.t=0;tell('There!',1500);bell(0)}
-function result(){best=Math.max(best,S.found);S.phase='idle';document.body.className='';$('hud').hidden=true;say.innerHTML='';$('ot').textContent='Level '+S.lv+'.';$('op').textContent=S.found==0?'The first one got away. Look for the face without light on it.':'You found '+S.found+(S.found==1?' person who wasn’t':' people who weren’t')+' on their phone.'+(best>S.found?' Your best today: '+best+'.':'');$('over').hidden=false;$('again').focus({preventScroll:true});music(0)}
+function choose(i){if(S.phase!='play'||i<0)return;if(i==hit){S.found++;S.phase='found';S.t=0;tell(KINDS[P[hit].kind],1100);bell(1)}else{S.left-=3;S.shake=1;tell(X.wrong,900);bell(0)}}
+function over(){S.phase='lost';S.t=0;tell(X.there,1500);bell(0)}
+function result(){best=Math.max(best,S.found);S.phase='idle';document.body.className='';$('hud').hidden=true;say.innerHTML='';$('ot').textContent=X.lv.replace('{n}',S.lv);$('op').textContent=S.found==0?X.none:(S.found==1?X.one:X.many.replace('{n}',S.found))+(best>S.found?X.best.replace('{b}',best):'');$('over').hidden=false;$('again').focus({preventScroll:true});music(0)}
 var prev=0;function loop(ms){var t=ms/1000,dt=Math.min(.25,Math.max(0,t-prev));prev=t;S.t+=dt;S.shake=Math.max(0,S.shake-dt*3);
  if(S.phase=='play'){S.left-=dt;fill.style.width=Math.max(0,S.left/S.max*100)+'%';bar.className=S.left<3?'hot':'';if(S.left<S.tick&&S.left>0){S.tick--;tick()}if(S.left<=0)over()}
  else if(S.phase=='found'&&S.t>1.0)level(S.lv+1);else if(S.phase=='lost'&&S.t>1.7)result();
@@ -143,7 +147,7 @@ function music(on){if(!A||!bus)return;if(!on){if(src){var s=src;src=null;try{s.g
 function tone(f,d,v,ty,at_){if(!A||!snd)return;var o=A.createOscillator(),k=A.createGain(),t=A.currentTime+(at_||0);o.type=ty||'sine';o.frequency.value=f;k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(v,t+.006);k.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(k);k.connect(A.destination);o.start(t);o.stop(t+d+.02)}
 function bell(ok){if(ok){tone(1046.5,.5,.16);tone(1568,.7,.14,'sine',.09)}else{tone(150,.22,.20,'triangle');tone(104,.28,.18,'triangle',.05)}}function tick(){tone(1900,.05,.07,'square')}
 $('snd').addEventListener('click',function(){setSound(!snd);cv.focus({preventScroll:true})});$('go').addEventListener('click',function(){begin(true)});$('mute').addEventListener('click',function(){begin(false)});$('again').addEventListener('click',function(){begin(snd)});
-$('share').addEventListener('click',function(){var u='https://happyhuman.info/play',x='I found '+S.found+(S.found==1?' person':' people')+' not on their phone. How many can you find?',b=$('share');function copy(){try{navigator.clipboard.writeText(x+' '+u).then(function(){b.textContent='Link copied'},function(){b.textContent=u})}catch(e){b.textContent=u}}if(navigator.share)navigator.share({title:document.title,text:x,url:u}).catch(function(e){if(!e||e.name!='AbortError')copy()});else copy()});
+$('share').addEventListener('click',function(){var u='https://happyhuman.info/play',x=X.stext.replace('{n}',S.found),b=$('share');function copy(){try{navigator.clipboard.writeText(x+' '+u).then(function(){b.textContent=X.copied},function(){b.textContent=u})}catch(e){b.textContent=u}}if(navigator.share)navigator.share({title:document.title,text:x,url:u}).catch(function(e){if(!e||e.name!='AbortError')copy()});else copy()});
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(A)A.suspend()}else{prev=performance.now()/1000;if(A&&snd)A.resume()}});
 var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var w=W;size();if(Math.abs(W-w)>2||S.phase=='idle'){var l=S.left;if(S.phase=='play'){crowd(N[Math.min(S.lv,N.length)-1]);S.left=l}else if(S.phase=='idle')crowd(30)}},120)});
 size();crowd(W>640?56:30);requestAnimationFrame(loop);
@@ -152,4 +156,4 @@ window.hhPlay={S:S,P:function(){return P},hit:function(){return hit},level:level
 </script>
 </main>
 <footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
-<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelector(".hh-res-cta").remove();document.getElementById("os").textContent="HappyHuman blocks Shorts, Reels and TikTok."}</script><script src="/device-cta.js" defer></script></body></html>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelector(".hh-res-cta").remove();document.getElementById("os").remove()}</script><script src="/device-cta.js" defer></script></body></html>
