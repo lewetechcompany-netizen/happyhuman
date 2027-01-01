@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the only person not on their phone: free attention game</title>
+<meta name="description" content="A free game for your eyes: in every crowd one person is not on their phone. Tap them before the time runs out. Every level has more people. No sign-up, no ads.">
+<link rel="canonical" href="https://happyhuman.info/play.html">
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Find the only person not on their phone">
+<meta property="og:description" content="One person in every crowd is not on their phone. How far do you get?">
+<meta property="og:type" content="website"><meta property="og:url" content="https://happyhuman.info/play.html">
+<meta property="og:image" content="https://happyhuman.info/img/og/play.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.hero.play{padding:26px 0 18px}.hero.play h1{font-size:clamp(30px,5vw,50px);margin:0 0 8px}.hero.play p{margin:0 auto}
+#stage{position:relative;height:min(76svh,780px);min-height:470px;max-width:960px;margin:0 auto;border-radius:26px;overflow:hidden;background:#0B1230;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#stage canvas:focus-visible{box-shadow:inset 0 0 0 4px #FFD24A;border-radius:26px}
+#hud{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;gap:14px;font-weight:700;pointer-events:none}
+#hud[hidden]{display:none}#hud .lv{min-width:74px}#bar{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}#bar i{display:block;height:100%;width:100%;background:#fff;border-radius:9px}#bar.hot i{background:#FF5A4E}
+#snd{pointer-events:auto;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+#say{position:absolute;left:0;right:0;top:64px;text-align:center;pointer-events:none}#say b{display:inline-block;background:#fff;color:#101116;border-radius:14px;padding:6px 16px;font-size:clamp(18px,4.6vw,26px);transition:opacity .15s}
+.panel{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(7,11,32,.62)}.panel[hidden]{display:none}
+.panel>div{background:#fff;color:var(--ink);border-radius:24px;padding:26px 24px 22px;max-width:430px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.panel h2{text-wrap:balance;margin:0 0 8px;font-size:clamp(28px,7vw,38px)}.panel p{margin:0 0 16px;color:var(--muted)}
+.panel .btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;text-align:center;margin:0 0 10px}.panel .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.panel .btn.go{background:#1E4A40}
+.panel .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel .small{margin:4px 0 0}
+.playing #device-bar{display:none!important}
+.panel button:focus-visible,.panel a:focus-visible,#snd:focus-visible{outline:3px solid #FFB300;outline-offset:2px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Find the only person not on their phone","description":"A free browser game for your eyes: in every crowd one person is not on their phone. Tap them before the time runs out.","url":"https://happyhuman.info/play.html","image":"https://happyhuman.info/img/og/play.jpg","inLanguage":"en","genre":"Puzzle","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero play"><h1>Find the only person not on their phone</h1><p>Tap them before the time runs out. Every level has more people.</p></section>
+<section id="stage" aria-label="Game">
+<canvas id="gc" tabindex="0" role="img" aria-label="A crowd in the evening. Everyone looks at a phone except one person. Move with the arrow keys and choose with Enter."></canvas>
+<div id="hud" hidden><span class="lv" id="lv">Level 1</span><div id="bar"><i></i></div><button id="snd" type="button" aria-pressed="true" aria-label="Sound"></button></div>
+<div id="say" aria-live="polite"></div>
+<div class="panel" id="start"><div><h2>One of them is looking up.</h2><p>Ten seconds a level. A wrong tap costs three.</p><button class="btn" id="go" type="button">Play</button><button class="btn line" id="mute" type="button">Play without sound</button></div></div>
+<div class="panel" id="over" hidden><div><h2 id="ot"></h2><p id="op"></p><div class="row"><button class="btn" id="again" type="button">Play again</button><button class="btn line" id="share" type="button">Share</button></div>
+<p class="hh-res-cta" style="margin:0"><a class="btn go" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dresult%26utm_campaign%3Dplay" target="_blank" rel="noopener">Be the next one: get HappyHuman</a></p><p class="small" id="os">It blocks Shorts, Reels and TikTok. 7 days free on Google Play, no card needed.</p></div></div>
+</section>
+<section class="doc" style="margin:0 auto">
+<h2>How to play</h2>
+<ol><li>Everyone in the picture looks at a phone. One person doesn’t.</li><li>Tap that person. They may be reading, waving, holding a cat or looking at the sky.</li><li>The next level has more people, and the northern lights get brighter.</li></ol>
+<p>On a computer you can also use the arrow keys and Enter. Nothing is saved: no sign-up, no ads, no cookies.</p>
+<h2>Why we made it</h2>
+<p>We make HappyHuman, an app that blocks Shorts, Reels and TikTok for as long as you choose. We drew what an evening looks like when everyone is somewhere else, and then we added the one who isn’t.</p>
+<p>More free things to try: <a href="shorts-time-calculator.html">how much of your life will Shorts take?</a> and <a href="stop-scrolling-at-night.html">how to stop scrolling at night</a>.</p>
+<div class="cta"><h2>Look up a little more often</h2>
+<p>HappyHuman closes YouTube Shorts, Instagram Reels and TikTok on your phone and your computer, while long YouTube videos and messages keep working. Turn on strict mode for 1 hour to 1 year, and until it ends the blocks can’t be switched off. Filtering happens on your device, and nothing about your browsing is sent to us.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dplay" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
+<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div>
+</section>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},cv=$('gc'),main=cv.getContext('2d'),g=main,stage=$('stage'),TAU=Math.PI*2;
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---- small helpers
+var cl=function(x,a,b){return Math.min(b==null?1:b,Math.max(a||0,x))},out=function(x){return 1-Math.pow(1-cl(x),3)},pick=function(a){return a[Math.random()*a.length|0]};
+function el(x,y,a,b,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fill()}
+function box(x,y,w,h,r,c){g.fillStyle=c;g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()}
+function line(c,w,p){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);for(var i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()}
+function arm(ax,ay,bx,by,c,skin,w,dir,l){var d=Math.min(Math.hypot(bx-ax,by-ay),2*l-.5),a=Math.atan2(by-ay,bx-ax),k=Math.acos(cl(d/(2*l),-1,1)),ex=ax+Math.cos(a+dir*k)*l,ey=ay+Math.sin(a+dir*k)*l,hx=ax+Math.cos(a)*d,hy=ay+Math.sin(a)*d;line(c,w,[ax,ay,ex,ey,ex+(hx-ex)*.72,ey+(hy-ey)*.72]);el(hx,hy,w*.54,w*.54,skin)}
+// ---- one person, drawn around (0,0), about 110 wide and 145 high
+var SKIN=['#F3C6A2','#E8B189','#D99F76','#B9794F','#8F5B3C','#6E432B','#F0BE98'],HAIR=['#2A1D1A','#4A2D1C','#7A4B2B','#A8672F','#D9A85A','#20191B','#B8B6BC','#8A3B22'],COAT=['#C5483A','#2F6F6B','#35518C','#E0A33A','#7B4B94','#3E7C4F','#D9705A','#4A5568','#A33E62','#2F8FA8','#8A6A4A','#5A4FA0'],SCARF=['#F2C14E','#EDE6DA','#E4585C','#5AA595','#9AA4D6','#F0955A','#3A4A78'],LIGHT=['120,170,255','255,160,200','150,235,215','255,214,150','180,160,255','140,210,255'];
+var KINDS={cat:'Busy with a cat.',book:'One more page.',sky:'Looking at the sky.',wave:'Saying hi.',flower:'Waiting for someone.'};
+function person(kind){
+ var sk=pick(SKIN),hr=pick(HAIR),co=pick(COAT),sc=pick(SCARF),k=Math.random()*9|0,long=k==1||k==4,look=kind=='sky'?-1:kind=='wave'||kind=='flower'?0:1,f=kind?0:(Math.random()-.5)*8,hy=-95-(look<0?8:look?0:5);
+ if(long)el(0,-88,31,44,hr);
+ g.fillStyle=co;g.beginPath();g.moveTo(-50,8);g.bezierCurveTo(-56,-30,-54,-58,-34,-66);g.quadraticCurveTo(0,-76,34,-66);g.bezierCurveTo(54,-58,56,-30,50,8);g.fill();
+ g.fillStyle='rgba(0,0,0,.13)';g.beginPath();g.moveTo(8,-70);g.quadraticCurveTo(34,-70,44,-50);g.quadraticCurveTo(56,-26,50,8);g.lineTo(20,8);g.fill();line('rgba(0,0,0,.2)',2.4,[0,-58,0,7]);
+ if(Math.random()>.38){box(-22,-76,44,17,8,sc);box(7,-68,15,36,5,sc)}else box(-10,-82,20,18,6,sk);
+ // head
+ if(k==2)el(0,hy-29,12,10.5,hr);el(-24,hy+3,4.3,5.5,sk);el(24,hy+3,4.3,5.5,sk);el(0,hy,24,26.5,sk);
+ g.fillStyle=hr;g.beginPath();g.moveTo(-25,hy+1);g.bezierCurveTo(-28.5,hy-34,28.5,hy-34,25,hy+1);g.bezierCurveTo(21,hy-13,8,hy-13,0,hy-14);g.bezierCurveTo(-10,hy-12.5,-21,hy-13,-25,hy+1);g.fill();
+ if(k==3)[-17,-9,0,9,17].forEach(function(q,i){g.fillStyle=hr;g.beginPath();g.moveTo(q-7,hy-21+Math.abs(q)*.36);g.lineTo(q+(i-2)*4,hy-34+Math.abs(q)*.5);g.lineTo(q+7,hy-21+Math.abs(q)*.36);g.fill()});
+ if(long)[-1,1].forEach(function(d){g.fillStyle=hr;g.beginPath();g.moveTo(d*23,hy-12);g.bezierCurveTo(d*33,hy+4,d*33,hy+26,d*26,hy+40);g.bezierCurveTo(d*17,hy+36,d*21,hy+14,d*19,hy-2);g.fill()});
+ var fy=look*4.6,ey=hy+2.5+fy;
+ [-1,1].forEach(function(d){var X=d*9+f;if(look<=0)el(X,ey,2.5,3.3,'#2B1D18');else{g.strokeStyle='#2B1D18';g.lineWidth=2.5;g.lineCap='round';g.beginPath();g.arc(X,ey-1,3.8,.25,Math.PI-.25);g.stroke()}g.globalAlpha=.35;el(d*15.5+f*.8,hy+10+fy,4,2.8,'#EE7B6A');g.globalAlpha=1});
+ if(Math.random()>.82){g.strokeStyle='#5C4A3A';g.lineWidth=2;[-1,1].forEach(function(d){g.beginPath();g.arc(d*9+f,ey,6.8,0,TAU);g.stroke()})}
+ if(!long&&!kind&&Math.random()>.72){g.save();g.beginPath();g.ellipse(0,hy,24,26.5,0,0,TAU);g.clip();el(f,hy+20,20,13,hr);g.restore()}
+ g.strokeStyle='#8C4A3E';g.lineWidth=2.2;g.beginPath();g.arc(f,hy+9.5+fy,6,.35,Math.PI-.35);g.stroke();
+ if(k>=6){var hc=pick(SCARF);g.fillStyle=hc;g.beginPath();g.ellipse(0,hy-8,27,25,0,Math.PI,0);g.fill();box(-28.5,hy-15,57,12,6,'#F4EFE6');if(k!=7)el(0,hy-35,8,8,'#F4EFE6')}
+ if(k==5){g.strokeStyle='#F4EFE6';g.lineWidth=4;g.beginPath();g.arc(0,hy-3,28,Math.PI*1.06,Math.PI*1.94);g.stroke();el(-27,hy+3,7,9,sc);el(27,hy+3,7,9,sc)}
+ // hands
+ if(!kind){var t=Math.random()*5|0,c=pick(LIGHT),q=g.createRadialGradient(0,-54,3,0,-68,50);q.addColorStop(0,'rgba('+c+',.55)');q.addColorStop(.45,'rgba('+c+',.2)');q.addColorStop(.8,'rgba('+c+',.045)');q.addColorStop(1,'rgba('+c+',0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=q;g.beginPath();g.arc(0,-68,50,0,TAU);g.fill();g.restore();
+  if(t==4){box(-23,-44,46,25,5,'#12141F');line('rgb('+c+')',2.4,[-20,-44,20,-44]);arm(-42,-42,-22,-30,co,sk,15,1,18);arm(42,-42,22,-30,co,sk,15,-1,18)}
+  else if(t==3){box(0,-50,24,41,5,'#12141F');line('rgb('+c+')',2.4,[3,-50,21,-50]);arm(42,-40,23,-24,co,sk,15,-1,19)}
+  else{box(-12.5,-52,25,42,5,'#12141F');line('rgb('+c+')',2.4,[-9.5,-52,9.5,-52]);el(-6,-46,3,3,'#30395A');arm(-42,-42,-13,-22,co,sk,15,1,19);arm(42,-42,13,-22,co,sk,15,-1,19);line(sk,5,[13,-24,8,-37])}}
+ else if(kind=='cat'){arm(-42,-42,-14,-16,co,sk,16,1,22);arm(42,-42,18,-14,co,sk,16,-1,22);var cc=pick(['#F0955A','#5A5563','#E9E2D6']);el(2,-26,25,19,cc);[-1,1].forEach(function(d){g.fillStyle=cc;g.beginPath();g.moveTo(-12+d*13,-48);g.lineTo(-12+d*14,-64);g.lineTo(-12+d*3,-55);g.fill()});el(-12,-44,15,13,cc);el(-17.5,-45,2,2.5,'#2B1D18');el(-6.5,-45,2,2.5,'#2B1D18');el(-12,-40,2,1.5,'#B5514A');line(sk,8,[-16,-14,4,-12])}
+ else if(kind=='book'){arm(-42,-42,-20,-22,co,sk,15,1,19);arm(42,-42,20,-22,co,sk,15,-1,19);g.fillStyle=pick(['#B5443C','#2F6F6B','#35518C']);g.beginPath();[[0,-48],[-27,-54],[-27,-18],[0,-12],[27,-18],[27,-54]].forEach(function(p){g.lineTo(p[0],p[1])});g.fill();line('rgba(0,0,0,.3)',2.4,[0,-48,0,-12]);line('#F2D27A',2,[-20,-44,-8,-41]);line('#FFFDF5',3,[-26,-55,0,-49,26,-55])}
+ else if(kind=='wave'){arm(42,-44,50,-92,co,sk,15,-1,25)}
+ else if(kind=='flower'){arm(-42,-42,-4,-26,co,sk,15,1,22);arm(42,-42,8,-24,co,sk,15,-1,20);line('#5FA04E',3.5,[2,-24,0,-50]);line('#5FA04E',3.5,[2,-24,10,-46]);line('#5FA04E',3.5,[2,-24,-10,-44]);[[0,-54],[12,-49],[-12,-47]].forEach(function(p,i){el(p[0],p[1],7,7,['#FFC247','#FF8AA0','#FFFFFF'][i]);el(p[0],p[1],2.6,2.6,'#B5651D')})}
+ else{arm(42,-42,14,-34,co,sk,15,-1,20);box(-4,-50,20,22,4,'#F4EFE6');line('#F4EFE6',3.5,[17,-45,22,-40,17,-34])}
+}
+// ---- the crowd of a level
+var N=[6,12,20,30,42,56,72,90,110,130],W=0,H=0,D=1,P=[],hit=-1,focus=-1,S={on:0,lv:0,left:10,found:0,phase:'idle',t:0,shake:0},best=0,aur=.15,aurTo=.15;
+function size(){var r=stage.getBoundingClientRect();D=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D}
+function crowd(n){
+ var top=H*.20,ph=134,best_=null;for(var c=2;c<=26;c++){var r=Math.ceil(n/c),s=Math.min((W-14)/((c+.5)*116),(H-top-6)/(r*ph-10));if(!best_||s>best_.s)best_={s:s,c:c,r:r}}
+ var s=Math.min(best_.s,1.9),c=best_.c,r=best_.r,dx=Math.min((W-10-116*s)/(c-.5),116*s*1.35),dy=Math.min((H-top-6)/r,ph*s*1.25),x0=(W-dx*(c-1))/2,y0=H-6-(r-1)*dy-10*s;P=[];hit=n<5?0:Math.random()*n|0;
+ var kind=pick(Object.keys(KINDS)),pw=Math.ceil(124*s*D),pg=Math.ceil(160*s*D);
+ for(var i=0;i<n;i++){var R=i/c|0,C=i%c,last=R==r-1&&n%c?(c-n%c)*dx/2:0,sp=document.createElement('canvas');sp.width=pw;sp.height=pg;g=sp.getContext('2d');g.setTransform(s*D,0,0,s*D,62*s*D,148*s*D);person(i==hit?kind:null);g=main;P.push({x:x0+C*dx+(R%2?dx*.25:-dx*.25)+last+(Math.random()-.5)*dx*.08,y:y0+R*dy+(Math.random()-.5)*dy*.05,s:s,sp:sp,ph:Math.random()*9,kind:i==hit?kind:null})}
+}
+var stars=[];for(var i=0;i<70;i++)stars.push([Math.random(),Math.random()*.6,.5+Math.random()*1.1,Math.random()*6]);
+function sky(t){var q=g.createLinearGradient(0,0,0,H*.5);q.addColorStop(0,'#060B22');q.addColorStop(.6,'#14204A');q.addColorStop(1,'#1E2A5A');g.fillStyle=q;g.fillRect(0,0,W,H);
+ stars.forEach(function(a){g.globalAlpha=.35+.5*Math.abs(Math.sin(t*.7+a[3]));el(a[0]*W,a[1]*H*.5,a[2],a[2],'#fff')});g.globalAlpha=1;
+ g.save();g.globalCompositeOperation='lighter';var st=Math.max(6,W/80),h0=H*.2;[[.10,'70,255,170',0],[.145,'60,210,255',2],[.07,'170,110,255',4]].forEach(function(a){for(var x=-st;x<W+st;x+=st){var u=x/W*9,y=H*a[0]+H*.035*Math.sin(u*.5+t*.35+a[2])+H*.016*Math.sin(u*1.3-t*.5+a[2]*2),h=h0*(.75+.35*Math.sin(u*.7+t*.6+a[2])),v=aur*(.32+.16*Math.sin(u*2.3+t*1.3+a[2])+.10*Math.sin(u*5-t*.9));if(v<=.004)continue;var k=g.createLinearGradient(0,y-h,0,y+16);k.addColorStop(0,'rgba('+a[1]+',0)');k.addColorStop(.72,'rgba('+a[1]+','+v*.62+')');k.addColorStop(.94,'rgba('+a[1]+','+v+')');k.addColorStop(1,'rgba('+a[1]+',0)');g.fillStyle=k;g.fillRect(x,y-h,st+.6,h+16)}});g.restore();
+ g.fillStyle='#0D1532';g.beginPath();g.moveTo(0,H*.235);[.08,.16,.27,.37,.48,.60,.71,.83,.93,1].forEach(function(x,i){g.lineTo(x*W,H*(i%2?.215:.18))});g.lineTo(W,H);g.lineTo(0,H);g.fill()}
+function ring(p,a,c,dash){var r=70*p.s*(1+1.2*(1-out(a)));g.save();if(dash)g.setLineDash([8,7]);g.strokeStyle=c;g.lineWidth=Math.max(3,6*p.s);g.beginPath();g.arc(p.x,p.y-72*p.s,r,0,TAU);g.stroke();g.restore()}
+function draw(t){
+ g=main;g.setTransform(D,0,0,D,0,0);var sh=S.shake>0&&!calm?Math.sin(t*70)*7*S.shake:0;aur+=(aurTo-aur)*.03;sky(t);var pop=S.phase=='play'?out(S.t/.25):1,dim=S.phase=='found'||S.phase=='lost';
+ P.forEach(function(p,i){var w=124*p.s,h=160*p.s,sw=calm?0:Math.sin(t*1.1+p.ph)*1.5*p.s,bob=p.kind=='wave'&&!calm?Math.sin(t*7)*1.5*p.s:0;g.globalAlpha=pop*(dim&&i!=hit?.28:1);g.drawImage(p.sp,p.x-62*p.s+sw+sh,p.y-148*p.s+bob+(1-pop)*24,w,h)});g.globalAlpha=1;
+ if(dim&&P[hit])ring(P[hit],S.t/.28,S.phase=='found'?'#FFD24A':'#FF6A5E');
+ if(focus>=0&&P[focus]&&S.phase=='play')ring(P[focus],1,'#fff',1);
+}
+// ---- the game
+var say=$('say'),bar=$('bar'),fill=bar.firstChild,sayT=0;
+function tell(s,ms){say.innerHTML='';var b=document.createElement('b');b.textContent=s;say.appendChild(b);clearTimeout(sayT);if(ms)sayT=setTimeout(function(){say.innerHTML=''},ms)}
+function level(n){S.lv=n;S.left=10;S.phase='play';S.t=0;S.tick=3;focus=-1;crowd(n<=N.length?N[n-1]:N[N.length-1]);if(n>N.length)S.left=Math.max(5,10-(n-N.length));S.max=S.left;$('lv').textContent='Level '+n;aurTo=Math.min(1,.12+n*.10);if(n==1)tell('Who is not on a phone?',2200)}
+function begin(sound){$('start').hidden=$('over').hidden=true;$('hud').hidden=false;S.found=0;setSound(sound);document.body.className='playing';level(1);stage.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});cv.focus({preventScroll:true})}
+function choose(i){if(S.phase!='play'||i<0)return;if(i==hit){S.found++;S.phase='found';S.t=0;tell(KINDS[P[hit].kind],1100);bell(1)}else{S.left-=3;S.shake=1;tell('On the phone. Three seconds gone.',900);bell(0)}}
+function over(){S.phase='lost';S.t=0;tell('There!',1500);bell(0)}
+function result(){best=Math.max(best,S.found);S.phase='idle';document.body.className='';$('hud').hidden=true;say.innerHTML='';$('ot').textContent='Level '+S.lv+'.';$('op').textContent=S.found==0?'The first one got away. Look for the face without light on it.':'You found '+S.found+(S.found==1?' person who wasn’t':' people who weren’t')+' on their phone.'+(best>S.found?' Your best today: '+best+'.':'');$('over').hidden=false;$('again').focus({preventScroll:true});music(0)}
+var prev=0;function loop(ms){var t=ms/1000,dt=Math.min(.25,Math.max(0,t-prev));prev=t;S.t+=dt;S.shake=Math.max(0,S.shake-dt*3);
+ if(S.phase=='play'){S.left-=dt;fill.style.width=Math.max(0,S.left/S.max*100)+'%';bar.className=S.left<3?'hot':'';if(S.left<S.tick&&S.left>0){S.tick--;tick()}if(S.left<=0)over()}
+ else if(S.phase=='found'&&S.t>1.0)level(S.lv+1);else if(S.phase=='lost'&&S.t>1.7)result();
+ draw(t);requestAnimationFrame(loop)}
+function at(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,b=-1,bd=1e9;P.forEach(function(p,i){var dx=Math.abs(x-p.x),yy=p.y-66*p.s,dy=Math.abs(y-yy);if(dx<60*p.s+4&&dy<74*p.s+4){var d=dx+dy*.8;if(d<bd){bd=d;b=i}}});return b}
+cv.addEventListener('pointerdown',function(e){if(S.phase=='play'){e.preventDefault();focus=-1;choose(at(e))}});
+cv.addEventListener('keydown',function(e){var m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(S.phase!='play')return;if(m){e.preventDefault();if(focus<0){focus=0;return}var a=P[focus],b=-1,bd=1e9;P.forEach(function(p,i){var dx=(p.x-a.x),dy=(p.y-a.y),f=dx*m[0]+dy*m[1],o=Math.abs(dx*m[1])+Math.abs(dy*m[0]);if(i!=focus&&f>4){var d=f+o*2.2;if(d<bd){bd=d;b=i}}});if(b>=0)focus=b}else if((e.key=='Enter'||e.key==' ')&&focus>=0){e.preventDefault();choose(focus)}});
+// ---- sound: our own beat and three small tones. Nothing plays before you press Play.
+var A=null,bus=null,src=null,buf=null,snd=true;
+function setSound(on){snd=on;$('snd').setAttribute('aria-pressed',on);$('snd').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>'+(on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>')+'</svg>';if(on){try{A=A||new (window.AudioContext||window.webkitAudioContext)();A.resume();if(!bus){bus=A.createGain();bus.gain.value=.42;bus.connect(A.destination)}}catch(e){A=null}}music(on)}
+function music(on){if(!A||!bus)return;if(!on){if(src){var s=src;src=null;try{s.g.gain.setTargetAtTime(0,A.currentTime,.25);s.stop(A.currentTime+1.2)}catch(e){}}return}
+ if(src)return;var go=function(){if(!snd||src||S.phase=='idle')return;src=A.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.4;src.loopEnd=14.8;src.g=A.createGain();src.g.gain.value=.9;src.connect(src.g);src.g.connect(bus);src.start(0,.4)};
+ if(buf)return go();fetch('media/play-loop.m4a').then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(ok,no){A.decodeAudioData(b,ok,no)})}).then(function(b){buf=b;go()}).catch(function(){})}
+function tone(f,d,v,ty,at_){if(!A||!snd)return;var o=A.createOscillator(),k=A.createGain(),t=A.currentTime+(at_||0);o.type=ty||'sine';o.frequency.value=f;k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(v,t+.006);k.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(k);k.connect(A.destination);o.start(t);o.stop(t+d+.02)}
+function bell(ok){if(ok){tone(1046.5,.5,.16);tone(1568,.7,.14,'sine',.09)}else{tone(150,.22,.20,'triangle');tone(104,.28,.18,'triangle',.05)}}function tick(){tone(1900,.05,.07,'square')}
+$('snd').addEventListener('click',function(){setSound(!snd);cv.focus({preventScroll:true})});$('go').addEventListener('click',function(){begin(true)});$('mute').addEventListener('click',function(){begin(false)});$('again').addEventListener('click',function(){begin(snd)});
+$('share').addEventListener('click',function(){var u='https://happyhuman.info/play',x='I found '+S.found+(S.found==1?' person':' people')+' not on their phone. How many can you find?',b=$('share');function copy(){try{navigator.clipboard.writeText(x+' '+u).then(function(){b.textContent='Link copied'},function(){b.textContent=u})}catch(e){b.textContent=u}}if(navigator.share)navigator.share({title:document.title,text:x,url:u}).catch(function(e){if(!e||e.name!='AbortError')copy()});else copy()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(A)A.suspend()}else{prev=performance.now()/1000;if(A&&snd)A.resume()}});
+var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var w=W;size();if(Math.abs(W-w)>2||S.phase=='idle'){var l=S.left;if(S.phase=='play'){crowd(N[Math.min(S.lv,N.length)-1]);S.left=l}else if(S.phase=='idle')crowd(30)}},120)});
+size();crowd(W>640?56:30);requestAnimationFrame(loop);
+window.hhPlay={S:S,P:function(){return P},hit:function(){return hit},level:level,choose:choose};
+})();
+</script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelector(".hh-res-cta").remove();document.getElementById("os").textContent="HappyHuman blocks Shorts, Reels and TikTok."}</script><script src="/device-cta.js" defer></script></body></html>
