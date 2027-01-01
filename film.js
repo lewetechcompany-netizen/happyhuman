@@ -15,8 +15,13 @@
     /* data-over: the film takes the place of the page's own picture, which becomes its cover. */
     var o = d.hasAttribute('data-over') && d.nextElementSibling, c = o && o.querySelector('img');
     if (c) { i.src = c.currentSrc || c.src; i.loading = 'eager'; o.style.display = 'none'; d.style.maxWidth = '780px'; d.style.margin = '22px 0 28px'; }
+    /* Tells search engines that the page has a film, from the day it is public. */
+    var l = document.createElement('script'), g = document.querySelector('meta[name="description"]');
+    l.type = 'application/ld+json';
+    l.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoObject', name: (document.querySelector('h1') || document).textContent.trim() || document.title, description: d.dataset.note + (g ? ' ' + g.content : ''), thumbnailUrl: [i.src], uploadDate: d.dataset.from, embedUrl: 'https://www.youtube-nocookie.com/embed/' + d.dataset.yt, inLanguage: document.documentElement.lang });
+    document.head.appendChild(l);
     b.addEventListener('click', function () {
-      var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + d.dataset.yt + '?autoplay=1&rel=0'; f.title = d.dataset.play;
+      var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + d.dataset.yt + '?autoplay=1&rel=0&hl=' + encodeURIComponent(document.documentElement.lang || 'en'); f.title = d.dataset.play; // hl: the speech in the page's own language, when the film has it
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; d.replaceChild(f, b); f.focus();
     });
   });
