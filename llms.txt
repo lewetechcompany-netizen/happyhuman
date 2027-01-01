@@ -7,6 +7,7 @@
 - [Windows, Mac and Linux](https://happyhuman.info/desktop.html): desktop versions
 
 ## Answers
+- [HappyHuman FAQ](https://happyhuman.info/faq.html): Questions and answers in 33 languages: how to uninstall (switch the blocks off, then Settings → “Prepare to uninstall”), strict mode, Zen mode, a forgotten PIN, plans, cancelling, refunds, privacy and support (support@happyhuman.info).
 - [What is HappyHuman?](https://happyhuman.info/what-is-happyhuman.html): HappyHuman (Happy Human) is a blocker for Android, Windows, Mac and Linux by Lewe Tech Oy, Finland. What it blocks, what it costs, what it needs and how strict mode works.
 - [How to lock your phone for a set time](https://happyhuman.info/how-to-lock-your-phone.html): Lock your phone or the distracting apps for an hour or longer on Android: Focus mode, app pinning, Bedtime mode and a lock you can’t end early.
 - [Block distracting apps while you study](https://happyhuman.info/block-apps-while-studying.html): A simple phone setup for exams: what to block, free Android tools, how long to lock and what to keep open.
