@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention span test: 5 levels in 3 minutes, free</title>
+<meta name="description" content="A free attention span test you play with your eyes: follow a phone, find a person, spot a change, watch a dot and do nothing for a minute. No sign-up, no questions.">
+<link rel="canonical" href="https://happyhuman.info/attention-span-test.html">
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Attention span test: can you pass all five levels?">
+<meta property="og:description" content="Three minutes. The last level asks you to do nothing.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://happyhuman.info/attention-span-test.html">
+<meta property="og:image" content="https://happyhuman.info/img/og/attention-span-test.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+.doc ol li,.doc ul li{margin:6px 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}
+.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+.hero.play{padding:26px 0 18px}.hero.play h1{font-size:clamp(30px,5vw,50px);margin:0 0 8px}.hero.play p{margin:0 auto}
+#stage{position:relative;height:min(76svh,780px);min-height:470px;max-width:960px;margin:0 auto;border-radius:26px;overflow:hidden;background:#0B1230;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#stage canvas:focus-visible{box-shadow:inset 0 0 0 4px #FFD24A;border-radius:26px}
+#hud{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;gap:14px;font-weight:700;pointer-events:none}
+#hud[hidden]{display:none}#hud .lv{min-width:74px;white-space:nowrap}#bar{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}#bar i{display:block;height:100%;width:100%;background:#fff;border-radius:9px}#bar.hot i{background:#FF5A4E}
+#snd{pointer-events:auto;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+#say{position:absolute;left:0;right:0;top:64px;text-align:center;pointer-events:none}#say b{display:inline-block;background:#fff;color:#101116;border-radius:14px;padding:6px 16px;font-size:clamp(18px,4.6vw,26px);transition:opacity .15s}
+.panel{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;background:rgba(7,11,32,.62)}.panel[hidden]{display:none}
+.panel>div{background:#fff;color:var(--ink);border-radius:24px;padding:24px 20px 20px;max-width:430px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.panel h2{text-wrap:balance;margin:0 0 8px;font-size:clamp(28px,7vw,38px)}.panel p{margin:0 0 16px;color:var(--muted)}
+.panel .btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;text-align:center;margin:0 0 10px;padding:13px 14px;line-height:1.3;text-wrap:balance}.panel .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.panel .btn.go{background:#1E4A40}
+.panel .row{display:flex;flex-wrap:wrap;gap:0 10px}.panel .row .btn{flex:1 1 118px;white-space:nowrap}.panel .small{margin:4px 0 0}
+.playing #device-bar{display:none!important}
+.panel button:focus-visible,.panel a:focus-visible,#snd:focus-visible{outline:3px solid #FFB300;outline-offset:2px}
+#dots,#cdots{display:flex;gap:7px;align-items:center}#dots i,#cdots i{display:block;width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}#dots .now,#cdots .now{box-shadow:inset 0 0 0 3px #fff}#dots .ok,#cdots .ok{background:#FFD24A;box-shadow:none}#dots .miss,#cdots .miss{background:rgba(255,255,255,.28);box-shadow:none}
+#card{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:24px;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(30,42,98,.93),rgba(8,12,36,.97));animation:in .35s ease-out}#card[hidden]{display:none}@keyframes in{from{opacity:0}to{opacity:1}}
+#card b{color:#FFD24A;font-size:18px}#card h2{color:#fff;font-size:clamp(34px,8.6vw,62px);line-height:1.08;margin:10px 0 14px;max-width:13em;text-wrap:balance}#card p{color:#DDE3FA;font-size:clamp(17px,4.4vw,21px);margin:0 0 28px;max-width:24em;text-wrap:balance}
+#over{align-items:center;overflow:auto;padding:12px}#over>div{padding:20px 18px 16px}#over h2{margin-bottom:4px}#over #op{margin:0 0 10px}#rows{list-style:none;margin:0 0 14px;padding:0;text-align:start;font-size:15px;line-height:1.35}#rows li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:7px 0;border-top:1px solid var(--line)}#rows li:last-child{border-bottom:1px solid var(--line)}#rows b{white-space:nowrap}#rows .miss{color:var(--muted)}#rows .ok b{color:#1E4A40}
+.tight{font-size:14px;margin:0;color:var(--muted)}
+#say{padding:0 12px}#say b{text-wrap:balance;line-height:1.25;padding:8px 16px}[lang=ko]{word-break:keep-all}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Attention span test","description":"A free attention span test in the browser: five levels in about three minutes, the last one is doing nothing for a minute. For fun, not a medical test.","url":"https://happyhuman.info/attention-span-test.html","image":"https://happyhuman.info/img/og/attention-span-test.jpg","inLanguage":"en","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero play" id="top"><h1>Attention span test</h1><p>Five levels, about three minutes. The last one asks you to do nothing.</p></section>
+<section id="stage" aria-label="Attention span test">
+<canvas id="gc" tabindex="0" role="img" aria-label="The test. Move with the arrow keys and choose with Enter."></canvas>
+<div id="hud" hidden><div id="dots" aria-hidden="true"></div><div id="bar"><i></i></div><button id="snd" type="button" aria-pressed="true" aria-label="Sound"></button></div>
+<div id="say" aria-live="polite"></div>
+<div id="card" hidden><b id="cl"></b><h2 id="ct" aria-live="polite"></h2><p id="cp"></p><div id="cdots" aria-hidden="true"></div></div>
+<div class="panel" id="start"><div><h2>Can you pass all five?</h2><p>One point a level. For fun, not a medical test.</p><button class="btn" id="go" type="button">Start</button><button class="btn line" id="mute" type="button">Start without sound</button></div></div>
+<div class="panel" id="over" hidden><div><h2 id="ot"></h2><p id="op"></p><ul id="rows"></ul><div class="row"><button class="btn" id="again" type="button">Try again</button><button class="btn line" id="share" type="button">Share</button></div>
+<p class="hh-res-cta" style="margin:0"><a class="btn go" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dresult%26utm_campaign%3Dattention" target="_blank" rel="noopener">Keep your attention: get HappyHuman</a></p><p class="tight" id="os">It blocks Shorts, Reels and TikTok. 7 days free on Google Play, no card needed.</p></div></div>
+</section>
+<section class="doc" style="margin:0 auto">
+<h2>What the five levels look at</h2>
+<ol><li><b>Follow the phone.</b> Three cups change places. Can you stay with one thing while it moves?</li><li><b>Find the person.</b> Everyone in the crowd looks at a phone except one. Can you search without skipping?</li><li><b>One window.</b> Something changes each time the picture blinks. Changes like this are hard to see, even when they’re big.</li><li><b>The red dot.</b> Cards, hearts and a bell ask you to look at them. Can you stay with the dot?</li><li><b>Do nothing.</b> One minute of rain. The test ends when you tap, move the mouse or open another tab.</li></ol>
+<p>Nothing is saved or sent: no sign-up, no ads, no cookies. On a computer you can use the arrow keys and Enter.</p>
+<h2>What is a normal attention span?</h2>
+<p>There isn’t one number. How long you stay with something depends on what it is, how tired you are and how many other things are calling you.</p>
+<p>What researchers have timed is how long people stay on one screen before they switch. Gloria Mark at the University of California, Irvine, measured about two and a half minutes in 2004. In later studies the average was about 47 seconds (<a href="https://www.cbsnews.com/news/are-attention-spans-getting-shorter-and-does-it-matter" rel="noopener" target="_blank">CBS News</a>, <a href="https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone" rel="noopener" target="_blank">University of California</a>). That tells how often we switch, and it doesn’t mean we can’t do better.</p>
+<h2>Is it really shorter than a goldfish’s?</h2>
+<p>No. The story about eight seconds for people and nine for goldfish spread from a 2015 marketing report. The BBC went looking for the research behind it and didn’t find any (<a href="https://www.bbc.com/news/health-38896790" rel="noopener" target="_blank">BBC, 2017</a>).</p>
+<h2>If the last level was the hardest</h2>
+<p>A minute without a phone feels long when every spare minute has had a feed in it. Three things that help:</p>
+<ul><li>Leave small waits empty: the lift, the queue, the kettle.</li><li>Put the phone in another room when you start something that needs you.</li><li>Close the endless feeds for a while. <a href="stop-scrolling-at-night.html">How to stop scrolling at night</a> is a good place to begin, and <a href="shorts-time-calculator.html">this calculator</a> shows how much time Shorts take.</li></ul>
+<p>Liked level two? <a href="play.html">Play it with up to 130 people</a>.</p>
+<div class="cta"><h2>Give your attention some quiet</h2>
+<p>HappyHuman closes YouTube Shorts, Instagram Reels and TikTok on your phone and your computer, while long YouTube videos and messages keep working. Turn on strict mode for 1 hour to 1 year, and until it ends the blocks can’t be switched off. Filtering happens on your device, and nothing about your browsing is sent to us.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dattention" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
+<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div>
+</section>
+<script src="play-lang.js"></script>
+<script src="attention-lang.js"></script>
+<script src="attention-test.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelector(".hh-res-cta").remove();document.getElementById("os").remove()}</script><script src="/device-cta.js" defer></script></body></html>
