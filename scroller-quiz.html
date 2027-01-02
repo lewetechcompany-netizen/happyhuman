@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What kind of scroller are you? One-minute phone habits quiz</title>
+<meta name="description" content="Eight questions, six kinds of people. Are you the night owl, the pocket checker or “just five minutes”? A free phone habits quiz with a picture to share. No sign-up.">
+<link rel="canonical" href="https://happyhuman.info/scroller-quiz.html">
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="What kind of scroller are you?">
+<meta property="og:description" content="Eight questions, one minute. One of these six is you.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://happyhuman.info/scroller-quiz.html">
+<meta property="og:image" content="https://happyhuman.info/img/og/scroller-quiz.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero.play{padding:26px 0 18px}.hero.play h1{font-size:clamp(30px,5vw,50px);margin:0 0 8px;text-wrap:balance}.hero.play p{margin:0 auto}
+#quiz{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;scroll-margin-top:12px}
+#top{position:relative;height:clamp(190px,46vw,260px);overflow:hidden;transition:height .35s;background:#131938}#pic{display:block;width:100%;aspect-ratio:268/236;transform:translateY(-16%)}
+#tag{position:absolute;left:14px;top:14px;max-width:calc(100% - 28px);background:#fff;color:#101116;border-radius:13px;padding:5px 13px;font-weight:700}
+#ask,#res{padding:20px 20px 14px}#bar{display:flex;gap:6px;margin:0 0 14px}#bar i{flex:1;height:6px;border-radius:6px;background:#E9E4D8}#bar .on{background:#1E4A40}#bar .now{background:#FFB300}
+#q{font-size:clamp(25px,6.4vw,32px);line-height:1.14;margin:0 0 16px;text-wrap:balance}#q:focus,#rn:focus{outline:none}
+#as button{display:block;width:100%;text-align:start;font:inherit;font-weight:600;line-height:1.35;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 17px;margin:0 0 10px;cursor:pointer}#as button:active{background:#1E4A40;border-color:#1E4A40;color:#fff}@media (hover:hover){#as button:hover{border-color:var(--ink);background:#FBF9F3}}#as button:focus-visible,#res button:focus-visible,#res a:focus-visible{outline:3px solid #FFB300;outline-offset:2px}
+#quiz.run #top{height:0}#res{display:none}#quiz.done #ask,#quiz.done #tag{display:none}#quiz.done #res{display:block}#quiz.done #top{height:auto}#quiz.done #pic{transform:none}
+#rn{font-size:clamp(34px,8.6vw,46px);line-height:1.06;margin:0;text-align:center;text-wrap:balance}#rl{text-align:center;color:var(--muted);font-weight:600;margin:6px 0 16px}#res dl{margin:18px 0;padding:0}#res dt{font-weight:700}#res dd{margin:2px 0 12px}
+#res .btn{display:block;width:100%;box-sizing:border-box;border:0;cursor:pointer;font:inherit;font-weight:700;text-align:center;margin:0 0 10px;padding:14px}#res .btn.go{background:#1E4A40}#res .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}#res .small{text-align:center;margin:2px 0 8px}
+.six{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin:20px 0 30px}.six figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px 10px 14px;text-align:center}.six canvas{display:block;width:100%;aspect-ratio:268/236;border-radius:14px}.six b{display:block;font:400 21px/1.15 "DM Serif Display",Georgia,serif;margin:12px 0 2px}.six span{color:var(--muted);font-size:14.5px}
+@media (min-width:640px){.six{grid-template-columns:repeat(3,1fr)}}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:36px 0}.cta h2{margin-top:0}.cta .btn{margin:6px 8px 0 0}
+@media (prefers-reduced-motion:reduce){#top{transition:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"What kind of scroller are you?","description":"Eight questions about phone habits and six kinds of scrollers. For fun, not a medical test.","url":"https://happyhuman.info/scroller-quiz.html","image":"https://happyhuman.info/img/og/scroller-quiz.jpg","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Lewe Tech Oy"}}</script>
+<meta name="apple-itunes-app" content="app-id=6845003992">
+</head><body>
+<header><a class="logo" href="index.html">HappyHuman</a><nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="guides.html">Guides</a><a href="mailto:support@happyhuman.info">Contact</a></nav></header>
+<main>
+<section class="hero play"><h1>What kind of scroller are you?</h1><p>Eight questions, one minute. One of these six is you.</p></section>
+<section id="quiz" aria-label="Quiz">
+<div id="top"><canvas id="pic" aria-hidden="true"></canvas><span id="tag">One of these is you</span></div>
+<div id="ask"><div id="bar" role="img"></div><h2 id="q" tabindex="-1"></h2><div id="as"></div></div>
+<div id="res"><h2 id="rn" tabindex="-1"></h2><p id="rl"></p><p id="rt"></p>
+<dl><dt>Without an app</dt><dd id="ra"></dd><dt>With HappyHuman</dt><dd><span id="rh"></span> <a id="ru" href="guides.html">Read the guide</a></dd></dl>
+<button class="btn" id="share" type="button">Share my type</button><p class="hh-res-cta" style="margin:0"><a class="btn go" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dresult%26utm_campaign%3Dscroller" target="_blank" rel="noopener">Get HappyHuman</a></p><button class="btn line" id="again" type="button">Start again</button>
+<p class="small" id="os">7 days free on Google Play, no card needed.</p></div>
+</section>
+<section class="doc" style="margin:0 auto">
+<h2>The six kinds</h2>
+<div class="six"><figure><canvas data-k="five" role="img" aria-label="Just five minutes"></canvas><b>“Just five minutes”</b><span>Sat down on Tuesday.</span></figure><figure><canvas data-k="owl" role="img" aria-label="The night owl"></canvas><b>The night owl</b><span>Even the owl is asleep.</span></figure><figure><canvas data-k="pocket" role="img" aria-label="The pocket checker"></canvas><b>The pocket checker</b><span>Nothing new. Nothing new. Nothing new.</span></figure><figure><canvas data-k="comments" role="img" aria-label="The comment reader"></canvas><b>The comment reader</b><span>Never watched the video.</span></figure><figure><canvas data-k="treat" role="img" aria-label="The reward scroller"></canvas><b>The reward scroller</b><span>One e-mail. One hour.</span></figure><figure><canvas data-k="double" role="img" aria-label="The second screener"></canvas><b>The second screener</b><span>“Wait, who’s that?”</span></figure></div>
+<h2>Why a type and not a score?</h2>
+<p>A number makes you feel bad and changes nothing. A type tells you when the feed gets you: in bed, at the bus stop, after a small win. That’s the hour worth closing first.</p>
+<h2>Is this a phone addiction test?</h2>
+<p>No. It’s a quick and playful look at your habits, and it can’t tell you anything about your health. If your phone keeps hurting your sleep, your work or the people close to you, talk to a doctor or to someone you trust.</p>
+<p>Nothing you answer is saved or sent: no sign-up, no ads, no cookies. The picture you share is drawn on your own device.</p>
+<h2>More to try</h2>
+<ul><li><a href="attention-span-test.html">Attention span test</a>: five levels, and the last one asks you to do nothing.</li><li><a href="play.html">Find the only person not on their phone</a>: a game for your eyes.</li><li><a href="shorts-time-calculator.html">How much of your life will Shorts take?</a></li></ul>
+<div class="cta"><h2>Close the feed for a while</h2>
+<p>HappyHuman closes YouTube Shorts, Instagram Reels and TikTok on your phone and your computer, while long YouTube videos and messages keep working. Turn on strict mode for 1 hour to 1 year, and until it ends the blocks can’t be switched off. Filtering happens on your device, and nothing about your browsing is sent to us.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=info.lewetech.happyhuman&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbutton%26utm_campaign%3Dscroller" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn alt" href="desktop.html">Windows, Mac &amp; Linux</a></p>
+<p class="small">7 days free, no card needed. Then €19.99 a year or €49.99 once for lifetime.</p></div>
+</section>
+<script src="scroller-quiz.js"></script>
+</main>
+<footer>© 2026 Lewe Tech Oy · <a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="desktop.html">Computers</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></footer>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)){document.querySelector(".hh-res-cta").remove();document.getElementById("os").remove()}</script><script src="/device-cta.js" defer></script></body></html>
